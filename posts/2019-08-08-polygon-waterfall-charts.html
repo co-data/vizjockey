@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Polygon Waterfall Charts · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">August 08, 2019 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Polygon Waterfall Charts</h1>
+    <div class="post-cats"><span class="cat-tag">Chart Types</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>In the past weeks, I had the immense honor to collaborate with Steve Wexler on revisiting his famous Churn Dashboard from the <strong>Big Book of Dashboards</strong>. The #BBOD was one of the first books that came across my way when I discovered dataviz and Tableau as a topic about two years ago.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:quote {"className":"twitter-tweet"} -->
+<blockquote class="wp-block-quote twitter-tweet"><p dir="ltr" lang="en">My read for the Weekend. Just arrived at our library at <a href="https://twitter.com/FHMS_Wirtschaft?ref_src=twsrc%5Etfw">@FHMS_Wirtschaft</a> <a href="https://twitter.com/acotgreave?ref_src=twsrc%5Etfw">@acotgreave</a> <a href="https://twitter.com/hashtag/Tableau?src=hash&amp;ref_src=twsrc%5Etfw">#Tableau</a> <a href="https://twitter.com/hashtag/dashboarding?src=hash&amp;ref_src=twsrc%5Etfw">#dashboarding</a> <a href="https://t.co/TfJPmKo4pr">pic.twitter.com/TfJPmKo4pr</a></p><p>— Klaus Schulte (@ProfDrKSchulte) <a href="https://twitter.com/ProfDrKSchulte/status/895981032729567232?ref_src=twsrc%5Etfw">August 11, 2017</a></p></blockquote>
+<!-- /wp:quote -->
+
+<!-- wp:paragraph -->
+<p>Steve already published a&nbsp;<a href="https://www.datarevelations.com/the-churn-dashboard-explained.html" target="_blank" rel="noopener noreferrer">blog</a>&nbsp;about our collaboration and you can also explore the revisited&nbsp;<a href="https://public.tableau.com/views/CH24_BBOD_ChurnTurnover/SubscriberChurnAnalysis?:embed=y&amp;:display_count=yes&amp;publish=yes&amp;:origin=viz_share_link" target="_blank" rel="noopener noreferrer">Churn Dashboard on Tableau Public</a>. We discussed a lot of different approaches to combine a waterfall with a line chart. <span style="color: var(--color-text);">Steve's preferred solution, which he describes in the blog post, combines Gantt bars with a jump line chart.</span></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":817} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__08__00_Front.png" alt="00_Front.png" class="wp-image-817"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>As Steve points out, this solution works very well for several reasons:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li>The data prep is very straightforward, as is the Tableau rendering with easy calculations.</li><li>It should be very easy for others to apply to their own work.</li><li>Furthermore, you can use the date axis and you do not need an additional date header.</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>However, there are a few use cases, where a different approach is needed:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li>Your own (or someone else's) "inner Monk" notices the slightly different gaps between the grouped bars, which is due to the different number of days for each month (e. g. February=28 days, March=31 days).</li><li>Like Steve described, all the Gantt approaches require a little bit of “move the slider to the right until it looks right”. So, this does only look right for a fixed dashboard size. In case you use automatic sizing or the device designer for your mobile layouts, your bars and lines won't be aligned perfectly anymore in most cases.</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>For these use cases, I suggest using a polygon approach, which I describe below.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>The POLYGON Approach</h2>
+<!-- /wp:heading -->
+
+<!-- wp:image {"id":820,"linkDestination":"custom"} -->
+<figure class="wp-block-image"><a href="https://public.tableau.com/views/PolygonWaterfallCharts/ChurnDashboard_polygon?:embed=y&amp;:display_count=yes&amp;publish=yes&amp;:origin=viz_share_link" target="_blank" rel="noopener noreferrer"><img src="../images/wp-content__uploads__2019__08__Tableau-Steve_unpivotet-2019-08-07-13-31-31.jpg" alt="Tableau - Steve_unpivotet 2019-08-07 13-31-31.jpg" class="wp-image-820"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p><em>click to play with the interactive version on Tableau Public</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This technique uses the polygon mark instead of the Gantt mark. And it includes a parameter you can use to set the bar size that fits best to your design:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":821} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__08__gif.gif" alt="gif.gif" class="wp-image-821"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The post will guide you through the steps to create this chart.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Where to set the marks?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:image {"id":822} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__08__IMG_0295.jpg" alt="IMG_0295" class="wp-image-822"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>For my polygon waterfall, I need four marks for each bar and a point order to connect the marks. For the jump lines I'm using the two bottom marks from each bar.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This requires a little bit of data prep first.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Data Prep</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>While I'm able to plot several points on rows using measure values, I cannot do this for columns at the same time, because you can use Measure Value only once. Therefore, I have to bring in a second copy of the data, resulting in a new dimension [Table Name] with "unpivotet" for the first copy and "unpivotet1" for the second copy.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":823} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__08__unpivotet-2019-08-07-14-08-23.jpg" alt="unpivotet+ 2019-08-07 14-08-23.jpg" class="wp-image-823"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>My Date/X-Axis</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>For my date axis, I'm using my two different kind of bars [Description] for my two left side polygon marks ([Table Name]="unpivotet") and my two right side polygon marks &nbsp;([Table Name]="unpivotet1") for each month.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":857} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__08__Dialog-2019-08-08-09-54-47.jpg" alt="Dialog 2019-08-08 09-54-47.jpg" class="wp-image-857"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:shortcode -->
+[bar size]
+<!-- /wp:shortcode -->
+
+<!-- wp:paragraph -->
+<p> is a parameter to set the width of the bars.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This produces 48 marks on my x-axis, four for each month.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":826} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__08__Tableau-Steve_unpivotet-2019-08-07-14-25-49.jpg" alt="Tableau - Steve_unpivotet 2019-08-07 14-25-49.jpg" class="wp-image-826"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>My Y-Axis</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>There is a measure [Amount] in the original data for gained and lost subscribers by month. Based on this measure, I calculate the running sum along my dates [Running Sum (Amount)] and the previous value [Lookup Running Sum (Amount)] in a first step:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":845} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__08__Dialog-2019-08-07-16-14-31.jpg" alt="Dialog 2019-08-07 16-14-31.jpg" class="wp-image-845"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":844} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__08__Dialog-2019-08-07-16-14-58.jpg" alt="Dialog 2019-08-07 16-14-58" class="wp-image-844"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>As already stated, I'm using Measure Values on rows for my polygons using the following two fields to calculate my four values for each bar.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":827} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__08__Dialog-2019-08-07-14-29-21.jpg" alt="Dialog 2019-08-07 14-29-21.jpg" class="wp-image-827"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":829} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__08__Dialog-2019-08-07-14-35-50.jpg" alt="Dialog 2019-08-07 14-35-50.jpg" class="wp-image-829"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Values 1+2 are calculated with the first copy of the data ("unpivotet") and values 3+4 with the second copy ("unpivotet1"). And each value can either be the running sum [Running Sum (Amount)] or the previous running sum [Lookup Running Sum (Amount)].</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":830} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__08__IMG_0296.jpg" alt="IMG_0296.jpg" class="wp-image-830"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>This is giving me my 96 marks, 8 for every month. (<em>I chose the circle mark here to demonstrate this.</em>)</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":832} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__08__Tableau-Steve_unpivotet-2019-08-07-15-25-38-1.jpg" alt="Tableau - Steve_unpivotet 2019-08-07 15-25-38.jpg" class="wp-image-832"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>For both my measures (Value 1+3 and Value 2+4), both nested table calculations have to be computed along month # (polygon), Month of Date, Description for each Table Name.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":836} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__08__Table-Calculation-2019-08-07-15-33-24.jpg" alt="Table Calculation 2019-08-07 15-33-24.jpg" class="wp-image-836"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Switching the mark type to polygon and defining the path by using my measure from the x-axis produces my waterfall chart:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":834} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__08__Tableau-Steve_unpivotet-2019-08-07-15-30-28.jpg" alt="Tableau - Steve_unpivotet 2019-08-07 15-30-28.jpg" class="wp-image-834"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>How nice!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>The Jump Line</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Like Steve did in the GANTT approach, I'm connecting the waterfall bars by using a jump line.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Therefore, I'm calculating the bottom values in a separate calculated field.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":837} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__08__Dialog-2019-08-07-15-36-15.jpg" alt="Dialog 2019-08-07 15-36-15.jpg" class="wp-image-837"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>We need to make sure to compute the table calculations like shown in the screenshot:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":838} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__08__Tableau-Steve_unpivotet-2019-08-07-15-45-11.jpg" alt="Tableau - Steve_unpivotet 2019-08-07 15-45-11.jpg" class="wp-image-838"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Bringing it together</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>In the last step, I'm creating a dual axis and labeling the line chart at the bottom right ("unpivotet1") of the "Lost"-marks:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":840} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__08__Dialog-2019-08-07-15-50-35.jpg" alt="Dialog 2019-08-07 15-50-35.jpg" class="wp-image-840"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":842} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__08__Tableau-Steve_unpivotet-2019-08-07-15-53-18.jpg" alt="Tableau - Steve_unpivotet 2019-08-07 15-53-18.jpg" class="wp-image-842"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>That's it!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Wrap Up</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I admit, this is advanced stuff, but there might be some good use cases for this, like mentioned above.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Let's for example have a look at the automatically generated mobile layouts:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><em>Tablet</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":849} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__08__Tableau-blog-polygon-waterfall-from-PUBLIC.TABLEAU.COM-DEFAULT-2019-08-07-20-55-25.jpg" alt="Tableau - blog polygon waterfall [from PUBLIC.TABLEAU.COM (DEFAULT)] 2019-08-07 20-55-25.jpg" class="wp-image-849"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p><em>Phone</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":851} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__08__Tableau-blog-polygon-waterfall-from-PUBLIC.TABLEAU.COM-DEFAULT-2019-08-07-20-56-36.jpg" alt="Tableau - blog polygon waterfall [from PUBLIC.TABLEAU.COM (DEFAULT)] 2019-08-07 20-56-36.jpg" class="wp-image-851"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The waterfall chart itself works without further ado, I would only get rid of the labels in the phone layout.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The one obvious disadvantage - beside the need of an extra copy of the data - is, that we cannot use a date field on columns. So, normally, you would have to bring in a second sheet to show the month names.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>In this case, I used a custom format for the axis, which makes the chart obviously static here. So be careful doing this!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":843} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__08__Form-2019-08-07-16-03-46.jpg" alt="Form 2019-08-07 16-03-46.jpg" class="wp-image-843"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I hope you enjoyed reading and that you'll find own use cases for both approaches, the <a href="https://www.datarevelations.com/the-churn-dashboard-explained.html" target="_blank" rel="noopener noreferrer">Gantt approach</a> and this POLYGON approach.</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

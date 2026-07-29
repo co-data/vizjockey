@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Labeling in Axis Hierarchies · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">September 27, 2018 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Dynamic Labeling in Axis Hierarchies</h1>
+    <div class="post-cats"><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>For this week's #workoutwednesday challenge I recreated a viz by Rody Zakovich (click to play with the interactive version on Tableau Public).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":403,"linkDestination":"custom"} -->
+<figure class="wp-block-image"><a href="https://public.tableau.com/shared/JT5TZW6QY?:display_count=yes"><img src="../images/wp-content__uploads__2018__09__screenshot.jpg" alt="screenshot" class="wp-image-403"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>What I like most about these challenges is that I have to stretch myself a lot. Yes, I'm still failing sometimes to implement all these evil tricks by Ann, Rody or Luke, but I really feel that I learn a lot. And there have already been cases, where I could take this new knowledge and create other/own use cases, like for example in last week's post on <a href="http://vizjockey.wpcomstaging.com/2018/09/21/custom-scroll-control-for-synchronized-scrolling/">synchronized scrolling</a> or in this post on&nbsp;Dynamic Labeling &amp; Axis Hierachies.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:more -->
+<!--more-->
+<!-- /wp:more -->
+
+<!-- wp:paragraph -->
+<p><strong>So what's the problem with labels and axis hierarchies?</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>When you use for example a date on columns, Tableau allows the user of your dashboard to drill this date dimension up and down.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><em>Profit by Month:</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":404} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__09__blog-1.jpg" alt="blog 1" class="wp-image-404"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p><em>Profit by Quarter:</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":405} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__09__blog-2.jpg" alt="blog 2" class="wp-image-405"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Now look at the axis label: For the case that you use a custom label (you changed the label of your axis by 'edit axis') Tableau isn't able to change the label based on the selected hierarchy level anymore. It labels the axis "MONTH of Order Date" statically.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>There is a way to deal with this problem by using parameters, like described in this <a href="http://www.vizzingdata.com/tableau-tips-changing-date-granularity-in-x-axis/" target="_blank" rel="noopener noreferrer">blogpost</a>&nbsp;found in the Tableau Community Forum by&nbsp;Rahul Singh.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>In this post I want to share a way to label a viz by the chosen hierarchy level dynamically <em>without</em> using a parameter, meaning that it is still possible to use the little "+" and "-" for drilling.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This can be done in the axis label by using the default label, I used the sheet title to create this:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":406} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__09__gif2.gif" alt="gif" class="wp-image-406"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>If you want to recreate this, these are the steps:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>1. Create a string calculation</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Basically it is just one calculated field/string calculation you need. To create this you have to explore your hierarchy first to know about the number of levels in your hierarchy. In my case I had year/quarter/month/week/day. Then I'm counting the number of elements on each hierarchy level by using the 'datediff' formula (I could have also used LODs to do the same) to compare the result with size(), that is counting the rows in my partition. I also wanted the hierarchy level to be displayed in capital letters, therefore I used the upper() formula.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":407} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__09__blog-3.jpg" alt="blog 3" class="wp-image-407"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Make sure that size() is computed in the right direction, in my case across the table.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>2. Edit the sheet title</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>All you have to do then is to insert this calculated field and the measure name (in this case a parameter) in your title!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":408} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__09__blog-4.jpg" alt="blog 4" class="wp-image-408"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>That's it!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":403,"linkDestination":"custom"} -->
+<figure class="wp-block-image"><a href="https://public.tableau.com/shared/JT5TZW6QY?:display_count=yes" target="_blank" rel="noopener noreferrer"><img src="../images/wp-content__uploads__2018__09__screenshot.jpg" alt="screenshot" class="wp-image-403"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Hope you enjoyed this post and that you will find use cases for this!</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

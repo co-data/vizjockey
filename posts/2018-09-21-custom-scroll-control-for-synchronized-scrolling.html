@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom Scroll Control for Synchronized Scrolling · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">September 21, 2018 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Custom Scroll Control for Synchronized Scrolling</h1>
+    <div class="post-cats"><span class="cat-tag">Business</span><span class="cat-tag">Table Calculations</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>Custom Scroll Control for Synchronized Scrolling. — When I did this week's #workoutwednesday challenge, I learned how to use the Index-Formula to filter measures within a view to create the BANs in my viz (click the image to play with the interactive version on Tableau Public). Probably not too spectacular to many of you.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":384,"linkDestination":"custom"} -->
+<figure class="wp-block-image"><a href="https://public.tableau.com/views/SALESvs_PROFITWoW/Dashboard1?:embed=y&amp;:display_count=yes" target="_blank" rel="noopener noreferrer"><img src="../images/wp-content__uploads__2018__09__screenshot-wow.jpg" alt="#workoutwednesday" class="wp-image-384"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>When I was thinking about this new finding I remembered a discussion on twitter where some guys discussed their need for synchronized scrolling in multiple sheets on their business dashboards. There is also an <a href="https://community.tableau.com/ideas/3086?signin=6089019be7ecbe722ae51b6c67cef211" target="_blank" rel="noopener noreferrer">idea in the Tableau Community</a> Forum to implement this as a standard feature in upcoming Tableau versions with already lots of votes.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:more -->
+<!--more-->
+<!-- /wp:more -->
+
+<!-- wp:paragraph -->
+<p>I used my new knowledge about the index-formula to create a workaround for such a synchronized scrolling like in this example (click to play with the interactive version on Tableau Public).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":385,"linkDestination":"custom"} -->
+<div class="wp-block-image"><figure class="aligncenter"><a href="https://public.tableau.com/views/CustomScrollControl/Dashboard1?:embed=y&amp;:display_count=yes&amp;publish=yes" target="_blank" rel="noopener noreferrer"><img src="../images/wp-content__uploads__2018__09__gif.gif" alt="Custom Scroll Control for Synchronized Scrolling " class="wp-image-385"/></a></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p><em>(There are for sure better ways to visualize Sales and Profit, so please take this visualization just as an example.)</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>If you have two or multiple tables or graphs with the same granularity (imo the only case where synchronized scrolling does make sense) und you feel the need for this, just implement the following few formulas in your viz:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>1. Create two index formulas</h3>
+<!-- /wp:heading -->
+
+<!-- wp:image {"id":386} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__09__ic.jpg" alt="index columns" class="wp-image-386"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":387} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__09__ir.jpg" alt="index rows" class="wp-image-387"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>and make them discrete.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":388} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__09__discr.jpg" alt="convert to discrete" class="wp-image-388"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>2. Add both formulas to your viz</h3>
+<!-- /wp:heading -->
+
+<!-- wp:image {"id":390} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__09__viz1.jpg" alt="bring formulas to viz" class="wp-image-390"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Make sure that Index Columns is computed <strong>across</strong> the table and Index Row <strong>down</strong> the table.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>3. Create two "Scroll-Parameters"</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Create two parameters like this one:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":391} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__09__p1.jpg" alt="Create parameters" class="wp-image-391"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Note: It has to be a range-parameter to get the little arrows for controlling the parameter.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>4. Create conditional filters</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>That's the trick: with this custom scroll control you don't actually scroll but filter rows and columns out of the viz.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Create two boolean calculations to filter the viz on Index Column and/or Index Rows:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":392} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__09__filter1.jpg" alt="Filter on Columns" class="wp-image-392"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":393} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__09__f2.jpg" alt="Filter on rows" class="wp-image-393"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>5. Bring the filters to your viz</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Make again sure that the filter Index Columns is computed <strong>across</strong> the table and the filter Index Row is cumputed&nbsp;<strong>down</strong> the table. Both boolean calcs have to be 'true'.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":394} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__09__filter-3.jpg" alt="Applying filters" class="wp-image-394"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>6. Implement Custom Scroll Control for Synchronized Scrolling</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Create the dashboard. For the real look and feel make sure that your tables or vizzes have same widths and heights. I hid the headers for the index-dimensions and customized the parameter not showing the readout box.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":395,"linkDestination":"custom"} -->
+<figure class="wp-block-image"><a href="https://public.tableau.com/views/CustomScrollControl/Dashboard1?:embed=y&amp;:display_count=yes&amp;publish=yes" target="_blank" rel="noopener noreferrer"><img src="../images/wp-content__uploads__2018__09__dashboard.jpg" alt="Custom Scroll Control for Synchronized Scrolling " class="wp-image-395"/></a><figcaption>Custom Scroll Control for Synchronized Scrolling</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>That's it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Custom Scroll Control for Synchronized Scrolling: A quite simple approach, I wouldn't be surprised if it has been 'invented' before (but haven't searched for it).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Hope you enjoyed reading and find use cases for this!</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

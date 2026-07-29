@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Becoming a Tableau Desktop Specialist - Part 2: Data Connections &amp; Data Properties · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">September 10, 2019 &nbsp;·&nbsp; christinerietmann</div>
+    <h1>Becoming a Tableau Desktop Specialist - Part 2: Data Connections &amp; Data Properties</h1>
+    <div class="post-cats"><span class="cat-tag">Desktop Specialist Exam</span><span class="cat-tag">Fundamentals</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>On my way to become a Tableau Desktop Specialist we will finish the first topic this week: <strong>Connecting to &amp; Preparing Data. </strong>Therefore, we look at <strong>data connections</strong> and how to <strong>manage data properties</strong>. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This blog is a part of the "Becoming a Tableau Desktop Specialist Series". Check out the further posts to learn more about it:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li><a href="https://vizjockey.wpcomstaging.com/2019/08/28/becoming-a-tableau-desktop-specialist/">Introduction</a></li><li><a href="https://vizjockey.wpcomstaging.com/2019/09/03/becoming-a-tableau-desktop-specialist-part-1-create-and-save-data-connections/">Create and Save Data Connections</a></li><li>Connecting and Preparing Data</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:more -->
+<!--more-->
+<!-- /wp:more -->
+
+<!-- wp:heading -->
+<h2>"Modify data connections"</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>There are many different ways to modify your data connections. And we distinguish between three main types: </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li>Joins</li><li>Unions</li><li>Blends</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Joins</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Let's start with joins. A join offers you the opportunity to <strong>combine information from multiple tables</strong>. The combination has to be based on at least one shared field. You can choose between different join types. These types have an impact on how your data will be combined.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I found the following overview on the <a rel="noreferrer noopener" aria-label=" (opens in a new tab)" href="https://help.tableau.com/current/pro/desktop/en-us/joining_tables.htm" target="_blank">Tableau website</a>. Moreover, the Tableau website offers a <a href="https://www.tableau.com/learn/tutorials/on-demand/join-types-union?product=tableau_desktop%2Btableau_prep&amp;version=tableau_desktop_2019_2%2Btableau_prep_2019_2_1&amp;topic=connecting_data">free training </a><a href="https://www.tableau.com/learn/tutorials/on-demand/join-types-union?product=tableau_desktop%2Btableau_prep&amp;version=tableau_desktop_2019_2%2Btableau_prep_2019_2_1&amp;topic=connecting_data" target="_blank" rel="noreferrer noopener" aria-label="video (opens in a new tab)">video</a> that provides a lot of information. This is why I think it is not necessary to write&nbsp;the facts down again.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1028} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/vizjockey.com__wp-content__uploads__2019__09__Bildschirmfoto-2019-09-04-um-09.43.48.png" alt="" class="wp-image-1028"/><figcaption>Description of join types</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Unions</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A union is another possibility to combine your data. But, compared to joins, <strong>unions add rows</strong> and not columns. This is why unions are described as vertical and joins as horizontal. Unions make the table longer and joins make the table wider. For unions, the tables should have the same number of<strong> </strong>columns. Moreover, the field names and data types <strong>should match</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Important to know is that Tableau always follows the behavior of 'union all'. The above-listed video includes the following explanation of 'union all':</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:quote -->
+<blockquote class="wp-block-quote"><p>"All rows will be returned in the union, even if there are duplicate values for some rows." <em>In Tableau, each partition can be identified based on the automatically generated dimension '</em><strong><em>Table Name</em></strong><em>'</em>, "which indicates metadata about the union’s source.<br>It’s worth noting that if <strong>field names don’t match</strong> across the unioned data sources, Tableau will function similarly to an <strong>Outer join</strong>, appending the new rows and new columns, with nulls as needed. If the new columns should be considered the same field, the columns can be merged in the data grid."</p></blockquote>
+<!-- /wp:quote -->
+
+<!-- wp:paragraph -->
+<p>For more detailed information look <a rel="noreferrer noopener" aria-label="here (opens in a new tab)" href="https://help.tableau.com/current/pro/desktop/en-us/union.htm" target="_blank">here</a> or read this <a href="https://www.tableau.com/sites/default/files/join_types_with_union_transcript.pdf" target="_blank" rel="noreferrer noopener" aria-label=" (opens in a new tab)">description</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Another source I can highly recommend is this <a href="https://www.kenflerlage.com/2018/09/sql-part2.html" target="_blank" rel="noreferrer noopener" aria-label=" (opens in a new tab)">blog</a> from Ken Flerlage.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Blends</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A blend brings your data from different data sources together <strong>into a single view</strong>. With a blend, Tableau will send separate queries to the data sources and then aggregate the results. Therefore, Tableau needs at least <strong>one common field between the data sources</strong>. Tableau recognizes fields with the same name, but you can also manually define a relationship. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1035} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-04-um-10.33.47-2.png" alt="" class="wp-image-1035"/><figcaption>Define a relationship between data sources</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>While working with blends you always have to take care of which data source <strong>you put first into the view</strong>. The first one is your <strong>primary source</strong>. The other one is the <strong>secondary source</strong>. The primary source has a blue checkmark next to the data source and the secondary source shows an orange checkmark. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1039,"width":214,"height":169} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-04-um-10.53.03.png" alt="" class="wp-image-1039" width="214" height="169"/><figcaption>symbols for a primary and secondary source</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>There are two more symbols you should know: The red link and the grey broken link. The red link shows the common field (or fields) which is (are) used for the blend. The grey broken link marks all potential but currently unused fields. You can change this by clicking the grey link or red link. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1041} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-04-um-10.58.46.png" alt="" class="wp-image-1041"/><figcaption>symbols for the common fields</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>You can change the primary and secondary sources when using blends for every worksheet.&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Differences Between Joins and Blends</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Now that we have an overview, I want to go more into detail and discuss the <strong>differences between joins and blends</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The first difference is that joins combine data from the <strong>same data source</strong> and blends combine data from <strong>different data sources</strong>. This is easy to understand and to remember. Moreover, a blend doesn't combine the data on row level. Tableau will always send separate queries to different data sources.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>During my research I found the following statement from<a href="https://community.tableau.com/thread/202184" target="_blank" rel="noreferrer noopener" aria-label=" (opens in a new tab)"> Tharashasank Davuluru</a>:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:quote -->
+<blockquote class="wp-block-quote"><p>“A blend is a post-aggregate left join. That is, the data on the secondary source is grouped by the dimension being joined, and then left-joined with the primary.”&nbsp;</p></blockquote>
+<!-- /wp:quote -->
+
+<!-- wp:paragraph -->
+<p>This is what I really want to understand. Let’s go through this statement step by step.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Secondary source</strong>: we remember that the first data source we bring into the view is the primary source and the other one is the secondary source.&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Group by:</strong> I found a good description on Ken Flerlage's blog. He says that 'group by' “allows us to specify the level of detail at which we wish to aggregate our data”.<br>In our case, the dimension for the 'group by' is always the dimension that is being 'joined'. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>left-join</strong>: So, after the aggregation our data will be joined.  And we have already learned the characteristics of a left join. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:quote -->
+<blockquote class="wp-block-quote"><p>“The left part of the join means members of the secondary that have no equivalent in the primary do not get put in the results, but if there are members of the primary without a corresponding member of the secondary, they are joined (or blended in this case) with NULL.”</p></blockquote>
+<!-- /wp:quote -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Cross-database join</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>For this topic, I can highly recommend watching this <a href="https://www.youtube.com/watch?v=syTPe5VCC2M" target="_blank" rel="noreferrer noopener" aria-label=" (opens in a new tab)">presentation</a> from Marianne Shaw and Dmitry Chirkov from Tableau Conference 2017.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I already told you that joins combine data from one data source, but there is also an option to use a join for <strong>combining different data sources</strong>: It's called <strong>cross-database join</strong>. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Cross-database joins are similar to blends. Both can combine data from a different data source, the difference is <strong>when</strong> the (left) join happens.<strong> </strong>We have already learned that a join happens on row-level and the same applies to cross-database joins. Row-level joins can end up with a <strong>replication problem</strong>. This can cause incorrect aggregations if your row level of detail and your viz level of detail is not the same. <br>A blend will <strong>aggregate</strong> the results from the secondary data source <strong>first</strong> and then join the data sources. This prevents duplicate values when your data sources have different granularity.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>If you think you are on the safe side if you always use data blending I have to disappoint you. In some cases, you can't use blending and have to choose the cross-database join. Again, a blend tries to aggregate over the linking fields before it joins the data. But what happens when you try to aggregate strings is that Tableau will show you a star (*), because there is no way to aggregate two different strings.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Another problem of data blending is that you cannot <strong>chain together data</strong> <strong>sources</strong>. A blend needs a single primary source because the primary source will be extended by the multiple secondaries.  Furthermore, you <strong>cannot create extracts</strong> over multiple data sources. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The last thing I want to add is the fact that blends <strong>always use a left join</strong>. When you work with cross-database joins you can choose between the different join types. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Sources: </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li><a href="https://www.tableau.com/learn/tutorials/on-demand/cross-database-joins?product=tableau_desktop%2Btableau_prep&amp;version=tableau_desktop_2019_2%2Btableau_prep_2019_2_1&amp;topic=connecting_data">Tableau free training video: Cross-database join</a></li><li><a href="https://www.quora.com/What-is-the-difference-between-cross-database-join-and-data-blending-in-Tableau">Difference between blend and join</a> <em>by quora</em></li><li><a href="https://www.edureka.co/blog/tableau-data-blending/">The application of a blend</a> <em>by edurek</em>a</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3} -->
+<h3><strong>Approach in Tableau </strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":4} -->
+<h4>Join</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>To create a join in Tableau you connect to your data source and drag the first table into the field. Then you double click on the second table. When connected to a database you can also use custom SQL queries and join them. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1073} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/vizjockey.com__wp-content__uploads__2019__09__Bildschirmfoto-2019-09-05-um-11.06.52.png" alt="" class="wp-image-1073"/><figcaption>Create a join</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:image {"align":"center","id":1074} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/vizjockey.com__wp-content__uploads__2019__09__Bildschirmfoto-2019-09-05-um-11.08.11.png" alt="" class="wp-image-1074"/><figcaption>Create a join</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Click on the circle to choose the join type and the field(s) on which the join should base. It is also possible to define <strong>join calculations</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1075} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-05-um-11.13.08.png" alt="" class="wp-image-1075"/><figcaption>Define the join clause</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":4} -->
+<h4>Union</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A simple opportunity to create a union is to drag a table into the field and then <strong>drag the second table under the existing table</strong>. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For tables that are not shown in the left pane, you can <strong>define the union manually</strong> or you can use the <strong>wildcard search</strong>. For both the first step is to click on 'New Union' on the left pane on your data editing interface. More detailed information you can find <a rel="noreferrer noopener" aria-label=" (opens in a new tab)" href="https://help.tableau.com/current/pro/desktop/en-gb/union.htm" target="_blank">here</a>. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1078} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-05-um-11.21.11.png" alt="" class="wp-image-1078"/><figcaption>create a union</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":4} -->
+<h4>Blend</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>To blend your data you have to add a <strong>new data source</strong> first. To link the data you can use the above-listed symbols<em> </em>(red link &amp; grey broken link) like described above.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1080} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-05-um-11.27.25.png" alt="" class="wp-image-1080"/><figcaption>The first option to add a new data source</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:image {"align":"center","id":1081,"width":389,"height":422} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-05-um-11.28.47.png" alt="" class="wp-image-1081" width="389" height="422"/><figcaption>second option to add a new data source</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":4} -->
+<h4>Cross-database join </h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>To make a cross-database join you have to add a <strong>new connection</strong> first. And then follow the same steps that I have explained earlier for joins. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1094} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-05-um-13.01.24.png" alt="" class="wp-image-1094"/><figcaption>Add a data connection</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Enough talked and written about joins, unions and blends. Let's head over to the next topic!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>"Manage data properties"</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Now we want to take a look at our opportunities for managing data properties. I will show you how to do this in Tableau for the following examples:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li>Rename a data field</li><li>Assign an alias to a data value&nbsp;</li><li>Assign a geographic role to a data field&nbsp;</li><li>Change data type for a data field&nbsp;</li><li>Change default properties for a data field: </li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>All your changes <strong>do not influence the underlying data</strong> because Tableau is only referencing the data (remember <a href="https://vizjockey.wpcomstaging.com/2019/09/03/becoming-a-tableau-desktop-specialist-part-1-create-and-save-data-connections/">last week's post</a> on changing metadata<em>)</em>. Setting your data properties cleverly is something that can make your work in Tableau much easier :).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>To be honest I didn't care about data properties until last week. So, last week I worked on a dashboard and from my point of view and my actual Tableau level this dashboard included a lot of calculations. One of my calculations only <strong>showed</strong> <strong>ones and zeros</strong> and I thought I made a mistake. It took me over forty minutes to recognize that I only had to change the number format to percentage to get the right value. Klaus then showed me how to set the number format in the default properties to not run into this issue again.<br>Well, today I think setting the '<strong>default properties</strong>' before creating the view is just a smart way to save me from doing the same formatting over and over again. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Rename a data field</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>By renaming your data fields you can ensure that all names are unique and easy to understand.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1086,"width":355,"height":557} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__09__rename-data-fields.png" alt="" class="wp-image-1086" width="355" height="557"/><figcaption>Rename data fields</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Assign an alias to a data value</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Aliases give you the opportunity to <strong>rename individual members</strong> of a dimension to be shown in the view. But, be careful when using these members in calculations because Tableau draws on the original data. So, if you create e.g. an IF-statement you must indicate the original name of the member.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1184,"width":277,"height":378} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-09-um-13.27.38.png" alt="" class="wp-image-1184" width="277" height="378"/><figcaption>Assign an alias</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:image {"align":"center","id":1185,"width":262,"height":235} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-09-um-13.28.32.png" alt="" class="wp-image-1185" width="262" height="235"/><figcaption>Assign an alias</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Assign a geographic role to a data field</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>If Tableau doesn't recognize automatically that a data field is geographic, you can define the geographic role manually. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1088,"width":338,"height":508} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__09__Assign-geographic-role.png" alt="" class="wp-image-1088" width="338" height="508"/><figcaption>Assign a geographic role</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Change data type for a data field</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>You can choose between different options to change the data type. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1090,"width":358,"height":544} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__09__Change-datatype.png" alt="" class="wp-image-1090" width="358" height="544"/><figcaption>The first option to change the data type</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:image {"align":"center","id":1187} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-09-um-13.35.36.png" alt="" class="wp-image-1187"/><figcaption>Second option to change the data type</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Furthermore, it is also possible to change the data type in the data source.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Change default properties for a data field</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>For measures</strong> you have five options to <strong>edit a data field's default properties</strong>. The first option is to write a <strong>comment</strong> which will be shown when hovering the data field in the data pane. You can also define a <strong>colour</strong> and a<strong> number format</strong>. Furthermore, you can set the <strong>default aggregation</strong> and determine how <strong>totals</strong> will be computed. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1091,"width":370,"height":563} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__09__Default-Properties.png" alt="" class="wp-image-1091" width="370" height="563"/><figcaption>Default properties for measures</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p><strong>For dimensions</strong> the options are slightly different. It's possible to sort your dimension, to set a default shape, and to set date properties. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1189,"width":431,"height":293} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-09-um-13.50.27.png" alt="" class="wp-image-1189" width="431" height="293"/><figcaption>Default properties for dimensions</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Additional Information: this <a href="https://help.tableau.com/current/pro/desktop/en-us/tips_visualcues.htm" target="_blank" rel="noreferrer noopener" aria-label=" (opens in a new tab)">website</a> lists a lot of symbols and explain their meaning. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Modifying data connections</strong> is such a big topic, but I hope this blog gave you a good overview and mentioned enough additional resources to dig more into the details. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I am happy about your feedback, you can reach out to me on <a href="https://twitter.com/ch_rietmann">Twitter</a> or in the comments below. Stay tuned until next week and the next episode of 'Becoming a Tableau Desktop Specialist'!</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

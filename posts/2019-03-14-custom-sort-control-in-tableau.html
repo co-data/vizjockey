@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom Sort Control in Tableau · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">March 14, 2019 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Custom Sort Control in Tableau</h1>
+    <div class="post-cats"><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>This week I had a lot of fun recreating Lorna Eden's #WorkoutWednesday2019 challenge. One key element was to implement a custom sort control (click to play with the interactive version on Tableau Public):</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":687,"linkDestination":"custom"} -->
+<figure class="wp-block-image"><a href="https://public.tableau.com/views/Profit-WhereandWhatWoW201911_15525910451050/Dashboard1?:embed=y&amp;:display_count=yes" target="_blank" rel="noopener noreferrer"><img src="../images/wp-content__uploads__2019__03__WoW-112019.jpg" alt="WoW 11:2019" class="wp-image-687"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p><span style="color: var(--color-text);">We should use a parameter to allow a sort by (city) A-Z, (city) Z-A, (profit) asc, and (profit) desc.</span></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I really loved to see how everyone found her or his way to implement this.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Create a Sort Parameter</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>First thing you need isto create is a sort parameter. I created this one:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":695} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__03__Edit-Parameter-Sort-by-2019-03-15-15-38-49.jpg" alt="Edit Parameter [Sort by] 2019-03-15 15-38-49.jpg" class="wp-image-695"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I chose an integer parameter mainly because it is easier to reference in the calculated field you have to create in the next step.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Create a calculated field</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Basically, there are two ways to do it:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol><li>Create a sort-field <strong>without</strong> table calculations, that can be selected in the dimension field under 'sort by -&gt; field' (you cannot use table calculation as a&nbsp;'sort by'-field).<br>
+You can do this by using the <strong>ASCII-formula</strong>. ASCII&nbsp;<span style="color: var(--color-neutral-600);"><span style="color: var(--color-neutral-600);">Returns the ASCII code for the first character of a string, for example 65 for A and 66 for B.<br>
+<figure><img class="alignnone  wp-image-688" src="../images/wp-content__uploads__2019__03__Tableau-Profit-Where-and-What-WoW-201911-from-PUBLIC.TABLEAU.COM-DEFAULT-2019-03-14-22-12-30.jpg" alt="Tableau - Profit- Where? and What? WoW 2019:11 [from PUBLIC.TABLEAU.COM (DEFAULT)] 2019-03-14 22-12-30" width="529" height="499"></figure></span></span>For the A-Z and Z-A order you can then sort on <strong>avg(ASCII_code)</strong> for ascending and<br>
+<strong>-avg(ASCII_code)</strong> for descending. For sorting by profit you can sort on <strong>sum(profit)</strong> for descending and <strong>-sum(profit)</strong> for ascending.</li><li>Create a calculation that <strong>includes</strong> table calculations, make it discrete and use it as a hidden dimension in the view (that's how I did it).<br>
+Here's my calculated field:<br>
+<figure><img class="alignnone size-full wp-image-689" src="../images/wp-content__uploads__2019__03__Dialog-2019-03-14-22-16-02.jpg" alt="Dialog 2019-03-14 22-16-02.jpg" width="1104" height="654"></figure><br>
+I love how you can use one identical formula for both sorting on numbers and strings. And I love how the rank formula allows you to define the sort order explicitly, instead of using a negative sign like shown in the first approach.</li></ol>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Implement the sort field in the view</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Last step is to implemented it in the view:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":696} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__03__Tableau-Profit-Where-and-What-WoW-201911-from-PUBLIC.TABLEAU.COM-DEFAULT-2019-03-15-15-51-45.jpg" alt="Tableau - Profit- Where? and What? WoW 2019:11 [from PUBLIC.TABLEAU.COM (DEFAULT)] 2019-03-15 15-51-45" class="wp-image-696"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Make sure to calculate the ranks on the right level of detail. In my case, I used a combined field of city and abbreviation, that's why I had to compute my ranks using these dimensions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":690} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__03__Tableau-Profit-Where-and-What-WoW-201911-from-PUBLIC.TABLEAU.COM-DEFAULT-2019-03-14-22-17-00.jpg" alt="Tableau - Profit- Where? and What? WoW 2019:11 [from PUBLIC.TABLEAU.COM (DEFAULT)] 2019-03-14 22-17-00.jpg" class="wp-image-690"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>For the final view I hid the sort view header and was ready to go.<br>
+</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Nice! 😊</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>There are many use cases for sort controls like this, allowing users to play with the sorting!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Hope you find own use cases for this and enjoyed reading.</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

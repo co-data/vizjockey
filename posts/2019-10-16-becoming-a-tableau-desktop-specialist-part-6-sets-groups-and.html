@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Becoming a Tableau Desktop Specialist - Part 6: Sets, Groups and Filters · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">October 16, 2019 &nbsp;·&nbsp; christinerietmann</div>
+    <h1>Becoming a Tableau Desktop Specialist - Part 6: Sets, Groups and Filters</h1>
+    <div class="post-cats"><span class="cat-tag">Desktop Specialist Exam</span><span class="cat-tag">Fundamentals</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>Welcome back! This week I will write about Sets, Groups and Filters. These are all useful instruments for analyzing your data. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Check out the further posts of this series to learn more about it:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li><a href="https://vizjockey.wpcomstaging.com/2019/08/28/becoming-a-tableau-desktop-specialist/">Introduction</a></li><li><a href="https://vizjockey.wpcomstaging.com/2019/09/03/becoming-a-tableau-desktop-specialist-part-1-create-and-save-data-connections/">Create and Save Data Connections</a></li><li><a rel="noreferrer noopener" href="https://vizjockey.wpcomstaging.com/2019/09/10/becoming-a-tableau-desktop-specialist-part-2-data-connections-data-properties/" target="_blank">Connecting and Preparing Data</a></li><li><a rel="noreferrer noopener" href="https://vizjockey.wpcomstaging.com/2019/09/18/becoming-a-tableau-desktop-specialist-part-3-dimensions-and-measures/" target="_blank">Dimensions and Measures</a></li><li><a rel="noreferrer noopener" aria-label="Discrete vs. Continuous &amp; Aggregated vs. Dis-aggregated (opens in a new tab)" href="https://vizjockey.wpcomstaging.com/2019/09/24/becoming-a-tableau-desktop-specialist-part-4-discrete-vs-continuous-aggregated-vs-dis-aggregated/" target="_blank">Discrete vs. Continuous &amp; Aggregated vs. Dis-aggregated</a></li><li><a href="https://vizjockey.wpcomstaging.com/2019/10/01/becoming-a-tableau-desktop-specialist-part-5-create-basic-charts/" target="_blank" rel="noreferrer noopener" aria-label="Create basic charts  (opens in a new tab)">Create basic charts</a></li><li>Sets, Filters &amp; Groups</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:more -->
+<!--more-->
+<!-- /wp:more -->
+
+<!-- wp:heading -->
+<h2>Create a set&nbsp;</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Creating a set allows you to define a <strong>subset of data</strong> as a new custom field. Once you created your set it appears at the bottom of your data pane. The icon typically shows <strong>two overlapping circles</strong>, but some other icons are possible. <br>The following overview can be found in the <a href="https://www.tableau.com/learn/tutorials/on-demand/creating-sets?_ga=2.199438574.1153478164.1568628587-1716428747.1566564439">free training video</a> of Tableau.&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1510} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-17-um-11.09.59.png" alt="" class="wp-image-1510"/><figcaption>The different icons for a set</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>There are two options to create a set and we have to distinguish between <strong>dynamic sets</strong> and <strong>constant sets</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li>creating sets from marks</li><li>creating sets from a computation</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>It is important to notice that these sets are not the same. When you look at the editing interface you can see the difference, but let's start from the beginning. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Creating sets from marks</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The first option I am going to show you will only allow to create constant sets. Therefore, you select marks from the view and click on the icon in the tooltip.&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1623} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/vizjockey.com__wp-content__uploads__2019__09__Bildschirmfoto-2019-09-30-um-13.05.49.png" alt="" class="wp-image-1623"/><figcaption>Creating sets from marks</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>This will <strong>create a set with all marks being selected </strong>by default, but it is also possible to <strong>exclude</strong> these marks which means that all the other marks will be a set. If you chose some marks by mistake, you could <strong>remove </strong>them by clicking the 'red x'. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1617,"width":332,"height":274} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-30-um-13.07.19.png" alt="" class="wp-image-1617" width="332" height="274"/><figcaption>Create a set</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:image {"align":"center","id":1618,"width":350,"height":288} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-30-um-13.08.21.png" alt="" class="wp-image-1618" width="350" height="288"/><figcaption>Exclude marks from a set</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:image {"align":"center","id":1619,"width":362,"height":298} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-30-um-13.08.54.png" alt="" class="wp-image-1619" width="362" height="298"/><figcaption>Remove marks</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>If you create a new set in the same view you can choose between:&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol><li>Create another new set&nbsp;</li><li>To add these marks to the existing set&nbsp;</li><li>To remove these marks from the existing set&nbsp;</li></ol>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Creating sets from a computation</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The second option is for creating constant and dynamic sets. Click on the dimension and say ‘Create’ and then choose ‘Set’. Now the editing face will open. Your options are similar to filter options. If you want to create a <strong>dynamic set</strong> you have to choose ‘Condition’ or ‘Top’. Every time you update your underlying data the set will <strong>automatically be updated</strong>, too.&nbsp;&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1588,"width":366,"height":399} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-27-um-13.42.52.png" alt="" class="wp-image-1588" width="366" height="399"/><figcaption>Creating sets from a computation</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:image {"align":"center","id":1590,"width":373,"height":468} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-27-um-13.44.19.png" alt="" class="wp-image-1590" width="373" height="468"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:image {"align":"center","id":1592,"width":358,"height":449} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-27-um-13.47.05.png" alt="" class="wp-image-1592" width="358" height="449"/><figcaption>Example of a dynamic set</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>More Options</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The additional option to <strong>combine sets</strong> generates further value for your analysis. To combine sets click on the set at the data pane and say ‘Create Combined Set’.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Another powerful way of defining set members is to use<strong> dashboard set actions. </strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Sources: </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li><a rel="noreferrer noopener" aria-label="Create sets (opens in a new tab)" href="https://help.tableau.com/current/pro/desktop/en-us/sortgroup_sets_create.htm" target="_blank">Create sets</a> <em>by help.tableau</em></li><li><a rel="noreferrer noopener" aria-label="Free Training Trascript: Creating Sets (opens in a new tab)" href="https://www.tableau.com/sites/default/files/creating_sets_transcript.p" target="_blank">Free Training Transcript: Creating Sets</a> <em>by tableau</em></li></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2>Create a Group </h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Groups slice our dimension and can help us to better organize our data. For instance, we could group our products into certain sub-categories and create a hierarchy. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Groups let us put data together in a way that makes sense for our analysis. Maybe we are not interested in sub-categories but we want to know which products make the most profit and which make less profit. So, we can also group our products by 'High-profit', 'Low-profit' and 'Others'.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A group is <strong>limited dynamic</strong>. This means that if the data set, for instance, gets updated and a new product is given, the new product will automatically put into the group 'Others'. You <strong>can't</strong> define a condition. This causes the problem that even if your 'new' product generates high-profit' it will be sorted to 'Others'.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Creating a group is very similar to creating a set. We have again the option to create a group from the view or from the data pane.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Create a group from the view</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>When we create a group from the view we distinguish between: </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li>Create a visual group</li><li>Create a group using labels&nbsp;</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>I had no idea what the differences between these two options could be. So I asked Klaus for help. He had also never heard about this but it didn't take him long to figure out what the difference is. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":4} -->
+<h4>Create a visual group</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>To create a visual group you only have to select the members/marks you want to include. Similar to creating a set, you can then use the icon in the tooltip to create the group.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1662} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-04-um-13.52.50.png" alt="" class="wp-image-1662"/><figcaption>Create a visual group</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>What happens is that your group will be added to the color shelf and <strong>highlighted</strong> in the view. You can also find it in the data pane with the typical symbol for a group: the <strong>paperclip</strong>. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1663} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Bildschirmfoto-2019-10-04-um-13.54.13.png" alt="" class="wp-image-1663"/><figcaption>Visual group</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"align":"center","id":1664} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-04-um-13.54.28.png" alt="" class="wp-image-1664"/><figcaption>A group in the data pane</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":4} -->
+<h4>Create a group using labels</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Instead of selecting marks to create the group, you can also select headers (or <em>labels</em>, under the assumption you have a discrete dimension in your view).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1666} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-04-um-14.56.43.png" alt="" class="wp-image-1666"/><figcaption>Create a group using labels</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>This time <strong>your view will change</strong>. The selected items will be replaced by the group. Also, there won't be highlighted items like we saw with the visual grouping. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Nevertheless, you can find the new group in the data pane. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1667} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Bildschirmfoto-2019-10-04-um-15.00.16.png" alt="" class="wp-image-1667"/><figcaption>Updated view</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"align":"center","id":1669} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-04-um-15.02.09.png" alt="" class="wp-image-1669"/><figcaption>Combined data</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Create a group from the data pane</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>To create a group from the data pane you have to right-click on a dimension and then chose 'Create' and say 'Group'.  A window will open where you can define your groups by marking the labels and then clicking on the group-button. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1636,"width":366,"height":306} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-30-um-17.43.14.png" alt="" class="wp-image-1636" width="366" height="306"/><figcaption>Create a group from the data pane</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:image {"align":"center","id":1672} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-04-um-15.25.54.png" alt="" class="wp-image-1672"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:image {"align":"center","id":1673} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-04-um-15.29.08.png" alt="" class="wp-image-1673"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Sources:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li><a rel="noreferrer noopener" aria-label="Creating a group - visual vs using labels  (opens in a new tab)" href="https://community.tableau.com/thread/292020" target="_blank">Creating a group - visual vs using labels </a><em>by community.tableau</em></li><li><a href="https://senturus.com/blog/how-to-create-groups-in-tableau/">How to create groups in tableau</a> <em>by senturus</em></li></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2>Organize dimensions into a hierarchy&nbsp;</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Tableau often organizes, for instance, date fields in one hierarchy, which we can use to <strong>drill down</strong> in our view. And of course, you can create own hierarchies. The only thing you have to do is to drag and drop your field on another field. Then the following window will open and you can set a name for your hierarchy.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1594} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-27-um-13.52.13.png" alt="" class="wp-image-1594"/><figcaption>Create a hierarchy</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Another option is - how could it be otherwise - right-click on the field and then say 'Hierarchy'. Now you can choose between adding your field to an existing hierarchy or creating a new hierarchy. The same steps are necessary to remove a field from a hierarchy.&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1596} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-27-um-13.53.52.png" alt="" class="wp-image-1596"/><figcaption>Create a new hierarchy or add your field to an existing hierarchy</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":1597} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-27-um-13.55.04.png" alt="" class="wp-image-1597"/><figcaption>Remove your field from the hierarchy</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Source: </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li><a href="https://help.tableau.com/current/pro/desktop/en-gb/qs_hierarchies.htm" target="_blank" rel="noreferrer noopener" aria-label="Create Hierarchies (opens in a new tab)">Create Hierarchies</a> <em>by tableau</em></li></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2>Add a filter to the view&nbsp;</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I think every one of us has an idea of what a filter does. Filters<strong> limit the number of records</strong> that are included in our view. (You can check that if you look at the number of marks, which Tableau gives you at the bottom left corner.)</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>It is very useful to have a further look at filters because in Tableau we can distinguish between 6 types of filters.&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol><li>Extract filters</li><li>Data source filters</li><li>Context filters&nbsp;</li><li>Dimension filters</li><li>Measure filters&nbsp;</li><li>Table calculation filters.&nbsp;</li></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>For the Desktop Specialist Exam, it is enough to concentrate on context filters, dimension filters, and measure filters.&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The most common way to filter is to add a pill from the data pane to the filter shelf. Then the filter dialog box will open and you can define your filter. Filter options will vary depending on the field you drag to the filter shelf.&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Dimensions:&nbsp;</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>As we talked about dimensions we've learned that in most cases dimensions contain discrete categorical data. If this is given, we can <strong>include or exclude values</strong> in the view.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1599} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-27-um-14.02.30.png" alt="" class="wp-image-1599"/><figcaption>Dimension filter</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>On the Tableau <a href="https://help.tableau.com/current/pro/desktop/en-us/filtering.htm" target="_blank" rel="noreferrer noopener" aria-label="website (opens in a new tab)">website</a>, you can find this explanation of the four tabs which are given in the dialog box.  </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1601,"width":370,"height":464} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-27-um-14.04.17.png" alt="" class="wp-image-1601" width="370" height="464"/><figcaption>Filter options for dimensions</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:quote -->
+<blockquote class="wp-block-quote"><p>General: Use the General tab to select the values you want to include or exclude.&nbsp;</p><p>Wildcard: Use the Wildcard tab to define a pattern to filter on. For example, when filtering on email addresses you might want to only include emails from a specific domain. You can define a wildcard filter that ends with "@gmail.com" to only include Google email addresses.</p><p>Condition: Use the Condition tab in the Filter dialog box to define rules to filter by. For example, in a view showing the average Unit Price for a collection of products, you may want to only show the Products that have an average unit price that is greater than or equal to $25. You can use the built-in controls to write a condition or you can write a custom formula.</p><p>Top: Use the Top tab in the Filter dialog box to define a formula that computes the data that will be included in the view. For example, in a view that shows the average Time to Ship for a collection of products, you can decide to only show the top 15 products by Sales. Rather than having to define a specific range for Sales (e.g., greater than $100,000), you can define a limit (top 15) that is relative to the other members in the field (products).</p><cite>Source: Tableau Website </cite></blockquote>
+<!-- /wp:quote -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Measures</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Remember what we said about measures. They normally contain quantitative data. So, we have to choose which<strong> range</strong> we want to filter. Due to the aggregation Tableau builds by default we first have to decide how our field should be aggregated.&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1602} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-27-um-14.10.51.png" alt="" class="wp-image-1602"/><figcaption>Measure filter</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:image {"align":"center","id":1603} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-27-um-14.10.27.png" alt="" class="wp-image-1603"/><figcaption>Define an aggregation</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I insert again the explanation from the Tableau website:&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1605} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-27-um-14.12.19.png" alt="" class="wp-image-1605"/><figcaption>Filter options for measures</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:quote -->
+<blockquote class="wp-block-quote"><p>Range of Values: Select the Range of Values option to specify the minimum and maximum values of the range to include in the view. The values you specify are included in the range.</p><p>At Least: Select the At Least option to include all values that are greater than or equal to a specified minimum value. This type of filter is useful when the data changes often so specifying an upper limit may not be possible</p><p>Most: Select the At Most option to include all values that are less than or equal to a specified maximum value. This type of filter is useful when the data changes often so specifying a lower limit may not be possible.</p><p>Special (Tableau Desktop only): Select the Special option to filter on Null values. Include only Null values, Non-null values, or All Values.</p><cite>Source: Tableau Website </cite></blockquote>
+<!-- /wp:quote -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Date filters</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>You have probably already realized that all topics are connected. Dates for instance were our common example for data fields which can either be continuous or discrete. This is why you won’t be surprised that you can filter a<strong> range of dates</strong> or <strong>discrete dates</strong>.&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1606} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-27-um-14.15.34.png" alt="" class="wp-image-1606"/><figcaption>Date filter</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Depending on your selection your data field on the filter shelf will be green or blue. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>How du you want to filter on? </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:quote -->
+<blockquote class="wp-block-quote"><p>Filter relative dates: Click Relative dates to define a range of dates that updates based on the date and time you open the view. For example, you may want to see Year to Date sales, all records from the past 30 days or bugs closed last week. Relative date filters can also be relative to a specific anchor date rather than today.</p><p>Filter a range of dates: Select Range of dates to define a fixed range of dates to filter. For example, you may want to see all orders placed between March 1, 2019, and June 12, 2019.&nbsp;</p><p>Filter discrete dates: Select a discrete date value in the dialog box if you want to include entire date levels. For example, if you select Quarters, you can choose to filter specific quarters (e.g. Q1, Q2, Q3, Q4) from your view, regardless of the year.&nbsp;</p><p>Latest date preset: If you want to ensure that only the most recent date in a data source is selected in the filter when the workbook is shared or opened, select a discrete date such as Month/Day/Year or Individual Dates and then, on the General tab, select Filter to latest date value when workbook is opened.</p><p>Filter individual dates: Select Individual dates to filter specific dates from your view.</p><p>Additional date filter options: When you select Relative dates or Range of dates, the Filter dialog box opens. In that dialog box, you can define a Starting date or Ending date. You can also select Special to include null dates, non-null dates, or all dates.</p><cite>Source: Tableau Website </cite></blockquote>
+<!-- /wp:quote -->
+
+<!-- wp:paragraph -->
+<p>After choosing your way of filtering the next window will look similar to one of the windows we discussed earlier. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Add a context filter&nbsp;</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Dimension filters can be converted to context filters. What happens is that all your remaining dimension and measure filters are no longer independent, because they will only filter the data which passes through the context filter. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This is due to the order of operations. As you can see, context filters are applied before dimension or measure filters.&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1773} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__10__order_of_operations_overall.png" alt="" class="wp-image-1773"/><figcaption>Tableau's Order of Operation <br>Source: help.tableau.com</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The image also shows that some calculations are computed before the data is filtered. Every time you use a <strong>fixed LOD</strong> in your view which needs to be filtered, you have to <strong>add the filter to context filter</strong>.&nbsp;Otherwise, the fixed LOD will be computed before the data gets filtered.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I've struggled so many times with LODs and filters, but not anymore :)</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Source: </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li><a href="https://help.tableau.com/current/pro/desktop/en-us/filtering.htm">Filter data from your views</a> <em>by help.tableau</em></li><li><a rel="noreferrer noopener" aria-label="Improved documentation of Order of Operations (opens in a new tab)" href="https://community.tableau.com/ideas/6906" target="_blank">Improved documentation of Order of Operations</a> <em>by community.tableau.com</em></li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>I am happy about your feedback, you can reach out to me on <a href="https://twitter.com/ch_rietmann">Twitter</a> or in the comments below.</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

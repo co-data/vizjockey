@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Your Tooltips · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">February 24, 2019 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Free Your Tooltips</h1>
+    <div class="post-cats"><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>When I was reading a news website earlier today I had this nice user experience when I was hovering this chart:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":629} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__02__vapiano-share-price.gif" alt="vapiano share price.gif" class="wp-image-629"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I really like that you don't have to follow the line chart to get the tooltip. Especially when you have a very thin line it can be hard in Tableau to hit the line to get the tooltip.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>So, how can this be done in Tableau? I experimented a little bit with set actions, but the performance wasn't good enough to come even close to the performance of my model. So, I finally ended up with this:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":630} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__02__free-tooltip.gif" alt="free tooltip.gif" class="wp-image-630"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>This technique has the same performance, however I had to get rid of the dot highlighting the corresponding value on the line chart. But nevertheless I think it can be useful in some limited use cases (having only one line and a free second axis).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>How can it be done?&nbsp;Very easily:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol><li>Create a line chart (again: with only one line!)</li><li>Calculate the maximum value of the measure for each point. You can do this by using an LOD-expression or a table calc.<br>
+I used this LOD-expression:<br>
+<figure><img class="alignnone  wp-image-631" src="../images/wp-content__uploads__2019__02__Dialog-2019-02-24-19-54-53.jpg" alt="Dialog 2019-02-24 19-54-53.jpg" width="510" height="256"></figure></li><li>Bring this measure to the first axis (and your original measure to the second), create a dual axis and synchronize axes.<br>
+<figure><img class="alignnone  wp-image-632" src="../images/wp-content__uploads__2019__02__Tableau-Book4-2019-02-24-19-58-35.jpg" alt="Tableau - Book4 2019-02-24 19-58-35.jpg" width="458" height="143"></figure></li><li>Select area from the marks card and set opacity to 0.<br>
+<figure><img class="alignnone  wp-image-633" src="../images/wp-content__uploads__2019__02__Monosnap-2019-02-24-19-59-35.jpg" alt="Monosnap 2019-02-24 19-59-35" width="197" height="428"></figure></li><li>Match the tooltips for both axes.</li></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>That's it!</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

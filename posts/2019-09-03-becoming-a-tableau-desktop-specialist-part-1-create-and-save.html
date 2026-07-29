@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Becoming a Tableau Desktop Specialist - Part 1: Create and Save Data Connections · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">September 03, 2019 &nbsp;·&nbsp; christinerietmann</div>
+    <h1>Becoming a Tableau Desktop Specialist - Part 1: Create and Save Data Connections</h1>
+    <div class="post-cats"><span class="cat-tag">Desktop Specialist Exam</span><span class="cat-tag">Fundamentals</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:heading -->
+<h2>Welcome back!</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>This week we will learn how to <strong>create and save data connections</strong>. This is part of the first skill measured in the Tableau Desktop Specialist Exam: <strong>Connecting to &amp; Preparing Data. </strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This blog is a part of the "Becoming a Tableau Desktop Specialist Series". Check out the introduction to learn more about it:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li><a href="https://vizjockey.wpcomstaging.com/2019/08/28/becoming-a-tableau-desktop-specialist/">Introduction</a></li><li>Create and Save Data Connections</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:more -->
+<!--more-->
+<!-- /wp:more -->
+
+<!-- wp:heading -->
+<h2>"Create a live connection to a data source"</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>First of all, when you open Tableau, you can see on the left side your options for connecting a data source in the <strong>Connect Pane</strong>. You can choose between connecting to a file or a server (click “More...” to see all opportunities). On the bottom of the connect pane you can find the saved data sources. (<em>Found on this </em><a href="https://help.tableau.com/current/pro/desktop/en-us/basicconnectoverview.htm"><em>Tableau Help</em></a><em> page.</em>)</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":967} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-02-um-16.09.12.png" alt="" class="wp-image-967"/><figcaption>The Connect Pane</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2>"Explain the differences between using live connections versus extracts"</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Next skill measured is to explain the differences between using live connections versus extracts. For this topic, there are a lot of information available and authors explain it very well. I couldn’t find better words for it so, let me just quote the essence of what I've found and show you where you can find more.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:quote -->
+<blockquote class="wp-block-quote"><p>“<strong>Live connections</strong> offer the convenience of real-time updates, with any changes in the data source reflected in Tableau. But live connections also <strong>rely on the database for all queries</strong>. And unlike extracts, databases are not always optimized for <strong>fast</strong> performance. With live connections, your data queries are only as fast as the database itself.” – <a href="https://www.tableau.com/about/blog/2016/4/tableau-online-tips-extracts-live-connections-cloud-data-53351">Diego Medrano</a></p></blockquote>
+<!-- /wp:quote -->
+
+<!-- wp:quote -->
+<blockquote class="wp-block-quote"><p>"A <strong>Tableau data extract</strong> is a compressed snapshot of data stored on disk and loaded into memory as required to render a Tableau viz” – <a href="https://www.tableau.com/about/blog/2014/7/understanding-tableau-data-extracts-part1">Gordon Rose</a></p></blockquote>
+<!-- /wp:quote -->
+
+<!-- wp:quote -->
+<blockquote class="wp-block-quote"><p>“When you create an extract from a local file (such as a .csv or an Excel workbook) or an on-premise database, you’re <strong>speeding up the workbook</strong> through optimization. As a result, Tableau doesn’t need the database to build the visualization. Instead, Tableau’s in-memory data engine queries the extract directly.”- Diego Medrano</p></blockquote>
+<!-- /wp:quote -->
+
+<!-- wp:paragraph -->
+<p>The biggest <strong>advantage</strong> of a data extract is that tableau can work faster especially when the visualization is complex and includes a big dataset, a lot of calculations, filters, etc. In return, you lose the real-time updates. This is why you have to <strong>refresh</strong> your data.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Zen Master <a rel="noreferrer noopener" aria-label="Ryan Sleeper (opens in a new tab)" href="https://twitter.com/ryanvizzes" target="_blank">Ryan Sleeper</a> indicates in his book 'Practical Tableau' that you don't need an extract, when your dataset is held on powerful, in-memory databases. In this case, working with live connections is recommended.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>In My Words</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The explanations include two words I didn’t understand immediately: 'On-premise database' and 'in-memory data engine'. For those of you who also have no clear understanding of these terms, maybe the further notes will help.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>'on-premise' or 'on-prem' refers to a database which is managed and maintained locally from a company itself. An opposite of an on-premises database is a cloud database.  In this case, the access to the database is provided as a service. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>When trying to find out what 'in-memory <strong>data engine</strong>' means, google only gives me explanations for the 'in-memory <strong>database</strong>' back. Sounds good, but I was not sure if the database and data engine are used synonymously. Luckily, I found a statement that says: A data engine is a “purpose-built analytic database for extracts”.   </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This is why I conclude that the explanation for in-memory databases will also fit for the in-memory data engine.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3><strong>So what is this all about:</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The main difference between the in-memory database and a traditional (on-prem) database is that the in-memory database is stored in a computer’s main memory (RAM) contrary to a traditional database stored on disk drives. This is the reason why the extract loads faster: the access to RAM is faster than to a disk drive.  </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Find my additional sources for this paragraph below: <br>1. <a href="https://www.hpe.com/us/en/what-is/on-premises-vs-cloud.html">Explanation of 'on-premises' </a> <em>by hpe</em><br>2. <a href="https://en.wikipedia.org/wiki/Cloud_database">Explanation of 'cloud database'</a> <em>by wikipedia</em><br>3. <a href="http://fliphtml5.com/xvgk/umpa/basic">'In-memory database'</a> <em>by FlipHTML5</em><br>4. <a href="https://raima.com/in-memory-database/#link2">Difference between in-memory database and a traditional database</a> <em>by ramia</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>"Create an extract"</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Now it is time to learn how to create an extract in Tableau. There are two options to create an extract. The first one you can see at the upper right corner on the data editing interface. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":972} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__09__Bildschirmfoto-2019-09-02-um-16.55.03.png" alt="" class="wp-image-972"/><figcaption>Create an extract in the data editing interface</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>For the second one, you have to open the authoring interface. Now you can click on the data source and choose 'Extract Data...'. This option also offers opportunities to filter your data.&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":974,"width":514,"height":640} -->
+<figure class="wp-block-image is-resized"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-02-um-16.58.44.png" alt="" class="wp-image-974" width="514" height="640"/><figcaption>Create an extract in the authoring interface</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>After creating the extract, the icon changed from one cylinder to two cylinders with an arrow on it. Every time you see this symbol you now know that the data has been extracted into a faster data engine.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":975} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-02-um-17.01.47.png" alt="" class="wp-image-975"/><figcaption>Extract icon</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Find all the information about creating extracts also in this <a href="https://www.tableau.com/learn/tutorials/on-demand/managing-extracts?product=tableau_desktop%2Btableau_prep&amp;version=tableau_desktop_2019_2%2Btableau_prep_2019_2_1&amp;topic=connecting_data">video </a>from the Tableau Website. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>"Save metadata properties in a TDS"</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Finally our last topic for today is how to save metadata properties in a TDS.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>What does 'metadata' mean for our work in Tableau?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>First of all, we need to know what metadata exactly means. In general, metadata defined as “data that provides information about other data”.&nbsp; </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Tableau makes a great job and recognizes a lot of details about our data. For example, Tableau often allocates the right datatype like the geographic role automatically.&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>But there are still some things for us to do to organize our data. I found the following list for the most popular examples:&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li>Rename variable</li><li>Group variables into folders</li><li>Hierarchies</li><li>Calculated Fields</li><li>Groups</li><li>Sets</li><li>Parameters (<em>Note: A TDS file will only save a parameter if it is referenced by a calculated field</em>)</li><li>Dimension or Measure</li><li>Discrete or Continuous</li><li>Data Type</li><li>Geographical Role</li><li>Default Properties (This includes comments, color, number formats, aggregation and totals)</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>A TDS file will save all your changes on the metadata.  </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Sources I used for this paragraph: <br>1. <a href="https://web.archive.org/web/20150227084709/http://www.merriam-webster.com/dictionary/metadata">Definition of metadata</a> <em>by web.archieve<br></em>2. <a rel="noreferrer noopener" aria-label="List of the examples (opens in a new tab)" href="https://interworks.com/blog/ksloan/2015/04/09/tableau-performance-checklist-data-use-one-tds-file/" target="_blank">List of the examples</a> <em>by Interworks</em><br>3. <a href="http://cdnlarge.tableausoftware.com/sites/default/files/whitepapers/metadata-model.pdf">Tableau Metadata Model</a> <em>by Tableau Software</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Save metadata</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Let’s come to the main topic we want to discuss: How to save the data source with all the metadata. Therefore, you can click on the data source itself and choose 'Add to Saved Data Sources...'. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":977} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-02-um-17.18.29.png" alt="" class="wp-image-977"/><figcaption>Save metadata from the authoring interface</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Now Tableau will save the connection as a .tds. If you chose the default directory, Tableau would show the data source on the bottom of the connect pane.&nbsp;But you can of course choose any other directory to save your .tds file.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":979} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-02-um-17.20.29.png" alt="" class="wp-image-979"/><figcaption>Saved .tds in the connect pane</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Note: “This is not the data itself, just the information about the connection”. The consequence is that if you change the place where you store the data, the connection won't work anymore. You have to locate the original data source in your .tds before you can start working with it. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Publish data sources</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Another option to save your data sources is to publish it to a Tableau Server or Tableau Online. Therefore, you click on server-menu and say publish data-source. Then choose the data source you want to publish.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1012} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-03-um-17.33.25.png" alt="" class="wp-image-1012"/><figcaption>Publish data sources</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>A detailed description of how to publish a data source you can find<a href="https://www.tableau.com/learn/tutorials/on-demand/saving-and-publishing-data-sources?product=tableau_desktop%2Btableau_prep&amp;version=tableau_desktop_2019_2%2Btableau_prep_2019_2_1&amp;topic=connecting_data"> here</a> on the Tableau Website.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Additional Information from the Tableau Website: Look <a href="https://help.tableau.com/current/pro/desktop/en-us/environ_filesandfolders.htm">here</a> to get a good overview of file types and folders.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I hope you gained a good understanding of how to create and save data connections. Let me know in the comments below (or reach out to me on <a aria-label="Twitter (opens in a new tab)" rel="noreferrer noopener" href="https://twitter.com/ch_rietmann" target="_blank">Twitter</a>) if you have any suggestions for improvements. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Stay tuned - next week we will go on!</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

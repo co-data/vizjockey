@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Using Tableau Public Templates Efficiently · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">January 12, 2022 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Using Tableau Public Templates Efficiently</h1>
+    <div class="post-cats"><span class="cat-tag">Chart Types</span><span class="cat-tag">Data Engineering</span><span class="cat-tag">Fun</span><span class="cat-tag">Fundamentals</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>Tableau Public is an incredible resource. 2M authors who have published more than 5M visualizations and billions of views, these are the latest figures I've heart last year. That's stunning. I personally also made my first steps with Tableau on Tableau Public and used it ever since to share <a href="https://public.tableau.com/profile/klaus.schulte#!/" target="_blank" rel="noreferrer noopener">my own visualizations with the community</a>. I've also taken lots of inspiration from the visualizations on Public, and learnt a ton, when I downloaded and reverse engineered the workbooks.   </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>That's the learning part of Tableau Public, which cannot be valued highly enough.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>However, there is one thing, that I've always found quite difficult with Tableau Public:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>It's actually not that easy to take a workbook from Tableau Public, and use it with your own data. Most of the time you'll take inspiration from Tableau Public, and recreate a visualization from scratch. Not very efficient. Even with the template workbooks available, it often needs blogs with accompanying Excel files or Google sheets, to update the workbooks, like described in this blog by <a href="https://www.flerlagetwins.com/2019/04/more-sankey-templates.html" target="_blank" rel="noreferrer noopener">Ken Flerlage</a> or this one by <a href="https://vizdiff.blogspot.com/2018/12/creating-sankey-chart-as-easy-as-1-2-3.html?m=0" target="_blank" rel="noreferrer noopener">Alexander Mou</a> on the same topic (updating Sankey Templates) or <a href="https://vizjockey.wpcomstaging.com/2020/08/13/squared-sankey-pls-in-tableau/">this one</a> by myself.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>In this blog, I'll describe a generic approach to connect your data to any (suitable) workbook available as a download on Tableau Public. Yeah 🤓!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Using Tableau Public Templates Efficiently</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Here's the generic approach:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":4} -->
+<h4>1. Download a Workbook (e. g. search for "Templates" on Tableau Public)</h4>
+<!-- /wp:heading -->
+
+<!-- wp:image {"id":2923,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__01__Templates-1-1024x712.jpg" alt="" class="wp-image-2923"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I'm using Ken's <a href="https://public.tableau.com/app/profile/ken.flerlage/viz/SankeyTemplateFormat2/Sankey" target="_blank" rel="noreferrer noopener">Sankey Template Format 2 </a>to demonstrate my approach here.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":4} -->
+<h4>2. Unzip the .twbx File</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A .twbx file is basically just a .zip file. Easiest method to unzip a .twbx is to change the extension to .zip, then just about anything can open it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>You'll find a .twb and a .hyper file in the .zip.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":4} -->
+<h4>3. Open the Workbook and add a new data source by connecting to the .hyper-File stored in the .twbx:</h4>
+<!-- /wp:heading -->
+
+<!-- wp:image {"id":2903,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__01__connect-2-1024x452.jpg" alt="" class="wp-image-2903"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":4} -->
+<h4>4. Replace the original data source</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Go to <strong>Data -&gt; Replace Data Source...</strong> and replace the current data source ("Sankey") with the one you've connected to in Step 3 ("excel-direct.42458 Extract").</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Close the original data source ("Sankey"), we don't need it anymore.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2946,"width":458,"height":206,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full is-resized"><img src="../images/wp-content__uploads__2022__01__replace-2.jpg" alt="" class="wp-image-2946" width="458" height="206"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":4} -->
+<h4>5. Fix broken fields</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>It can happen, that field names differ in the .hyper file you've connected to and calculations break. In this case, replace references to the correct fields in the .hyper:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2909,"width":361,"height":336,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full is-resized"><img src="../images/wp-content__uploads__2022__01__replace2.jpg" alt="" class="wp-image-2909" width="361" height="336"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":2910,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="../images/wp-content__uploads__2022__01__replace3.jpg" alt="" class="wp-image-2910"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Same has to be done for t (Model) to T in this example.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":4} -->
+<h4>6. Edit data source and connect to your data</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Edit the data source you just created from the hyper file, add in a new connection to your data, and relate the two by creating relationship calculations for both tables.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2912,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="../images/wp-content__uploads__2022__01__own-data.jpg" alt="" class="wp-image-2912"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>In case you've never done this before, click here to create the relationship calculation. Then just type <strong>1</strong> into the editor.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"left","id":2947,"width":646,"height":540,"sizeSlug":"large","linkDestination":"none"} -->
+<div class="wp-block-image"><figure class="alignleft size-large is-resized"><img src="../images/wp-content__uploads__2022__01__create-calc-1024x856.jpg" alt="Click &quot;Create Relationship Calculation&quot; in the Relationship Set Up menu" class="wp-image-2947" width="646" height="540"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":4} -->
+<h4>7. Replace References</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Last step is to <strong>replace the references</strong> from the original to your own data. In my example, Step 1 will be Customer Segments, and Step 2 will be Product Categories. And Size will be replaced by Sales.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":2914,"width":798,"height":450,"sizeSlug":"full","linkDestination":"none"} -->
+<div class="wp-block-image"><figure class="aligncenter size-full is-resized"><img src="../images/wp-content__uploads__2022__01__step-1.jpg" alt="Use the Replace Reference Feature for each dimension and measure used in the view." class="wp-image-2914" width="798" height="450"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>And that's it!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2936,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__01__sankey_sales-949x1024.jpg" alt="The final product: A sankey transforming Sales by Segment to Sales by Category." class="wp-image-2936"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2>Things that can go wrong</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":4} -->
+<h4>FIeld name confusion</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>When using my approach with J<a href="https://public.tableau.com/app/profile/jeffrey.shaffer/viz/Multi-LevelSankeyTemplatewithAdditionalCurves/Sankey" target="_blank" rel="noreferrer noopener">eff Shaffer's Multi-Level Sankey Template</a>, I came across this issue:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2919,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="../images/wp-content__uploads__2022__01__Jeff-1.jpg" alt="Non-unique field names after replacing the data source" class="wp-image-2919"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Note that there is one field "t (Model)" in the original workbook, and one calculated field "T". </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>In the .hyper file saved in the .twbx, "t (Model)" is named "T"</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2921,"width":276,"height":589,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full is-resized"><img src="../images/wp-content__uploads__2022__01__Jeff-2.jpg" alt="t (model) is named &quot;T&quot; in the new data source" class="wp-image-2921" width="276" height="589"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I had to rename the calculated field "T" to "T (calc)" (or similar) before replacing the data source to not run into issues here.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":4} -->
+<h4>Use of Relationships in the data model</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>When using the approach with Ken's <a href="https://public.tableau.com/app/profile/ken.flerlage/viz/CoxcombChartTemplate_16127431382980/CoxcombTemplate" target="_blank" rel="noreferrer noopener">Coxcomb Template</a> I came across this challenge:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2924,"width":840,"height":529,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large is-resized"><img src="../images/wp-content__uploads__2022__01__Cox-1024x645.jpg" alt="Two separate tables in the hyper file. Build/Guess the relation between those two tables." class="wp-image-2924" width="840" height="529"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Ken uses the Relationship feature in his data model, and the tables are stored separately in the hyper file. I had to guess the relationship between those two tables, but like most of the time with these kind of chart types, it's a relationship (or join) on 1=1.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Using the method in production</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>This method is quick and super simple.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>If you're designing for production, you will want to put the workbook or datasource on an update schedule. Please consider the following options in case that's relevant for you:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":4} -->
+<h4>Store data models on an accessible file share</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>When published to Tableau Server, a data refresh attempt will give an error when the .hyper file is stored locally on your computer. Make sure that the file is located on a file share, that is accessible for the server.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This applies both to the case when you publish and refresh the data source separately and to the case when you want to refresh the workbook only.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":4} -->
+<h4>Store data models in a database</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The first option will be a bit of a pain for people who are connecting to a database and, therefore, don't want to mess with the steps needed to do a file-based data source refresh.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>In this case, I'd recommend uploading the .hyper file to your database after you've unzipped the .twbx (after step 2).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>In this example I use Tableau Prep to bring the .hyper file to my Google BigQuery. Uploading to a database will require some variable renaming in case blanks are used as variable names.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2950,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__01__upload-1024x987.jpg" alt="" class="wp-image-2950"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>After you've uploaded the data model, you can continue with step 3 and use this method as described, now using tables from your database only.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2952,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__01__big-query-1024x598.jpg" alt="" class="wp-image-2952"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>This way you can collect all the data models for the different chart types in one place and have it accessible for everyone who wants to use it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Conclusion</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I tried this approach with several templates available. It was super fun and I've never been able to plug my own data to templates that fast: the steps I've described above can be done in less than five minutes!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>A big PLEASE to all creators of templates</strong>: If you want people to use your templates with this method, please make sure, that all the variables needed are calculated in the workbook. I'm already curating a list of templates we can easily use with this method. This list will eventually end in something like a catalog, which will for sure help the community to use this kind of complicated chart types more efficiently. If you have successfully tried this approach with your template, please let me know and I will add your template to my list.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>One final thing that is close to my heart:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Please make sure to pay attribution to the creator of the original content when you use their work!</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I hope you find this as useful as I do. Please let me know your feedback! </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>You'll find me on Twitter (<a href="https://twitter.com/ProfDrKSchulte">@ProfDrKSchulte</a>) or leave a comment below.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>P.S.: Big thanks to Ken Flerlage for his valuable feedback (as always) along the way.</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

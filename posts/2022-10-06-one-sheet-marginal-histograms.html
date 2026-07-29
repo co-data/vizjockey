@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>One-Sheet Marginal Histograms · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">October 06, 2022 &nbsp;·&nbsp; vizjockey</div>
+    <h1>One-Sheet Marginal Histograms</h1>
+    <div class="post-cats"><span class="cat-tag">Chart Types</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>Marginal histograms are great to find patterns in your data. Especially when working with date or time fields, they're one of my preferred chart type to start my analysis. Steve Wrexler has written about the usefulness of marginal histograms in more depth in this <a href="https://www.datarevelations.com/marginal-histograms/" target="_blank" rel="noreferrer noopener">blog</a>. Make sure to check it out (and all other blogs on Steve's blog 😃).  </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>In this blog, I'd like so share some insights and thoughts on how to create them in Tableau.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Three-Sheet Solutions</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Normal way to create marginal histograms in Tableau is to create separate sheets for the heat map and the two bar charts and then to bring them together on a dashboard, like I did in this example available on my <a href="https://public.tableau.com/app/profile/klaus.schulte/viz/AustinBikeCrahses-TableauHackathonMUAS/BikeCrashes" target="_blank" rel="noreferrer noopener">Tableau Public profile</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3216,"sizeSlug":"large","linkDestination":"custom"} -->
+<figure class="wp-block-image size-large"><a href="https://public.tableau.com/app/profile/klaus.schulte/viz/AustinBikeCrahses-TableauHackathonMUAS/BikeCrashes"><img src="../images/wp-content__uploads__2022__10__Bike-Crashes-1-1024x807.png" alt="" class="wp-image-3216"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>When you look into that workbook, you'll see three floating sheets. These three sheets together build that marginal histogram as a whole.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3219,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__10__ms_solution-931x1024.png" alt="" class="wp-image-3219"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>This approach is absolutely doable, but it comes with some limitations regarding flexibility and scalability:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li>The sheets used in such a set up are normally set to fit the entire view. This limits options to parameterize/variablilize your axes. Proportions of your marginal histogram might only look good for the selected variables and unproportional or squeezed for other variables.</li><li>In this set up, you are not able to slice &amp; dice your marginal histogram, e. g. to create a small multiple of marginal histograms to break down your analysis to one or more dimensions. You could do that with filters, but wouldn't be able to see all of the results at the same time.</li><li>It can be a pain to bring these sheets together on the dashboard, especially when working with tiled layouts. You'll have to use containers to align everything properly, set padding accordingly etc.</li><li>Also, you might want to scale the bar charts properly to be able to compare the length of the bars across both charts. In this set up, height of the upper and width of the right bar chart had to match, and then you'd have to work with reference lines across the two charts to set the maximum value.</li><li>Filters always have to be applied on all three sheets. Keep that in mind when using quick filters or dashboard action filters.</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Sounds like a lot of disadvantages. Before looking at a one-sheet solution and comparing it to the three-sheet solution, let's have a look at Tableau Map Layers, the feature needed to do a marginal histogram in one sheet.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Tableau Map Layers</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>If you've never used map layers so far, I recommend reading <a href="https://www.phdata.io/blog/beyond-dual-axis/" target="_blank" rel="noreferrer noopener">this blog by Luke Stanke</a> to get started.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The idea - in a nutshell - is to describe all elements of your visualization as X-Y-coordinates, create geometries from these X and Y coordinates, and build your visualization step-by-step with as many layers as needed.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>To give you an example, for a heatmap with months on columns and weekdays on rows, you can calculate the X- and Y-values and subsequently the geometry as follows:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li>X = datepart('month',[date])</li><li>Y = datepart('weekday',[date])</li><li>Geometry = makepoint([Y],[X])</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Bringing in the geometry with a double click will then create a map:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3221,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__10__image-1024x615.png" alt="" class="wp-image-3221"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>You can then washout the background and get rid of the (actual) map in the background.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3223,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__10__image-1-1024x526.png" alt="" class="wp-image-3223"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>To create the heat map from this, we need some densification, since a rectangle can only be drawn from 4 points. Therefore I've brought in another table with four records representing the four copies of the data needed to build that heatmap and connected both tables with a relationship calculation on 1=1.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3225,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__10__image-2-1024x650.png" alt="" class="wp-image-3225"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>If you check the workbook with my <a href="https://public.tableau.com/app/profile/klaus.schulte/viz/OneSheetMarginalHistograms/ExplorativeAnalysis?publish=yes" target="_blank" rel="noreferrer noopener">one sheet solution</a>, you will then see how I used the [Copy] field to build my heatmap coordinates. I also parametrized the further inputs, like [Size] for the width and height of each rectangle and [Gap] to bring in some space between the elements.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For the X-variable:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3227,"width":450,"height":264,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large is-resized"><img src="../images/wp-content__uploads__2022__10__image-3-1024x601.png" alt="" class="wp-image-3227" width="450" height="264"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>For the Y-variable:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3229,"width":452,"height":266,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large is-resized"><img src="../images/wp-content__uploads__2022__10__image-4-1024x602.png" alt="" class="wp-image-3229" width="452" height="266"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>If I then use these fields in my geometry field, I get this:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3231,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__10__image-5-1024x570.png" alt="" class="wp-image-3231"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>To build the heatmap from here, I have to switch to the polygon mark type, bring in my two datepart variables on detail, and [Copy] on path to tell Tableau how to connect the points.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3233,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__10__image-6-1024x624.png" alt="" class="wp-image-3233"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>That's the basic concept, and from here you should be able to reverse engineer my workbook. All other elements are constructed in the very same way and brought in as additional map layers.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>One-Sheet Solution</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Now let's see how a one sheet solution tackles the challenges with three-sheet solutions I've described above. You can also play with my workbook on <a href="https://public.tableau.com/app/profile/klaus.schulte/viz/OneSheetMarginalHistograms/ExplorativeAnalysis?publish=yes" target="_blank" rel="noreferrer noopener">Tableau Public</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3254,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__10__os_solution_10-1-1024x571.png" alt="" class="wp-image-3254"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Variable Inputs</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>First thing you'll noticed is that I've variablized the x- and y-axes. You can select the dateparts you want to show on Columns and Rows from two parameters.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:gallery {"ids":[3235,3238],"linkTo":"none"} -->
+<figure class="wp-block-gallery has-nested-images columns-default is-cropped"><!-- wp:image {"id":3239,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__10__os_solution_1-1-1024x614.png" alt="" class="wp-image-3239"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":3240,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__10__os_solution_3-1024x618.png" alt="" class="wp-image-3240"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":3241,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__10__os_solution_4-1-1024x617.png" alt="" class="wp-image-3241"/></figure>
+<!-- /wp:image --></figure>
+<!-- /wp:gallery -->
+
+<!-- wp:paragraph -->
+<p>The length of the bars scale accordingly and each combination of the two dateparts result in a good looking visual where the longest bar is always half as long as the side with less dateparts (e. g. with 7 weekdays and 12 months the length of the longest bar is 3.5).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Slice &amp; Dice</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>You can easily slice &amp; dice a one-sheet solution to break down the marginal histogram on one dimension.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:gallery {"linkTo":"none"} -->
+<figure class="wp-block-gallery has-nested-images columns-default is-cropped"><!-- wp:image {"id":3247,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__10__os_solution_5-1024x613.png" alt="" class="wp-image-3247"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":3248,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__10__os_solution_8-1024x619.png" alt="" class="wp-image-3248"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":3249,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__10__os_solution_7-1024x614.png" alt="" class="wp-image-3249"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":3250,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__10__os_solution_6-1024x615.png" alt="" class="wp-image-3250"/></figure>
+<!-- /wp:image --></figure>
+<!-- /wp:gallery -->
+
+<!-- wp:paragraph -->
+<p>Or even better, break it down on two dimensions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3252,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__10__os_solution_9-791x1024.png" alt="" class="wp-image-3252"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Other challenges</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Regarding the scaling challenge I've implemented calculations to have the same proportions across the two bar charts. That makes it easier to compare the variables on X and Y or across marginal histograms when breaking them further down.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Filtering is also easier in a one sheet solution. Just bring in the filters as needed, but make sure to implement set filters or context filters since FIXED LODs are leveraged in the calculations (or figure out the INCLUDE and EXCLUDE LODS instead to be able to use dimension filters as well 😉).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>And finally, forget about all the formatting you need to do with a three-sheet-solution. Just bring in that sheet, and you're ready to go.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Wrap Up</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>As could be shown, a one-sheet solution comes with some advantages compared to the three-sheet solution. However, one cannot deny that it's definitely not straight forward to create such a viz, but possible if you want to do that invest. Eventually, it might depend on the specific use case, if you should go for a three- or a one-sheet solution.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I've you've found this useful, leave a comment below or reach out to me on <a href="https://twitter.com/profdrkschulte">Social</a>!</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

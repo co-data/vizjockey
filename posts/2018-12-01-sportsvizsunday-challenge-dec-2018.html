@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>#SportsVizSunday Challenge Dec 2018 · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">December 01, 2018 &nbsp;·&nbsp; vizjockey</div>
+    <h1>#SportsVizSunday Challenge Dec 2018</h1>
+    <div class="post-cats"><span class="cat-tag">Fun</span><span class="cat-tag">Reflection</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>When Simon, Spencer and James asked me earlier this year if I could join the #sportsvizsunday team as a guest host for one of the upcoming months I was very honored, and my answer was of course 'yes'. I have followed this initiative since it was established, and it has always been fun to work with datasets on various sports in or beside the monthly challenges throughout the year. I have always used these challenges as opportunities to learn new techniques and chart types.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>As a guest host you are allowed to select the dataset. Since I am a <a href="https://vizjockey.wpcomstaging.com/2018/03/18/a-winter-games-viz-tetralogy/">sucker for winter sports</a> in general and alpine skiing in specific and I love both, going skiing by myself and watching alpine skiing on TV, I was very happy when I discovered the large FIS (Fédération Internationale de Ski) database at&nbsp;<a href="http://www.fis-ski.com" target="_blank" rel="noopener noreferrer">fis-ski.com</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:more -->
+<!--more-->
+<!-- /wp:more -->
+
+<!-- wp:image {"id":467} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__12__IMG_8059.png" alt="IMG_8059" class="wp-image-467"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>In this database you can find results of all disciplines organized by the FIS. Due to my love for alpine skiing I eventually focused on this discipline only (<em>the database also includes cross-country skiing, ski jumping and other disciplines</em>) and scraped the data for all races of the <strong>World Cup</strong> since it was established in 1967. The World Cup is a series of races in different competitions (Downhill, Super G, Giant-Slalom, Slalom, Combined/Alpine Combined) where the best racer of a season wins a so-called Crystal Globe, a small Crystal Globe for the winner of a competition (e. g. Slalom) and a big Crystal Globe for the overall winner.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Technical Challenges</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul><li>The results for the above-mentioned races include durations in seconds (for example the total race-time or differences between the racers within a race). In Tableau you can transform this duration in a date time with the following simple formula:<br>
+<em>&nbsp; &nbsp;datetime([*duration*]/86400)</em><br>
+You can then change the date format in the default properties to a custom format<br>
+<em>&nbsp; &nbsp;hm:ss.00</em><br>
+to display for example a duration of <em>105.23 seconds</em> as a datetime like this: <em>01:45.23<br>
+</em></li><li>If you want to focus on specific athletes make sure that you include all data for this athlete because there might be little differences in the spelling of an athlete's name.</li><li>The disciplines Combined/Alpine Combined haven't been included yet, therefore you can't calculate the big Crystal Globe winner at this moment.</li><li>You can find the data on data.world (<a href="https://data.world/sportsvizsunday/sportsvizsunday-dec-18-alpine-skiing" target="_blank" rel="noopener noreferrer">Link</a>) or you can use the below mentioned workbook that includes the same data.</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Vizzing Challenge</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The vizzing challenge is to create a visualization based on this dataset.&nbsp;It's up to you if you want to focus on a certain athlete, a certain season, a certain competition or certain nations, like I did in a visualization on alpine skiing at the Paralympic Winter Games earlier this year.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"linkDestination":"custom"} -->
+<figure class="wp-block-image"><a href="https://public.tableau.com/views/AlpineSkiingattheParalympicWinterGames/Dashboard1?:embed=y&amp;:display_count=yes"><img src="../images/wp-content__uploads__2018__03__dashboard-alpine-skiing.png" alt=""/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>For those unfamiliar with alpine skiing and the FIS World Cup I've prepared a workbook on Tableau Public, that can be used to explore the data and to find stories in it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Click the dashboards to play with the interactive version on <a href="https://public.tableau.com/views/SportvizSundayChallengeDec2018DiscoveryWorkbook/Titel?:embed=y&amp;:display_count=yes" target="_blank" rel="noopener noreferrer">Tableau Public</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><em>Number of events by discipline</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":469,"linkDestination":"custom"} -->
+<figure class="wp-block-image"><a href="https://public.tableau.com/shared/8BCMKM7WC?:display_count=yes" target="_blank" rel="noopener noreferrer"><img src="../images/wp-content__uploads__2018__12__1.jpg" alt="1" class="wp-image-469"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p><em>Crystal Globe winners by season</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":470,"linkDestination":"custom"} -->
+<figure class="wp-block-image"><a href="https://public.tableau.com/shared/XDCZ2R9XG?:display_count=yes" target="_blank" rel="noopener noreferrer"><img src="../images/wp-content__uploads__2018__12__2.jpg" alt="2.jpg" class="wp-image-470"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p><em>Wins &amp; Podiums</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":471,"linkDestination":"custom"} -->
+<figure class="wp-block-image"><a href="https://public.tableau.com/shared/B4FH7WR7N?:display_count=yes" target="_blank" rel="noopener noreferrer"><img src="../images/wp-content__uploads__2018__12__3.jpg" alt="3" class="wp-image-471"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p><em>Results by race</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":472,"linkDestination":"custom"} -->
+<figure class="wp-block-image"><a href="https://public.tableau.com/shared/H5ST58NXK?:display_count=yes" target="_blank" rel="noopener noreferrer"><img src="../images/wp-content__uploads__2018__12__4.jpg" alt="4.jpg" class="wp-image-472"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p><em>Venues by Region</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":473,"linkDestination":"custom"} -->
+<figure class="wp-block-image"><a href="https://public.tableau.com/shared/4H5DYWS4B?:display_count=yes" target="_blank" rel="noopener noreferrer"><img src="../images/wp-content__uploads__2018__12__5.jpg" alt="5" class="wp-image-473"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I hope you will enjoy this challenge. If you have any questions don't hesitate to shoot me a message here in the comments section or on Twitter.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Please publish your visualization(s) on <a href="https://data.world/sportsvizsunday/sports-viz-sundays-2018/discuss/sports-viz-sundays-2018/mfrtiyzz" target="_blank" rel="noopener noreferrer">data.world</a> and on Twitter including the hashtag #sportsvizsunday and tagging me (@ProfDrKSchulte), Simon Beaumont (@SimonBeaumont04), Spencer Baucke (@JSBaucke) and James Smith (@sportschord) to get feedback.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><em>Happy vizzing!<br>
+Klaus</em></p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

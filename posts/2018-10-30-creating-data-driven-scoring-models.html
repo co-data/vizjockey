@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creating Data-Driven Scoring-Models · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">October 30, 2018 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Creating Data-Driven Scoring-Models</h1>
+    <div class="post-cats"><span class="cat-tag">Business</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>Scoring-Models are something like a Swiss Army Knife in decision-making and you can use them on almost unlimited occasions. They are models&nbsp;in which various criteria are weighted and result in a score. Based on this score a conclusion or a decision can be made or an advice can be given.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>They follow a very structured setup:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol><li>Define criteria</li><li>Weight criteria</li><li>Assess alternatives based on the defined criteria (e. g. on a scale from 1-10)</li><li>Calculate part-scores ( 2. x 3. )</li><li>Calculate overall score ( ∑ 4. )</li></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Now imagine a use case where your defined criteria from step 1 can be assessed in step 3 <strong>based on data</strong>:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:more -->
+<!--more-->
+<!-- /wp:more -->
+
+<!-- wp:list -->
+<ul><li>You want to calculate a customer score based on criteria like recency, frequency or monetary ratio (like in the RFM-Model)</li><li>You want to build an investment portfolio on criteria like rating, fund volume, performance, etc.</li><li>You search a location for a new plant or new markets to invest in based on economic data</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>The only thing left to do in this case is to weight the criteria (step 2) and to calculate the scores (step 4+5). And this is something that can be easily done in <strong>Tableau</strong>!&nbsp;Such a data-driven scoring-model is something I have already created in several real-world projects.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Let me explain you how to set it up based on my #makeovermonday visualization from week 09/2018 (<em>click the image to play with the interactive version on Tableau Public; I used the same approach in my winning <a href="https://public.tableau.com/views/IronVizDeconstructingtheBigMacIndex/Dashboard1?:embed=y&amp;:display_count=yes" target="_blank" rel="noopener noreferrer">#IronViz on the Big Mac Index</a></em>):</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":427,"linkDestination":"custom"} -->
+<figure class="wp-block-image"><a href="https://public.tableau.com/views/AfricaTheNextEmergingMarket/Dashboard1?:embed=y&amp;:display_count=yes" target="_blank" rel="noopener noreferrer"><img src="../images/wp-content__uploads__2018__10__tableau-africa-the-next-emerging-market-from-public-tableau-com-2018-10-30-10-42-26.jpg" alt="Tableau - Africa The Next Emerging Market [from PUBLIC.TABLEAU.COM] 2018-10-30 10-42-26.jpg" class="wp-image-427"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>My analysis is searching for new markets in Africa to invest in based on the criteria <em>freedom to trade</em>, <em>legal system</em>, <em>regulation</em>, <em>size of government</em> and <em>sound money</em> (<strong>step 1</strong>). These criteria are taken from Fraser Institute's World Economic Freedom Index (<a href="https://www.fraserinstitute.org/economic-freedom">https://www.fraserinstitute.org/economic-freedom</a>).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>While Fraser Institute weights all criteria equally to calculate its world economic freedom index I wanted the user of my dashboard to play with the weight of the criteria to see how this affects their (in this case fictive) investment decision.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I therefore created five parameters (one for each criterion) like this one for the criterion&nbsp;<em>freedom to trade</em>:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":428} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__10__edit-parameter-freedom-to-trade-2018-10-30-12-06-54.jpg" alt="Edit Parameter [Freedom to trade] 2018-10-30 12-06-54.jpg" class="wp-image-428"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>This parameter can be used to evaluate the importance of a certain criterion from 0-10. (<em>There are also more advanced methods to weight criteria but I will not dwell on that in this blog post.</em>)</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Based on these five parameters I was able to calculate a relative weight of a criterion; all relative weights sum up to 100%.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":429} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__10__dialog-2018-10-30-12-11-29.jpg" alt="Dialog 2018-10-30 12-11-29.jpg" class="wp-image-429"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Then I created 5 BANs to show the relative weight of each criterion and showed the parameter control.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":430} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__10__tableau-africa-the-next-emerging-market-from-public-tableau-com-default-2018-10-30-12-13-03.jpg" alt="Tableau - Africa The Next Emerging Market [from PUBLIC.TABLEAU.COM (DEFAULT)] 2018-10-30 12-13-03" class="wp-image-430"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Users of the dashboard are now able to change the parameter resulting in different weights for the criteria and changing investment advices based on the weighted index from this formula:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":432} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__10__dialog-2018-10-30-12-23-40.jpg" alt="Dialog 2018-10-30 12-23-40.jpg" class="wp-image-432"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>So, just some basic math that leads to a nice <strong>actionable</strong> dashboard that will for sure put a smile on your audience's faces :-)</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":431} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__10__unbenannt.gif" alt="Unbenannt" class="wp-image-431"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I hope you enjoyed reading and that you will find own use cases for this!</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Becoming a Tableau Desktop Specialist - Part 3: Dimensions and Measures · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">September 18, 2019 &nbsp;·&nbsp; christinerietmann</div>
+    <h1>Becoming a Tableau Desktop Specialist - Part 3: Dimensions and Measures</h1>
+    <div class="post-cats"><span class="cat-tag">Desktop Specialist Exam</span><span class="cat-tag">Fundamentals</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p><a href="https://vizjockey.wpcomstaging.com/2019/09/10/becoming-a-tableau-desktop-specialist-part-2-data-connections-data-properties/">Last week</a> was tough, wasn't it? I hope you had enough time to take a deep breath and you are ready to start with this week's topic: <strong>Dimensions and Measures</strong>. And no worries, this blog provides only a short lesson ;). But nevertheless, the concept of dimensions and measures is fundamental to gain a deep understanding of how <strong>Tableau</strong> works!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This blog is a part of the "Becoming a Tableau Desktop Specialist Series". Check out the further posts to learn more about it:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li><a href="https://vizjockey.wpcomstaging.com/2019/08/28/becoming-a-tableau-desktop-specialist/">Introduction</a></li><li><a href="https://vizjockey.wpcomstaging.com/2019/09/03/becoming-a-tableau-desktop-specialist-part-1-create-and-save-data-connections/">Create and Save Data Connections</a></li><li><a href="https://vizjockey.wpcomstaging.com/2019/09/10/becoming-a-tableau-desktop-specialist-part-2-data-connections-data-properties/">Connecting and Preparing Data</a></li><li>Becoming a Tableau Desktop Specialist - Part 3: Dimensions and Measures</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2>Dimensions and Measures</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>When you open the authoring interface you can see your data fields on the left side. Tableau automatically assigns the data fields to either dimensions or measures.&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1208} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-11-um-10.32.46.png" alt="" class="wp-image-1208"/><figcaption>Dimension and measure in Tableau</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Dimensions</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Dimensions contain qualitative and categorical information (such as names, dates, or geographical data). They determine the level of detail in the view, that means measures will be aggregated on this level. This is why we also call a dimension the <strong>independent variable</strong>. While a single measure gives no suitable information, dimensions add context to this (or any) measure. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>When you add a (discrete <em>(more about this next week)</em>) dimension to your view, you will get a blue pill or a <strong>header</strong>. How can we recognize headers? If you create a header you can mark the separate titles. Another hint becomes visible when you turn on the<strong> row dividers </strong>(not to be confused with grid lines). </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1414} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-18-um-10.27.08.png" alt="" class="wp-image-1414"/><figcaption>Marked Header</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Measures</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Measures contain quantitative, numeric values. When you add a measure to your view, you'll typically get a green pill that creates an axis. I have already mentioned that the measure will be aggregated over the dimensions or the level of detail in the view. This is why a measure is also called the <strong>dependent variable</strong>. Every time you bring in a measure, Tableau aggregates this measure by default. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Compared to headers, you can only mark the whole axis and not single values.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1415} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-18-um-10.28.01.png" alt="" class="wp-image-1415"/><figcaption>Marked Axis</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2>That's it?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>To wrap it up, we've said that dimensions are texts, dates or geographic fields and measures are numeric values. That's it? No, that would be too easy... 😉</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Numeric Values as Dimensions</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Dimensions do not necessarily have to be texts, dates or geographic fields. An obvious exception is an ID-number. It makes no sense to aggregate ID-numbers. So, if Tableau wrongly treats the ID-number as a measure, you can easily change this by dragging the field to the other dimensions.&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1210,"width":221,"height":493} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-11-um-10.45.55.png" alt="" class="wp-image-1210" width="221" height="493"/><figcaption>Drag Order-ID to dimensions</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>This action will change the <strong>default setting</strong> and from now on the data field is classified as a dimension. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>There might also be cases, where you exceptionally want to use your measure as a dimension (and vice versa). In these cases, you don't have to change the default setting. For example, you can ask yourself how often each discount rate was given. Therefore put 'Discount' on row and convert it to dimension and say 'discrete' <em>(I'm sure you've realized that the pill changed the color. Again: stay tuned to learn about the why in next week's post)</em>. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1431,"width":243,"height":366} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-18-um-14.48.31.png" alt="" class="wp-image-1431" width="243" height="366"/><figcaption>Change measure to a discrete dimension</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Every discount rate is only shown once and creates a header. Now you can put 'Number of Records' on Text. As you can see both fields are numeric and the discount rate is the independent variable, this is why we would call the discount rate in this view a dimension. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1417} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-18-um-10.56.29.png" alt="" class="wp-image-1417"/><figcaption>Numeric field as a dimension</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Texts or Dates as Measures</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Now let's do it the other way round. This time our measure contains text values but still functions as a measure. Therefore, we create a calculated field to categorize customers based on the average discount rate, which looks like the following: </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1419} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-18-um-11.12.44.png" alt="" class="wp-image-1419"/><figcaption>String calculation</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Drag 'Customer Name' to rows and your new measure on Text (<em>I filtered the view down to one product to keep things small and simple.</em>). Your measure (notice the 'AGG' in front of the field name) shows text values for each Customer Name (the dimension in the view). </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1420} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-18-um-11.20.28.png" alt="" class="wp-image-1420"/><figcaption>Text as a measure</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>There is one last thing I wanted to add: If you write down the calculation from above without 'AVG', it will be computed on row level and Tableau will automatically assign your calculated field to dimensions. Why? Because text values will be classified as a dimension by default. But defining the classification the way we did (using aggregations in the IF-clause) will create a measure.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Fascinating, isn't it?</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Sources: </h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul><li><a rel="noreferrer noopener" aria-label=" (opens in a new tab)" href="https://mytableaujourney.com/2018/11/18/getting-ready-for-the-tableau-desktop-specialist-exam-going-back-to-basics/" target="_blank">Getting Ready for the Tableau Desktop Specialist Exam – Going Back to Basics</a> <em>by Marian Eerens</em></li><li><a rel="noreferrer noopener" aria-label=" (opens in a new tab)" href="https://www.tableau.com/drive/dimensions-and-measures-intro" target="_blank">Dimensions and Measures Intro</a> <em>by tableau</em></li><li><a rel="noreferrer noopener" aria-label=" (opens in a new tab)" href="https://www.evolytics.com/blog/tableau-fundamentals-dimension-vs-measure/" target="_blank">Tableau Fundamentals: Dimension vs. Measure</a> by evolytics</li><li><a rel="noreferrer noopener" aria-label=" (opens in a new tab)" href="https://yseop.com/blog/dimension-vs-measure-whats-the-difference/" target="_blank">Dimension vs. Measure: What's the Difference?</a> <em>by yseop</em></li><li><a rel="noreferrer noopener" aria-label=" (opens in a new tab)" href="https://help.tableau.com/current/pro/desktop/en-us/datafields_typesandroles.htm" target="_blank">Dimensions ans Measures, Blue and Green</a> <em>by tableau</em></li><li><a rel="noreferrer noopener" aria-label="Dimension vs Measure in Tableau  (opens in a new tab)" href="https://tekslate.com/dimension-vs-measure-in-tableau" target="_blank">Dimension vs Measure in Tableau </a><em>by tekslate</em></li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>I hope this blog gave you a short but sufficient insight into the topic. I appreciate your feedback, you can reach out to me on <a href="https://twitter.com/ch_rietmann">Twitter</a> or in the comments below. </p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Becoming a Tableau Desktop Specialist - Part 8: Format Your View · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">November 01, 2019 &nbsp;·&nbsp; christinerietmann</div>
+    <h1>Becoming a Tableau Desktop Specialist - Part 8: Format Your View</h1>
+    <div class="post-cats"><span class="cat-tag">Desktop Specialist Exam</span><span class="cat-tag">Fundamentals</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>Hi everyone! Last week I introduced a lot of new topics and of course, it is a process to learn these things. More than that, we have to practice a lot until we master all these techniques and instruments. This week you will learn how to <strong>format your view</strong>. It isn't that difficult to format things in Tableau, but it is important to think about <em>how</em> we should format our visualizations and what gets triggered in your audience when using different format options.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><em>New to this series? Then check out the further posts to learn more about it:</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li><a rel="noreferrer noopener" target="_blank" href="https://vizjockey.wpcomstaging.com/2019/08/28/becoming-a-tableau-desktop-specialist/">Introduction</a></li><li><a rel="noreferrer noopener" target="_blank" href="https://vizjockey.wpcomstaging.com/2019/09/03/becoming-a-tableau-desktop-specialist-part-1-create-and-save-data-connections/">Create and Save Data Connections</a></li><li><a rel="noreferrer noopener" target="_blank" href="https://vizjockey.wpcomstaging.com/2019/09/10/becoming-a-tableau-desktop-specialist-part-2-data-connections-data-properties/">Connecting and Preparing Data</a></li><li><a rel="noreferrer noopener" target="_blank" href="https://vizjockey.wpcomstaging.com/2019/09/18/becoming-a-tableau-desktop-specialist-part-3-dimensions-and-measures/">Dimensions and Measures</a></li><li><a rel="noreferrer noopener" target="_blank" href="https://vizjockey.wpcomstaging.com/2019/09/24/becoming-a-tableau-desktop-specialist-part-4-discrete-vs-continuous-aggregated-vs-dis-aggregated/">Discrete vs. Continuous &amp; Aggregated vs. Dis-aggregated</a></li><li><a rel="noreferrer noopener" target="_blank" href="https://vizjockey.wpcomstaging.com/2019/10/01/becoming-a-tableau-desktop-specialist-part-5-create-basic-charts/">Create basic charts</a></li><li><a href="https://vizjockey.wpcomstaging.com/2019/10/16/becoming-a-tableau-desktop-specialist-part-6-sets-groups-and-filters/" target="_blank" rel="noreferrer noopener" aria-label="Sets, Filters &amp; Groups (opens in a new tab)">Sets, Filters &amp; Groups</a></li><li><a rel="noreferrer noopener" aria-label="Apply analytics to a worksheet (opens in a new tab)" href="https://vizjockey.wpcomstaging.com/2019/10/24/becoming-a-tableau-desktop-specialist-part-7-apply-analytics-to-a-worksheet/" target="_blank">Apply analytics to a worksheet</a></li></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2>Introduction</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I will give only a short introduction to how important our format options are, but this is far from the whole story. To learn more, I can recommend reading the according parts (or even better the whole books) from:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li>Cole Nussbaumer Knaflic - Storytelling With Data&nbsp;</li><li>Andy Kriebel, Eva Murry - #Makeover Monday</li><li>Steve Wexler, Jeffrey Shaffer, Andy Cotgreave - The Big Book of Dashboards</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>In Tableau and data visualization in general, we use visual language to communicate information. Very important elements are preattentive attributes. Some of them and additionally some formatting options are relevant for the Tableau Desktop Specialist Exam:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li>Color&nbsp;</li><li>Bolding&nbsp;</li><li>Shapes&nbsp;</li><li>Size</li><li>Fonts&nbsp;</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p><strong>Cole Nussbaumer Knaflic </strong>explains two strategic ways to use these attributes in her fantastic book <strong>Storytelling With Data</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:quote -->
+<blockquote class="wp-block-quote"><p>1. Preattentive attributes can be leveraged to help direct your audience's attention to where you want them to focus on. </p><p>2. They can be used to create a visual hierarchy of elements to lead your audience through the information you want to communicate in the way you want them to process it. </p><cite>Source: storytelling with data - Cole Nussbaumer Knaflic</cite></blockquote>
+<!-- /wp:quote -->
+
+<!-- wp:heading -->
+<h2>Color </h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Color is very powerful to draw attention when used in the right way. So, let me point out some tips for using color.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol><li>You shouldn't use too many different colors, because when everything has a color nothing stands out.&nbsp;</li><li>You should use the same color code every time you use color in your dashboard or in your data story.</li><li>Keep colorblindness in mind!&nbsp;(You can upload your viz <a href="http://www.vischeck.com/vischeck/">here</a> to check how it appears to people with color blindness.)</li><li>Keep in mind that color touches emotions.&nbsp;</li><li>Some topics will be associated with a special color. For example, it could be weird to use different shades of green when the topic is about water.&nbsp;</li><li>An easy way to explain your color code and to implement a color legend is to use colors in the visualization title.&nbsp;</li></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>On the marks shelf, we can see the following color-menu. Changes of the color settings in this menu will be applied to all marks in the view.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1850} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-10-um-11.20.08.png" alt="" class="wp-image-1850"/><figcaption>Color options</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Most of the options should be self-explanatory. Let's look at what happens if we click on 'More colors'.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1852,"width":276,"height":367} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-10-um-11.23.37.png" alt="" class="wp-image-1852" width="276" height="367"/><figcaption>Create your own color</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Here you can create your own color or you can use the pipette to pick a color, for instance, from a logo. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>On the next tab of this menu, you can see and copy the number of color. This is helpful to use a given color code (check out, for example, this fantastic web page about team color codes in US sports: <a rel="noreferrer noopener" aria-label="https://teamcolorcodes.com (opens in a new tab)" href="https://teamcolorcodes.com" target="_blank">https://teamcolorcodes.com</a>) or to use exactly the same color on other sheets.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1854,"width":359,"height":476} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-10-um-16.20.12.png" alt="" class="wp-image-1854" width="359" height="476"/><figcaption>Number of Hex-Color</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The menu provides three more tabs with color palettes. Here you can easily choose  a predefined color or determine a new color shade from the given color spectrum. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:gallery {"linkTo":"none","align":"center"} -->
+<figure class="wp-block-gallery aligncenter has-nested-images columns-default is-cropped"><!-- wp:image {"id":1998,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2019__11__Bildschirmfoto-2019-11-01-um-09.07.55.png" alt="" class="wp-image-1998"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":1999,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2019__11__Bildschirmfoto-2019-11-01-um-09.07.59.png" alt="" class="wp-image-1999"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":2000,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2019__11__Bildschirmfoto-2019-11-01-um-09.08.13.png" alt="" class="wp-image-2000"/></figure>
+<!-- /wp:image --></figure>
+<!-- /wp:gallery -->
+
+<!-- wp:paragraph -->
+<p>Let us take a look at our color options when we put a continuous or discrete data field on color in our mark shelf.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Category</strong> on Color: </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1856} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Bildschirmfoto-2019-10-10-um-16.28.29.png" alt="" class="wp-image-1856"/><figcaption>Category on color</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"align":"center","id":1857,"width":391,"height":310} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-10-um-16.29.28.png" alt="" class="wp-image-1857" width="391" height="310"/><figcaption>Options for a dimension</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:image {"align":"center","id":1858,"width":337,"height":376} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-10-um-16.30.20.png" alt="" class="wp-image-1858" width="337" height="376"/><figcaption>options for a dimension</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>When we put Category on color, we can choose one color for every Category. In this case, it makes sense to chose colors that are easy to distinguish. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The color palette also provides different shades of one color. This could be used, for instance, when we put the year on color. It might be a good idea to color all years in different shades of blue so that the current year has a darker blue and the previous ones are colored in lighter tones.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Sales</strong> on color: </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1860} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Bildschirmfoto-2019-10-11-um-08.19.01.png" alt="" class="wp-image-1860"/><figcaption>Colored map</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"align":"center","id":1861} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-11-um-08.21.43.png" alt="" class="wp-image-1861"/><figcaption>Color palette</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Putting Sales on color, we get a color palette that starts with the lowest sales and ends with the highest sales. All other values will be symbolized with a color between the start and end color. You could also choose color steps to define the number of tones. In case there is a midpoint, another option is to use diverging colors. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1863} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-11-um-08.27.44.png" alt="" class="wp-image-1863"/><figcaption>Stepped color</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:image {"align":"center","id":1864} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-11-um-08.27.58.png" alt="" class="wp-image-1864"/><figcaption>divergending color</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>To learn more about all the use cases I can recommend to read chapter one 'use of color in data visualization' from '<strong>The Big Book of Dashboards</strong>'.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Bolding </h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>For text we use in our visualization we have also many different options to affect the way people read the text. One option is to make text&nbsp;<strong>bold</strong>. In comparison to other options, for instance, to use&nbsp;<em>italics</em>, bold words grab more attention.&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>You can bold text in the format menu, the text card on the mark shelf, or a double click on the word/number will provide this option.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Fun fact: setting font type Tableau Bold to bold won't change anything :)</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1866,"width":184,"height":458} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-11-um-08.39.27.png" alt="" class="wp-image-1866" width="184" height="458"/><figcaption>Bold font</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:image {"align":"center","id":1867} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-11-um-08.40.58.png" alt="" class="wp-image-1867"/><figcaption>Bold</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2>Shapes </h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>In Tableau, you can use 'Shape' for your marks in your chart. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1869} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-11-um-12.10.26.png" alt="" class="wp-image-1869"/><figcaption>Marky card: shape</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:image {"align":"center","id":1871,"width":344,"height":304} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-11-um-12.12.16.png" alt="" class="wp-image-1871" width="344" height="304"/><figcaption>Same shape for all marks</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>When you create a view like this you can put for example 'category' on 'shapes'. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1873} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-11-um-12.14.20.png" alt="" class="wp-image-1873"/><figcaption>Category on shape</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:image {"align":"center","id":1874,"width":485,"height":273} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Bildschirmfoto-2019-10-11-um-12.14.05.png" alt="" class="wp-image-1874" width="485" height="273"/><figcaption>Different shapes for different categories </figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Be careful with using shapes with too many different members of a dimension. At a certain point, Tableau will start to reuse the shapes (at least if you use the default shapes).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Size</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The mark shelf also provides the option to define the size of your shapes, bar, lines, or whatever. Again, changing the size without having a dimension or measure on size, will change the size of all marks.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1876} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-11-um-12.20.31.png" alt="" class="wp-image-1876"/><figcaption>Size option</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>You can also put a dimension or measure on the size field to symbolize, for instance, sales. The bigger the circle size, the larger the sales. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1878} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Bildschirmfoto-2019-10-11-um-12.28.57.png" alt="" class="wp-image-1878"/><figcaption>Sales symbolized with the size option</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The size option, as well as the shape option, can also be used to grab attention. Therefore you change the shape or size for one category or a single mark.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1880} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Bildschirmfoto-2019-10-11-um-12.36.42.png" alt="" class="wp-image-1880"/><figcaption>Sized used as preattentive attribute</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2>Select Fonts</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>You can use the same menus I mentioned for setting text to bold to select a font.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1902} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-27-um-18.04.35.png" alt="" class="wp-image-1902"/><figcaption>Fonts</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Tableau offers a lot of different fonts but as you can see above they are all displayed with the same font at the menu. So, the name of the font type doesn't show what the font type looks like.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>James Fox took the trouble and created a dashboard using all fonts available. Furthermore, you can choose a color and a background color. His<a rel="noreferrer noopener" href="https://public.tableau.com/profile/james3937#!/vizhome/TableauFontandColourGuide/Dashboard1" target="_blank">&nbsp;dashboard</a>&nbsp;gives you the chance to try different fonts and colors and to see how it looks all together. To check this, you have to download the workbook, because Tableau Public can render only a few fonts correctly. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>P. S.</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>By the way, I registered for the Specialist Desktop Exam. The only thing you have to do is to create a <a rel="noreferrer noopener" aria-label="LES accont (opens in a new tab)" href="https://tableau.lcsexams.com" target="_blank">LES account</a>. After you paid the exam's fee you can schedule your examen's day. The Exam's set up you can find <a rel="noreferrer noopener" aria-label="here (opens in a new tab)" href="https://mkt.tableau.com/files/Tableau-Certification-4-steps-to-exam-success.pdf" target="_blank">here</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Hope you enjoy reading this short blog! For Feedback reach me out on <a rel="noreferrer noopener" aria-label="Twitter (opens in a new tab)" href="https://twitter.com/ch_rietmann" target="_blank">Twitter</a> or use the comments below. </p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

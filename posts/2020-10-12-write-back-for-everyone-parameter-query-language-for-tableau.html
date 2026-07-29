@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Write-back for Everyone: Parameter Query Language for Tableau (Part 1) · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">October 12, 2020 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Write-back for Everyone: Parameter Query Language for Tableau (Part 1)</h1>
+    <div class="post-cats"><span class="cat-tag">Business</span><span class="cat-tag">Collaborations</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p><em>by Rosario Gauna &amp; Klaus Schulte</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Write-back for Everyone</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>There are many use cases where it’s necessary to add user defined data to the existing data to do or to complete an analysis.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Some typical examples:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li><strong>Sales/profit planning or forecasting</strong>: What will product group/customer/region sales be at the end of the year/next year? What will profits be at the end of the year/next year?</li><li><strong>Completion status in project management</strong>: What are the current degrees of completion in our project portfolio?</li><li><strong>What If analyses</strong>: What impact do changes of variables have on our key performance indicators?</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:more -->
+<!--more-->
+<!-- /wp:more -->
+
+<!-- wp:paragraph -->
+<p>Unfortunately, you cannot create this data in Tableau without further ado, because Tableau wasn’t built to <strong>create</strong> data. There is of course a way to create data in Tableau, using parameters for every variable of the analysis on the required level of detail. But this would only be practicable if the analysis was static and the number of parameters needed for the analysis was still manageable. But this won’t be the case in most of the examples like the ones mentioned above.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>In general, there are three ways to deal with this.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol><li>Create the necessary data outside of Tableau and join it together with the original data in Tableau.</li><li>Take the original data and complete the analysis outside of Tableau in another application, for example in a spreadsheet.</li><li>Use an extension that brings in the required functionality.</li></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Major drawback of the first two ways is that you have to leave Tableau to do parts of or even the entire analysis. And extensions cause additional costs and often cannot be used for security reasons/policies.&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>So, wouldn’t it be great to create, store and use this data <strong>directly in Tableau </strong>and<strong> without extensions</strong>? </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>In analogy to SQL, this post will introduce a <strong>Parameter Query Language</strong> to use a Tableau parameter like a database. It will allow users to store and read any user defined data and hence enable all the use cases where additional user data is necessary.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Previous Work to Build on</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>There have already been some people in the Tableau community who wrote about using Tableau parameters as a datasource. Zen Master Jonathan Drummey introduced the general idea in <a href="http://drawingwithnumbers.artisart.org/parameter-actions-using-a-parameter-a-data-source/" target="_blank" rel="noreferrer noopener">this post</a>, where he explained that with the introduction of Parameter Actions in Tableau version 2019.2 an easy way of controlling the contents of a parameter had become available. Only recently, Zen Master Marc Reid talked about using parameters as a datasource in a talk at the Belgium TUG where he shared <a href="https://docs.google.com/presentation/d/1xrhylDdAAayS6E3upfNtWsbrHSrZDCsco-n5LxLPUQs/edit#slide=id.g9dbb986b61_2_122">this </a><a href="https://docs.google.com/presentation/d/1xrhylDdAAayS6E3upfNtWsbrHSrZDCsco-n5LxLPUQs/edit#slide=id.g9dbb986b61_2_122" target="_blank" rel="noreferrer noopener">presentation</a> explaining the general concept and a <a href="https://public.tableau.com/profile/marc.reid#!/vizhome/UsingaParameterasaDataSource/1_Intro">workbook with a</a><a href="https://public.tableau.com/profile/marc.reid#!/vizhome/UsingaParameterasaDataSource/1_Intro" target="_blank" rel="noreferrer noopener"> </a><a href="https://public.tableau.com/profile/marc.reid#!/vizhome/UsingaParameterasaDataSource/1_Intro">couple of use cases</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Second basic concept this post builds on is the implementation of an apply button for parameters. Unlike with Tableau filters, there are no apply buttons available for Tableau parameters. <a href="http://sonsofhierarchies.com/?p=780">In </a><a rel="noreferrer noopener" href="http://sonsofhierarchies.com/?p=780" target="_blank">this</a><a href="http://sonsofhierarchies.com/?p=780"> post</a>, Tableau Public Ambassador Brian Moore describes a technique where he stores the changes of a parameter in a buffer dimension and then runs a parameter action on this buffer dimension. Zen Master Ken Flerlage also leverages the technique in <a rel="noreferrer noopener" href="https://www.flerlagetwins.com/2020/04/parameter-apply-button.html" target="_blank">this</a><a href="https://www.flerlagetwins.com/2020/04/parameter-apply-button.html"> post</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Sales &amp; Profit Forecasting</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>This post will introduce PQL drawing on the example of a Sales &amp; Profit Forecasting use case. The <a href="https://public.tableau.com/profile/klaus.schulte#!/vizhome/SalesProfitRollingForecast/SuperstoreForecast?publish=yes" target="_blank" rel="noreferrer noopener">workbook is available on Tableau Public</a> and uses reshaped and aggregated superstore data which can <a href="https://drive.google.com/file/d/1FXS-DaOl2BmfPUsdrHlEMhC9OXUEoz0O/view?usp=sharing" target="_blank" rel="noreferrer noopener">be downloaded here</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li>Forecasts are calculated monthly on Category and Region level.</li><li>RoY (rest of year) sales are forecasted based on PY (prior year) RoY sales. Users are asked to adjust PY RoY sales to their planning.</li><li>RoY profits are forecasted based on an estimated RoY profit margin.</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:image {"id":2615,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__10__Superstore-Forecast_final-1024x709.png" alt="" class="wp-image-2615"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2>Parameter Schema</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>First thing we have to do is to create a <strong>string</strong> parameter.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>There are no character limitations for string parameters and the only thing to keep an eye on when defining the level of detail to collect user data on is the performance of the final workbook, especially when deployed in a server environment.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>In the example workbook, the parameter where all the values get stored in is the <strong>Buffer</strong> parameter.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2617,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__10__Buffer-1024x678.jpg" alt="" class="wp-image-2617"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Let’s have a look at the Buffer parameter after it had already been populated with data.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2618,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__10__Buffer_pop-1024x456.jpg" alt="" class="wp-image-2618"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Like described in Jonathan’s and Marc’s posts, the basic idea is to create a delimited list, where the values within this list are separated by a delimiter (like the famous <strong>comma</strong> separated values in .csv files).&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Let’s have a closer look at our delimited list to learn about the "schema" we are using in this example:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted"><span class="has-inline-color has-luminous-vivid-orange-color"><strong>||</strong></span><span class="has-inline-color has-vivid-purple-color"><strong>2020-08-Technology-South</strong></span><span class="has-inline-color has-luminous-vivid-orange-color"><strong>⮕</strong></span><span class="has-inline-color has-vivid-cyan-blue-color"><strong>|M1=</strong></span><span class="has-inline-color has-vivid-purple-color"><strong>0.14000000</strong></span><span class="has-inline-color has-vivid-cyan-blue-color"><strong>|M2=0.20000000|M3=</strong></span><span class="has-inline-color has-luminous-vivid-orange-color"><strong>■</strong></span><span class="has-inline-color has-vivid-purple-color"><strong>2020-08-Technology-South</strong></span><span class="has-inline-color has-luminous-vivid-orange-color"><strong>||Carriage Return (Cr)</strong></span></pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:paragraph -->
+<p>Every “record” in our “table” has the same syntax:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>1. <strong>Prefix:</strong> The level of detail user data identifier.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><span class="has-inline-color has-luminous-vivid-orange-color"><strong>||</strong></span><span class="has-inline-color has-vivid-purple-color"><strong>2020-08-Technology-South</strong></span><span class="has-inline-color has-luminous-vivid-orange-color"><strong>⮕</strong></span></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li>The Prefix starts with two vertical separators “<strong>||</strong>” (this can be any uncommon character or combination of characters)...</li><li>...followed by a <strong>key</strong> defining the level of detail user data is created on (here: Year-Month-Category-Region). </li><li>A “⮕” indicates the start of the area where user data is stored (can also be any other uncommon character or character combination).</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>2. <strong>Metrics</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><span class="has-inline-color has-vivid-cyan-blue-color"><strong>|M1=</strong></span><span class="has-inline-color has-vivid-purple-color"><strong>0.14000000</strong></span><span class="has-inline-color has-vivid-cyan-blue-color"><strong>|M2=</strong></span><span class="has-inline-color has-vivid-purple-color"><strong>0.20000000</strong></span><span class="has-inline-color has-vivid-cyan-blue-color"><strong>|M3=</strong></span></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li>In our example, we are using two other parameters to create the user data, one to define the <strong>adjustment for prior year RoY sales</strong>, and another one to define the <strong>current year RoY profit margin</strong>.&nbsp;</li><li>The data created with the first parameter is stored after the delimiter “|M1=” and the data of the second parameter after the delimiter “|M2=”.&nbsp;</li><li>“|M3=” isn’t followed by user data, it just needs one more delimiter than metrics you want to create.</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>3. <strong>Suffix:</strong> The level of detail user data identifier.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong><span class="has-inline-color has-luminous-vivid-orange-color">■</span><span class="has-inline-color has-vivid-purple-color">2020-08-Technology-South</span><span class="has-inline-color has-luminous-vivid-orange-color">||Carriage Return (Cr)</span></strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li>“■” indicates the end of the area where user data is stored.</li><li>Then we see again the <strong>LoD-key</strong> Year-Month-Category-Region...</li><li>...and two vertical separators “<strong>||</strong>”.</li><li>In addition, we’ve added a <strong>carriage return</strong> to get a line break after every “record”.</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>This schema of prefix and suffix will help us to identify the metrics stored in the buffer parameter, since it allows us to associate each metric with the key defined at the level of detail user data is created on. And this is what will allow us to read back our user data from the parameter at a later step.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Insert/Update data in Buffer Parameter</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>In the following definition of formulas, we intentionally avoid using the SPLIT, FINDNTH and REGEX functions, since although they are very useful, they are not available for all data sources, e. g. for SAP HANA live connections.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Insert data</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>To insert data into the parameter, we have to re-construct our schema in a dimension on which we will then run a parameter action.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2619,"width":580,"height":313,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large is-resized"><img src="../images/wp-content__uploads__2020__10__New-Buffer1-1024x554.jpg" alt="" class="wp-image-2619" width="580" height="313"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>&#91;New Buffer] (step 1)
+
+"||" + &#91;Key (level of detail)] + "⮕" + 
+"|M1=" + LEFT(STR(&#91;Adjusted PY_ROY]),10) + 
+"|M2=" + LEFT(STR(&#91;Adjusted Profit_Margin]),10) + 
+"|M3=" +
+"■" + &#91;Key (level of detail)] + "||" + CHAR(13)
+
+&#91;this formula has to be completed in the next step]</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph -->
+<p>We can see all the elements from our schema here, including the LoD-key which we have referenced from another field.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>&#91;Key (level of detail)]
+
+&#91;Year_Month] + "-" + &#91;Category] + "-" + &#91;Region]</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph -->
+<p>In this example, there are two metrics, it could be more or less as necessary for the analysis. Other variables like for example scenario labels ("best", "average", "worst") could be included as well.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Converting decimals to strings sometimes results in infinite long strings. The LEFT function prevents this here and limits the number of characters to 10. In this particular example, we could have used less characters. In general the number of characters has to be adopted to the specific use case.&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The carriage return can be achieved with CHAR(13); this will add a line break after every “record” of our list of data.&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>If we would now just add “+[Buffer]” at the end of this formula, we would chain a new record at the beginning of the buffer parameter with every hit on “Update”. But wanting to also update records, unfortunately this will be just a tiny little bit more complicated.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Update data</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>To be able to update a record, we will not just add the Buffer parameter, but will also find the Current Record in Buffer and replace it with an empty string. In other words: we are deleting the current record from the buffer at the same time we are concatenating Buffer with the new record.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2622,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__10__New-Buffer2-1024x557.jpg" alt="" class="wp-image-2622"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:code -->
+<pre id="block-7ce48f5c-fd16-494a-8d9a-49586687497e" class="wp-block-code"><code>&#91;New Buffer] (step 2)
+
+"||" + &#91;Key (level of detail)] + "⮕" +
+"|M1=" + LEFT(STR(&#91;Adjusted PY_ROY]),10) +
+"|M2=" + LEFT(STR(&#91;Adjusted Profit_Margin]),10) +
+"|M3=" +
+"■" + &#91;Key (level of detail)] + "||" + CHAR(13) +
+
+REPLACE(&#91;Buffer], &#91;Current Record], "")</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph -->
+<p>It needs three steps to find the current record in our parameter:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>&#91;Current Record Start]
+
+FIND(&#91;Buffer], "||" + &#91;Key (level of detail)] + "⮕")</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph -->
+<p>Current Record Start gives back the position where the current record starts, e. g. at position 1,234.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>&#91;Current Record End]
+
+IIF(&#91;Current Record Start] = 0, 0,
+FIND(&#91;Buffer], "■" + &#91;Key (level of detail)] + "||" + CHAR(13)) +
+LEN(&#91;Key (level of detail)]) + 4 )</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph -->
+<p>Current Record End gives us the end position of the current record, e. g. at position 1,300. It finds the beginning of the Suffix first, and then adds the length (aka the number of characters) of this part.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>&#91;Current Record]
+
+IIF(&#91;Current Record Start] = 0, "",
+MID(&#91;Buffer], &#91;Current Record Start],
+&#91;Current Record End] - &#91;Current Record Start]))</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph -->
+<p>In case we actually have a current record, the MID function gives us back the current record. MID needs three arguments: the string parameter to search in, Current Record Start (1,234) and Current Record length (1,300-1,234=66).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Execute Insert/Update</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>That’s pretty much it for inserting and updating data in our “database”. All the magic then happens in the Update sheet:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2624,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__10__update-1024x630.jpg" alt="" class="wp-image-2624"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p><strong>Selected Period</strong> and <strong>Selected Dim</strong> are controlled by Parameter Actions from the main visualization and filter down the data to the level of detail defined in our <strong>Key (level of detail) </strong>dimension.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The action to actually write the data into the parameter is then finally implemented on the dashboard.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2626,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__10__Action-876x1024.jpg" alt="" class="wp-image-2626"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2>Select data from Buffer Parameter</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>In order to obtain or extract the data of the metrics that we require, we again have to calculate the start and end positions of each one of them within the "Current Record".&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The process is similar to the one we already carried out when obtaining the "Current Record" of the Buffer parameter, but now we will compact the three steps into a single formula per metric.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2628,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__10__AM1-1024x560.jpg" alt="" class="wp-image-2628"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>&#91;Ask User Metric1]
+
+ROUND(
+IIF(&#91;Current Record Start] = 0, 0,
+FLOAT(
+MID(&#91;Current Record],
+FIND(&#91;Current Record], "|M1=", 1) + 4,
+FIND(&#91;Current Record], "|M2=", 1) -
+FIND(&#91;Current Record], "|M1=", 1) - 4)))
+, 2)</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph -->
+<p>We again use the MID function to retrieve all the characters that are found after the occurrence of the string "|M1=" and before the occurrence of the string "|M2=".</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2629,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__10__AM2-1024x562.jpg" alt="" class="wp-image-2629"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:code -->
+<pre id="block-97e0d328-42b4-4f7c-b97a-9e9c3bda17fd" class="wp-block-code"><code>&#91;Ask User Metric2]
+
+ROUND(
+IIF(&#91;Current Record Start] = 0, 0,
+FLOAT(
+MID(&#91;Current Record],
+FIND(&#91;Current Record], "|M2=", 1) + 4,
+FIND(&#91;Current Record], "|M3=", 1) -
+FIND(&#91;Current Record], "|M2=", 1) - 4)))
+, 2)</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph -->
+<p>For our second metric, we apply the MID function accordingly.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Both metrics can now be used in our main visualizations, like Metric 1 in the Sales forecast below.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2631,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__10__AM3-1024x539.jpg" alt="" class="wp-image-2631"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2>Saving User Data</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The parameter data can be saved locally in the workbook.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A more convenient way — especially when working collaboratively on a forecast like this, is to save personalized views on Tableau Server or Tableau Online. In custom views, users can save their preferences regarding filters or sortings, as well as the values captured in parameters.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>It is important to know that a custom view does not change the original view, but remains related to it. If the original view is updated or republished, your custom view is also updated. Similarly, if the original view is deleted from the server, your custom view is deleted.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Once the required changes have been captured, we can save the view, for which you must click “View” in the toolbar.&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2632,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__10__customview-1024x278.png" alt="" class="wp-image-2632"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Then enter a name of your preference for your custom view, select if you want it to be the default view you see, and if it should be public so that other users can access it. And click Save.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2633,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__10__customview2.png" alt="" class="wp-image-2633"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>A custom view can be rewritten as many times as required, to update its filtering preferences and/or update the parameter values.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>By default, a custom view is private, so only you will see it in the Custom Views dialog. But if your role on the site is Explorer or Creator, you can make a view public so that anyone with permission to access the original view can also see its customized version in the "Other Views" list.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Although private custom views are hidden in the "Other Views" list, the URL can be shared with anyone else who has permission to access the original view so that they can access it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Wrap Up</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>In this post, we’ve introduced <strong>Write-back for Everyone</strong>, a <strong>Parameter Query Language</strong> that allows us to insert and update user-created data into a string parameter and read back the data from it to use it in visualizations and dashboards. These values are stored in the workbook. On a Tableau server, they can be modified and accessed afterwards through custom views.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Like said at the very beginning of the post, we see a lot of use cases for this technique. Imagine On-the-fly-What-If analyses in the boardroom or forecast exercises like we did in our example workbook.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>We are looking forward to seeing what you will do with this technique and are very much looking forward to getting your feedback on this. Please leave your feedback in the comments below or reach out to us on Twitter where you can find us at <a href="http://twitter.com/rosariogaunag">@rosariogaunag</a> and <a href="http://twitter.com/profdrkschulte">@ProfDrKSchulte</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>In <strong>Write-back for Everyone: Parameter Query Language for Tableau (Part 2)</strong> we will work with a data source that provides predefined values for the metrics, so that a user in Tableau only needs to capture the values they want to modify. The post will also deal with downloading the user data that has been created and making it available for further analyses.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Thanks to <a href="https://twitter.com/marcreid">Marc Reid</a> for feedback along the way!</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Becoming a Tableau Desktop Specialist - Part 9: Create and modify a dashboard · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">November 08, 2019 &nbsp;·&nbsp; christinerietmann</div>
+    <h1>Becoming a Tableau Desktop Specialist - Part 9: Create and modify a dashboard</h1>
+    <div class="post-cats"><span class="cat-tag">Desktop Specialist Exam</span><span class="cat-tag">Fundamentals</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>Welcome back, everyone — <strong>Create and Modify a Dashboard</strong> is the last blog post of my 'Becoming a Tableau Desktop Specialist Series'.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><em>New to this series? Then check out the further posts to learn more about it:</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li><a rel="noreferrer noopener" target="_blank" href="https://vizjockey.wpcomstaging.com/2019/08/28/becoming-a-tableau-desktop-specialist/">Introduction</a></li><li><a rel="noreferrer noopener" target="_blank" href="https://vizjockey.wpcomstaging.com/2019/09/03/becoming-a-tableau-desktop-specialist-part-1-create-and-save-data-connections/">Create and Save Data Connections</a></li><li><a rel="noreferrer noopener" target="_blank" href="https://vizjockey.wpcomstaging.com/2019/09/10/becoming-a-tableau-desktop-specialist-part-2-data-connections-data-properties/">Connecting and Preparing Data</a></li><li><a rel="noreferrer noopener" target="_blank" href="https://vizjockey.wpcomstaging.com/2019/09/18/becoming-a-tableau-desktop-specialist-part-3-dimensions-and-measures/">Dimensions and Measures</a></li><li><a rel="noreferrer noopener" target="_blank" href="https://vizjockey.wpcomstaging.com/2019/09/24/becoming-a-tableau-desktop-specialist-part-4-discrete-vs-continuous-aggregated-vs-dis-aggregated/">Discrete vs. Continuous &amp; Aggregated vs. Dis-aggregated</a></li><li><a rel="noreferrer noopener" target="_blank" href="https://vizjockey.wpcomstaging.com/2019/10/01/becoming-a-tableau-desktop-specialist-part-5-create-basic-charts/">Create basic charts</a></li><li><a rel="noreferrer noopener" aria-label="Sets, Filters &amp; Groups (opens in a new tab)" href="https://vizjockey.wpcomstaging.com/2019/10/16/becoming-a-tableau-desktop-specialist-part-6-sets-groups-and-filters/" target="_blank">Sets, Filters &amp; Groups</a></li><li><a rel="noreferrer noopener" aria-label="Apply analytics to a worksheet (opens in a new tab)" href="https://vizjockey.wpcomstaging.com/2019/10/24/becoming-a-tableau-desktop-specialist-part-7-apply-analytics-to-a-worksheet/" target="_blank">Apply analytics to a worksheet</a></li><li><a href="https://vizjockey.wpcomstaging.com/2019/11/01/becoming-a-tabelau-desktop-specialist-part-8-format-your-view/">Format your view</a></li></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2>Create a dashboard layout </h2>
+<!-- /wp:heading -->
+
+<!-- wp:more -->
+<!--more-->
+<!-- /wp:more -->
+
+<!-- wp:paragraph -->
+<p>One important thing you should keep in mind is how most people will perceive information on your dashboard. Leaving preattentive attributes aside, people will focus on the top left corner first and continue<strong> reading in zigzag</strong> motions. This is why most authors recommend putting the most important things at the top left of your visualization. It's also important if one chart bases on another chart. In this case, you should place the second chart behind the other one according to the <strong>visual order</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Check out for example <a href="https://public.tableau.com/views/ShortageofAffordableHousinginLargerGermanCities/Dashboard1?:display_count=y&amp;:origin=viz_share_link" target="_blank" rel="noreferrer noopener" aria-label="this example from (opens in a new tab)">this example from</a> Klaus, which has a very clear visual order and is easy to follow through the entire analysis.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2032} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__11__Bild-herunterladen.png" alt="" class="wp-image-2032"/><figcaption>Visual order on dashboards</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p><a href="https://vizjockey.wpcomstaging.com/2019/11/01/becoming-a-tabelau-desktop-specialist-part-8-format-your-view/" target="_blank" rel="noreferrer noopener" aria-label="Last week (opens in a new tab)">Last week</a> we talked a little bit about preattentive attributes. So, the way we present one chart (e.g. size, color, position) on our dashboard gives the audience a hint of how important the chart is.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Elements of our dashboard </h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>On the bottom of our interface, we have three different symbols. When we click on the first one we add a <strong>new sheet</strong>, using the second one will give us a <strong>new dashboard</strong> and the last one allows us to add a <strong>story.</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1938,"width":362,"height":586} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-30-um-09.22.40.png" alt="" class="wp-image-1938" width="362" height="586"/><figcaption>Add a dashboard</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>So, let's add a dashboard and see which options we have. On the bottom left side, you can see different dashboard objects. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1940} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-30-um-09.34.37.png" alt="" class="wp-image-1940"/><figcaption>Objects </figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The dashboard can (of course) include sheets and additionally objects like texts, imagines, websites, buttons, blank objects, and extensions. We can drag and drop all these different options onto the dashboard.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>To structure the dashboard we can use containers ('horizontal' or 'vertical') instead of dragging and dropping sheets and objects directly into the view</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I think most objects are self-explanatory. So, I won't explain how they work in detail. More complex are extensions if you want to learn more about it look&nbsp;<a rel="noreferrer noopener" target="_blank" href="https://help.tableau.com/current/pro/desktop/en-gb/dashboard_extensions.htm">here</a>.&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":4} -->
+<h4>Containers </h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>It took me some time to understand how containers work. Nevertheless, I think containers generate a big benefit.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>In Tableau, we distinguish between vertical and horizontal containers. In a container, you can group different elements of your dashboard.<strong> Horizontal </strong>containers will place the elements <strong>next to each other</strong>. <strong>Vertical</strong> containers will place an element <strong>below/above the other</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Therefore you first drag in one of the containers and then you drag in, for example, the sheets.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1942} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Bildschirmfoto-2019-10-30-um-09.51.07.png" alt="" class="wp-image-1942"/><figcaption>Horizontal Container</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":1944} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Bildschirmfoto-2019-10-30-um-09.57.02.png" alt="" class="wp-image-1944"/><figcaption>Vertical Container</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>If you are moving a container all the elements within will stay in place (in the container) and you move all elements of one container together. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>To move the container or to use the format options of the container you have to <strong>select a sheet</strong> and a gray border with a block in the middle of the top line (don't know how to call that) will appear.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1945} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-30-um-10.01.12.png" alt="" class="wp-image-1945"/><figcaption>Selected sheet</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>To <strong>select the container</strong> you have to double-click this block. The color will change from gray to <strong>blue</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1946} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-30-um-10.04.12.png" alt="" class="wp-image-1946"/><figcaption>Selected container</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>You also have the opportunity to place containers within containers. At the bottom of the layout pane, you can look up and edit your <strong>hierarchy</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1948} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-30-um-10.09.48.png" alt="" class="wp-image-1948"/><figcaption>Item hierarchy</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Another very useful function of containers <strong>distributes </strong>your elements <strong>equally</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1950} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Bildschirmfoto-2019-10-30-um-10.14.10.png" alt="" class="wp-image-1950"/><figcaption>Distribution of containers</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Tiled vs. float</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>For every element of our dashboard and every container, we can determine whether our element should be 'tiled' or 'float'.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:quote -->
+<blockquote class="wp-block-quote"><p>Tiled objects are arranged in a single layer grid that adjust in size based on the total dashboard size and the objects around it. Floating objects can be layered on top of other objects and can have a fixed size and position.&nbsp;</p><cite>www.wisdomaxis.com</cite></blockquote>
+<!-- /wp:quote -->
+
+<!-- wp:image {"align":"center","id":1952} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-30-um-10.28.14.png" alt="" class="wp-image-1952"/><figcaption>Tiled vs. Floating</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Container-structure</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A great tip to save time is to sketch your dashboard first and then build a structure with containers. You can use blank sheets as a placeholder. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1954,"width":424,"height":332} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-30-um-10.34.04.png" alt="" class="wp-image-1954" width="424" height="332"/><figcaption>Colored blank sheets as a placeholder</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Sources: </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li><a rel="noreferrer noopener" aria-label="Tableau Deep Dive: Dashboard Design – Layout &amp; Structure (opens in a new tab)" href="https://interworks.com/blog/rcurtis/2017/05/12/tableau-deep-dive-dashboard-design-layout-structure/" target="_blank">Tableau Deep Dive: Dashboard Design – Layout &amp; Structure</a> <em>by Robert Curtis</em></li><li><a rel="noreferrer noopener" aria-label="Dashboard Formatting With Containers in Tableau (opens in a new tab)" href="https://www.thedataschool.co.uk/harry-cooney/dashboard-formatting-with-containers-in-tableau/" target="_blank">Dashboard Formatting With Containers in Tableau</a> <em>by Harry Cooney</em></li><li><a rel="noreferrer noopener" aria-label="Difference between Tiled and Floating in Tableau Dashboards  (opens in a new tab)" href="https://www.wisdomaxis.com/technology/software/tableau/interview-questions/tableau-dashboard-layouts-difference-between-tiled-vs-floating.php" target="_blank">Difference between Tiled and Floating in Tableau Dashboards </a><em>by wisdomaxis.com </em></li></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Dashboard size </h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Under 'Dashboard' you can define your dashboard size. While <strong>automatic</strong> sizing adjusts your dashboard to the available screen size, it is most recommended to <strong>fixe the size</strong> to a certain width and height. With using automatic sizing, you loose control over the exact layout of your dashboard when it is used with different screen sizes.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1956} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-30-um-10.39.51.png" alt="" class="wp-image-1956"/><figcaption>Dashboard size</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>But you should keep in mind that people might have different mobile devices to access your visualization too. Dashboards designed for desktop do not automatically work on tablets or mobile phones. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Tableau provides defaults to convert dashboards to tablet or mobile layouts. Then you can rearrange your elements to fit in into the new format and save these setups.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Click on 'Device Preview' and choose, for example, 'Tablet'. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1959,"width":584,"height":335} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Bildschirmfoto-2019-10-30-um-10.50.04.png" alt="" class="wp-image-1959" width="584" height="335"/><figcaption>Dashboard size options</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Now you can add a Tablet Layout. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1960,"width":727,"height":26} -->
+<figure class="wp-block-image is-resized"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Bildschirmfoto-2019-10-30-um-10.53.50.png" alt="" class="wp-image-1960" width="727" height="26"/><figcaption>Add a Tablet Layout </figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":1962} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-30-um-10.56.03.png" alt="" class="wp-image-1962"/><figcaption>Tablet layout</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Padding</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Padding is an important instrument to create a <strong>clear dashboard</strong>. The reason for this is that padding creates <strong>white spaces</strong>, which makes it easy for us to see which element belong together. We can distinguish between <strong>inner</strong> and <strong>outer padding. </strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1965} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-30-um-11.05.47.png" alt="" class="wp-image-1965"/><figcaption>Outer vs. inner padding </figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Outer padding will take the whole container/object away from the other element. Look at the gray border of the element which is also taken away from the rest. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1968} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Bildschirmfoto-2019-10-30-um-11.11.04.png" alt="" class="wp-image-1968"/><figcaption>Outer Padding</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Inner-padding will let the border at his place and creates the white space only around the content.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1969} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Bildschirmfoto-2019-10-30-um-11.10.37.png" alt="" class="wp-image-1969"/><figcaption>Inner Padding </figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2>Dashboard Actions </h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Actions are a good way to interact with the dashboard. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I will show you the most used ones: Filter-actions and Highlight-actions. Therefore, I created the following very simple dashboard.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1971} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Bildschirmfoto-2019-10-30-um-13.15.20.png" alt="" class="wp-image-1971"/><figcaption> Example</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Now we want to give the end-user the opportunity to only look at the Sales for one category. The following steps are necessary. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>1. Select' Dashboard' and select 'Actions':</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1972} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-30-um-13.18.18.png" alt="" class="wp-image-1972"/><figcaption>Dashboard action</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>2.  Choose 'Add Action'  and 'Filter' </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1975} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-30-um-13.22.48.png" alt="" class="wp-image-1975"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>3.  Define your source sheet and target sheets</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1977,"width":344,"height":471} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-30-um-13.26.15.png" alt="" class="wp-image-1977" width="344" height="471"/><figcaption>Action menu</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>When the end-user click on one of the bars from the source-sheet the dashboard will be updated and look like this:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1978} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-30-um-13.27.30.png" alt="" class="wp-image-1978"/><figcaption>Filtered Dashboard</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The same steps are necessary if you want to <strong>highlight</strong> elements of your dashboard. Let's take a quick look at one example. Again we have a very simple dashboard. When we add a highlight action tableau shows us which elements<strong> belong together</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1980,"width":312,"height":364} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-30-um-13.37.59.png" alt="" class="wp-image-1980" width="312" height="364"/><figcaption>Example</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:image {"align":"center","id":1981,"width":356,"height":415} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-30-um-13.40.06.png" alt="" class="wp-image-1981" width="356" height="415"/><figcaption>Highlighted dashboard</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>To see how interactivity works on a more complex dashboard check out Pradeep Kumar G.'s dashboard about <a rel="noreferrer noopener" aria-label="Sale Preformance (opens in a new tab)" href="https://public.tableau.com/profile/pradeepkumar.g#!/vizhome/SampleSuperstore-SalesPerformance/viz_" target="_blank">Sale Performance</a>. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Create a Story</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A story can include sheets and dashboards. So, different sheets/dashboards will be arranged in a <strong>sequence</strong>. Storys are ideal to make a compelling case by showing how different aspects are built on one another. Every single sheet of a story is called a <strong>story point</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>To be honest I have never created a story before.  Consequently I have no special tips or advice, but let's see which general steps we need. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Create a new story by clicking the following symbol: </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":2005,"width":331,"height":59} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__11__Bildschirmfoto-2019-11-03-um-11.08.46.png" alt="" class="wp-image-2005" width="331" height="59"/><figcaption>Create a story</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Now your screen will look like this:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2007} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__11__Bildschirmfoto-2019-11-03-um-11.13.53.png" alt="" class="wp-image-2007"/><figcaption>Story</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>At the bottom left corner, you can define the size of your story. Like with dashboards we can now easily drag a sheet or dashboard into the view to create the first story point.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>We can add a new story point by adding a blank sheet or duplicating our first story point.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":2009} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__11__Bildschirmfoto-2019-11-03-um-11.23.06.png" alt="" class="wp-image-2009"/><figcaption>New story point</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The legend of your story will be updated automatically.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":2011} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__11__Bildschirmfoto-2019-11-03-um-11.26.04.png" alt="" class="wp-image-2011"/><figcaption>Legend</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2>Share a twbx as a PDF or image</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Tableau makes ist very easy to export your view as a PDF or image. Keep in mind that in an image or pdf you will loose all interactive features of your worksheet or dashboard.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>To create a PDF, select <strong>'File</strong>' and say 'Print'.  Then, choose your pdf printer or just 'Save as PDF'. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2025} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__11__Bildschirmfoto-2019-11-06-um-11.25.46.png" alt="" class="wp-image-2025"/><figcaption>Create a PDF</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>You could also export your worksheet or dashboard as an image. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2028} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__11__Bildschirmfoto-2019-11-06-um-11.41.57.png" alt="" class="wp-image-2028"/><figcaption>Create an image</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Your feedback is very welcome. Feel free to reach me out on <a href="https://twitter.com/ch_rietmann">Twitter</a> or to use the comments below. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>It was a totally new experience for me to share my work with others and I really had fun, particularly because of the great support! </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Thanks to all who have continuously read my blog</strong> and especially for the feedback and kind words. I hope you enjoy reading this blog or even better the whole series. Good luck with your exam!<br>I also would like to say thank you to <strong>Andy Cotgreave</strong> for featuring this project! <br>Special thanks go to <strong>Klaus</strong> for providing me a platform to share my content, for taking the time to answer my questions and for giving me ideas for improving the blog posts. </p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

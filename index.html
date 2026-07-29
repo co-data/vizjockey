@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>vizjockey · Tableau blog</title>
+  <meta name="description" content="Tableau tips, techniques, and visualizations by Klaus Schulte and contributors.">
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>vizjockey</h1>
+  <p>Tableau tips, techniques &amp; visualizations &mdash; 68 posts, 2018–2023</p>
+</div>
+
+<div class="container-wide">
+  <div class="cat-filter">
+    <span>Filter:</span>
+    <button class="cat-btn active" onclick="filterCat('all', this)">All</button>
+<button class="cat-btn" onclick="filterCat('business', this)">Business</button>
+<button class="cat-btn" onclick="filterCat('chart_types', this)">Chart Types</button>
+<button class="cat-btn" onclick="filterCat('collaborations', this)">Collaborations</button>
+<button class="cat-btn" onclick="filterCat('data_engineering', this)">Data Engineering</button>
+<button class="cat-btn" onclick="filterCat('desktop_specialist_exam', this)">Desktop Specialist Exam</button>
+<button class="cat-btn" onclick="filterCat('drill-down', this)">Drill-Down</button>
+<button class="cat-btn" onclick="filterCat('fun', this)">Fun</button>
+<button class="cat-btn" onclick="filterCat('fundamentals', this)">Fundamentals</button>
+<button class="cat-btn" onclick="filterCat('pamp;l', this)">P&amp;L</button>
+<button class="cat-btn" onclick="filterCat('reflection', this)">Reflection</button>
+<button class="cat-btn" onclick="filterCat('table_calculations', this)">Table Calculations</button>
+<button class="cat-btn" onclick="filterCat('tableau_techniques', this)">Tableau Techniques</button>
+  </div>
+  <div class="post-grid" id="grid">
+<a href="posts/2023-11-15-data-mapping-for-everyone.html" class="card" data-cats="business data_engineering tableau_techniques">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2023/11/Data-Mapping-v2-1024x640.gif" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Nov 15, 2023 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Data Mapping For Everyone</div>
+    <div class="card-excerpt">I&#x27;m just coming back from Vizit Berlin, a two-day-event organized from the Tableau community (thank you Sarah, Heidi, Annabelle &amp; Tore) for the community. It wa</div>
+    <div class="card-cats"><span class="cat-tag">Business</span><span class="cat-tag">Data Engineering</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</a>
+<a href="posts/2023-09-15-14-tips-to-let-your-tableau-income-statement-shine.html" class="card" data-cats="pamp;l table_calculations tableau_techniques">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2023/09/Income-Statement-Budget-1024x664.png" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Sep 15, 2023 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">14 Tips to Let Your Tableau Income Statement Shine</div>
+    <div class="card-excerpt">I recently shared my makeover of the Tableau Income Statement (+Budget) accelerator on LinkedIn and on Tableau Public. It&#x27;s a pure Tableau viz, without any data</div>
+    <div class="card-cats"><span class="cat-tag">P&amp;L</span><span class="cat-tag">Table Calculations</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</a>
+<a href="posts/2022-11-16-converting-netcdf-files-to-hyper-for-use-in-tableau.html" class="card" data-cats="collaborations data_engineering">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2022/11/image.png" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Nov 16, 2022 &nbsp;·&nbsp; mapsoverlord</div>
+    <div class="card-title">Converting NetCDF files to .hyper for use in Tableau</div>
+    <div class="card-excerpt">Recently, Klaus Schulte asked for some help with wrestling NetCDF files into Tableau. To help out, I wrote up a little Python script to pull the data out and co</div>
+    <div class="card-cats"><span class="cat-tag">Collaborations</span><span class="cat-tag">Data Engineering</span></div>
+  </div>
+</a>
+<a href="posts/2022-10-12-world-population-cartograms.html" class="card" data-cats="chart_types tableau_techniques">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2022/10/FexjV0TWAAApDdy-1024x634.jpeg" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Oct 12, 2022 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">World Population Cartograms</div>
+    <div class="card-excerpt">In one of my recents projects, I&#x27;ve created a world population cartogram.
+
+
+
+
+
+
+
+In such a map, country size represents population. Each one-by-one square stand</div>
+    <div class="card-cats"><span class="cat-tag">Chart Types</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</a>
+<a href="posts/2022-10-06-one-sheet-marginal-histograms.html" class="card" data-cats="chart_types">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2022/10/Bike-Crashes-1-1024x807.png" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Oct 06, 2022 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">One-Sheet Marginal Histograms</div>
+    <div class="card-excerpt">Marginal histograms are great to find patterns in your data. Especially when working with date or time fields, they&#x27;re one of my preferred chart type to start m</div>
+    <div class="card-cats"><span class="cat-tag">Chart Types</span></div>
+  </div>
+</a>
+<a href="posts/2022-04-04-the-new-tableau-specialist-exam.html" class="card" data-cats="desktop_specialist_exam fundamentals">
+  <img class="card-img" src="https://lh6.googleusercontent.com/85xsAF8hglYUkGxQL2B2uiFjAEX1k7sNYWen1S-B0sRe_8MnVDL_TKIO_O0SixMtpgPaNWvmWaPbJQH3si0lFe4Wb7fOnFNKyLRmkOT1HvwwwF93swlzckZD7BBfrE-HLqHlHFAw" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Apr 04, 2022 &nbsp;·&nbsp; lukashalim</div>
+    <div class="card-title">The New Tableau Specialist Exam</div>
+    <div class="card-excerpt">Greetings! Lukas here from learningtableau.com. I asked Klaus if I could do a guest post providing an update to Christine’s terrific series on becoming a Tablea</div>
+    <div class="card-cats"><span class="cat-tag">Desktop Specialist Exam</span><span class="cat-tag">Fundamentals</span></div>
+  </div>
+</a>
+<a href="posts/2022-03-04-custom-axes-in-tableau.html" class="card" data-cats="chart_types fun tableau_techniques">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2022/03/nba_viz-1024x610.jpg" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Mar 04, 2022 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Custom Axes in Tableau</div>
+    <div class="card-excerpt">In this blog I&#x27;d like to share one of the coolest things I&#x27;ve ever created in Tableau.
+
+
+
+
+
+
+
+But what is so cool about this viz? You&#x27;ve probably already seen t</div>
+    <div class="card-cats"><span class="cat-tag">Chart Types</span><span class="cat-tag">Fun</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</a>
+<a href="posts/2022-01-12-using-tableau-public-templates-efficiently.html" class="card" data-cats="chart_types data_engineering fun fundamentals tableau_techniques">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2022/01/Templates-1-1024x712.jpg" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Jan 12, 2022 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Using Tableau Public Templates Efficiently</div>
+    <div class="card-excerpt">Tableau Public is an incredible resource. 2M authors who have published more than 5M visualizations and billions of views, these are the latest figures I&#x27;ve hea</div>
+    <div class="card-cats"><span class="cat-tag">Chart Types</span><span class="cat-tag">Data Engineering</span><span class="cat-tag">Fun</span><span class="cat-tag">Fundamentals</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</a>
+<a href="posts/2021-10-17-cost-plus-pricing-with-tableau-tableau-prep.html" class="card" data-cats="business data_engineering">
+  <img class="card-img" src="https:&amp;#47;&amp;#47;public.tableau.com&amp;#47;static&amp;#47;images&amp;#47;Pr&amp;#47;PricingApp&amp;#47;Cost-PlusPricingTool&amp;#47;1_rss.png" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Oct 17, 2021 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Cost-Plus-Pricing with Tableau &amp; Tableau Prep</div>
+    <div class="card-excerpt">I&#x27;ve just finished a project where I had a very interesting and fun challenge: Create a Cost-Plus-Pricing Tool in Tableau. 
+
+
+
+                                 </div>
+    <div class="card-cats"><span class="cat-tag">Business</span><span class="cat-tag">Data Engineering</span></div>
+  </div>
+</a>
+<a href="posts/2020-12-15-setting-up-an-automated-data-pipeline-from-the-web-to-tablea.html" class="card" data-cats="business data_engineering">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2020/12/googleaccount-1024x607.jpg" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Dec 15, 2020 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Setting up an Automated Data-Pipeline — From the Web to Tableau Public</div>
+    <div class="card-excerpt">In my work as an analyst and consultant as well as in my work at university, there are few things more satisfying to me, than building automated data-pipelines,</div>
+    <div class="card-cats"><span class="cat-tag">Business</span><span class="cat-tag">Data Engineering</span></div>
+  </div>
+</a>
+<a href="posts/2020-10-12-write-back-for-everyone-parameter-query-language-for-tableau.html" class="card" data-cats="business collaborations tableau_techniques">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2020/10/Superstore-Forecast_final-1024x709.png" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Oct 12, 2020 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Write-back for Everyone: Parameter Query Language for Tableau (Part 1)</div>
+    <div class="card-excerpt">by Rosario Gauna &amp; Klaus Schulte
+
+
+
+Write-back for Everyone
+
+
+
+There are many use cases where it’s necessary to add user defined data to the existing data to do</div>
+    <div class="card-cats"><span class="cat-tag">Business</span><span class="cat-tag">Collaborations</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</a>
+<a href="posts/2020-08-25-drill-down-and-drill-up-without-split-findnth-and-contains.html" class="card" data-cats="business drill-down tableau_techniques">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2020/08/0-2.png" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Aug 25, 2020 &nbsp;·&nbsp; deibel_lukas@gmx.de</div>
+    <div class="card-title">Drill-Downs and Drill-Ups in Tableau without CONTAINS</div>
+    <div class="card-excerpt">As a constant visitor on Klaus&#x27; blog I came across the blog series of Drill-Downs and Drill-Ups in Tableau. 
+
+
+
+Rosario introduced the general technique in this</div>
+    <div class="card-cats"><span class="cat-tag">Business</span><span class="cat-tag">Drill-Down</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</a>
+<a href="posts/2020-08-13-squared-sankey-pls-in-tableau.html" class="card" data-cats="business chart_types collaborations pamp;l table_calculations">
+  <img class="card-img" src="https://public.tableau.com/static/images/PL/PLSquaredSankeyTemplate/PLSquaredSankeyTemplate/1_rss.png" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Aug 13, 2020 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Squared Sankey P&amp;Ls in Tableau</div>
+    <div class="card-excerpt">Squared Sankey P&amp;Ls in Tableau is a joint work of Liam Spencer &amp; Klaus Schulte.
+
+
+
+Earlier this year, I (Klaus) published a P&amp;L visualization, that grabbeb some</div>
+    <div class="card-cats"><span class="cat-tag">Business</span><span class="cat-tag">Chart Types</span><span class="cat-tag">Collaborations</span><span class="cat-tag">P&amp;L</span><span class="cat-tag">Table Calculations</span></div>
+  </div>
+</a>
+<a href="posts/2020-08-08-drill-down-and-drill-up-without-split-and-findnth.html" class="card" data-cats="business drill-down tableau_techniques">
+  <img class="card-img" src="https:&amp;#47;&amp;#47;public.tableau.com&amp;#47;static&amp;#47;images&amp;#47;Dr&amp;#47;Drill-DownandDrill-UpwithoutSPLITandFINDNTH&amp;#47;Drill-DownandDrill-UpwithoutSPLITandFINDNTH&amp;#47;1_rss.png" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Aug 08, 2020 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Drill-Down and Drill-Up without SPLIT and FINDNTH</div>
+    <div class="card-excerpt">Drill-Down and Drill-Up without SPLIT and FINDNTH. — This post is an addition to previous posts on this blog and on Rosario Gauna&#x27;s blog.
+
+
+
+Rosario introduced </div>
+    <div class="card-cats"><span class="cat-tag">Business</span><span class="cat-tag">Drill-Down</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</a>
+<a href="posts/2020-07-14-lollipop-jitter-plot-in-tableau.html" class="card" data-cats="business chart_types">
+  <img class="card-img" src="https://public.tableau.com/static/images/Lo/Lollipop-JitterChart/Lollipop-JitterChart/1_rss.png" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Jul 14, 2020 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Creating Lollipop-Jitter Plots in Tableau</div>
+    <div class="card-excerpt">A few days ago, I came across this tweet by We are R-Ladies, who linked an original post by Cédric Scherer from last year. Cédric developed R code to create som</div>
+    <div class="card-cats"><span class="cat-tag">Business</span><span class="cat-tag">Chart Types</span></div>
+  </div>
+</a>
+<a href="posts/2020-05-26-a-students-guide-to-tableau-and-the-desktop-specialist-exam.html" class="card" data-cats="desktop_specialist_exam">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2019/08/Bildschirmfoto-2019-08-27-um-10.10.59-1024x336.png" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">May 26, 2020 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Preparing the Desktop Specialist Exam: A student’s guide</div>
+    <div class="card-excerpt">Christine Rietmann, who is one of my students at Münster University of Applied Sciences in Germany shared her journey of preparing and passing the Tableau Deskt</div>
+    <div class="card-cats"><span class="cat-tag">Desktop Specialist Exam</span></div>
+  </div>
+</a>
+<a href="posts/2020-05-05-drill-down-up-pls-in-tableau.html" class="card" data-cats="business collaborations drill-down pamp;l tableau_techniques">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2020/05/gif_PL.gif" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">May 05, 2020 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Drill-Down &amp; Up P&amp;Ls in Tableau</div>
+    <div class="card-excerpt">Drill-Down &amp; Up P&amp;Ls Tableau is the next part of a series of posts on visualizing financial data on this blog recently.
+
+
+
+Visualizing P&amp;L Statements reflects t</div>
+    <div class="card-cats"><span class="cat-tag">Business</span><span class="cat-tag">Collaborations</span><span class="cat-tag">Drill-Down</span><span class="cat-tag">P&amp;L</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</a>
+<a href="posts/2020-04-15-exploration-dashboards-with-multiple-drill-downs-in-tableau.html" class="card" data-cats="business collaborations drill-down tableau_techniques">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2020/04/header.png" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Apr 15, 2020 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Multiple Drill-Downs in Tableau</div>
+    <div class="card-excerpt">Multiple Drill-Downs in Tableau. — Some weeks ago, Rosario published a blog where she presented a technique to both drill-down and drill-up a view as a single s</div>
+    <div class="card-cats"><span class="cat-tag">Business</span><span class="cat-tag">Collaborations</span><span class="cat-tag">Drill-Down</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</a>
+<a href="posts/2020-04-09-spot-it-vs-dobble-gaming-in-tableau.html" class="card" data-cats="collaborations fun">
+  <img class="card-img" src="https://i1.wp.com/vizjockey.com/wp-content/uploads/2020/04/gif.gif?fit=810%2C463&amp;amp;ssl=1" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Apr 09, 2020 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Spot it! vs. Dobble - Gaming in Tableau</div>
+    <div class="card-excerpt">I&#x27;m very happy to publish my first game in Tableau, created in a collaboration with Tableau community superstar Kevin Flerlage.
+
+
+
+
+
+
+
+Spot It and Dobble are th</div>
+    <div class="card-cats"><span class="cat-tag">Collaborations</span><span class="cat-tag">Fun</span></div>
+  </div>
+</a>
+<a href="posts/2020-03-07-adding-custom-sub-totals-in-tableau.html" class="card" data-cats="business collaborations table_calculations tableau_techniques">
+  <img class="card-img" src="https://i0.wp.com/vizjockey.com/wp-content/uploads/2020/03/Bild-herunterladen-8.png?fit=810%2C539&amp;amp;ssl=1" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Mar 07, 2020 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Adding Custom Sub-Totals in Tableau</div>
+    <div class="card-excerpt">Introduction
+
+
+
+When it comes to visualizing financial data, it is often required to combine cumulative and non-cumulative values in one visualization (and yes:</div>
+    <div class="card-cats"><span class="cat-tag">Business</span><span class="cat-tag">Collaborations</span><span class="cat-tag">Table Calculations</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</a>
+<a href="posts/2020-02-02-viz-in-label-treemaps-in-tableau.html" class="card" data-cats="chart_types tableau_techniques">
+  <img class="card-img" src="https://i2.wp.com/vizjockey.com/wp-content/uploads/2020/02/Deutsche-Bank-9M-2019-Profit-Bridge.jpg?fit=810%2C491&amp;amp;ssl=1" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Feb 02, 2020 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Viz-in-Label Treemaps in Tableau</div>
+    <div class="card-excerpt">I&#x27;ve been experimenting with Viz-in-Labels lately like in my 9M Profit Bridge on Deutsche Bank&#x27;s financial report data or my custom treemap on Tableau&#x27;s superst</div>
+    <div class="card-cats"><span class="cat-tag">Chart Types</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</a>
+<a href="posts/2019-11-14-surprise-me.html" class="card" data-cats="collaborations reflection tableau_techniques">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2019/11/strawbar.jpg" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Nov 14, 2019 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">#data19 - Surprise Me: Creating Advanced and Unique Charts</div>
+    <div class="card-excerpt">by Klaus Schulte &amp; Ivett Kovács
+
+
+
+Thanks for joining our session at #data19! In this blog you can find all the resources we mentioned. Don&#x27;t hesitate to reach </div>
+    <div class="card-cats"><span class="cat-tag">Collaborations</span><span class="cat-tag">Reflection</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</a>
+<a href="posts/2019-11-08-becoming-a-tableau-desktop-specialist-part-9-create-and-modi.html" class="card" data-cats="desktop_specialist_exam fundamentals">
+  <img class="card-img" src="https://i0.wp.com/vizjockey.com/wp-content/uploads/2019/11/Bild-herunterladen.png?fit=810%2C539&amp;amp;ssl=1" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Nov 08, 2019 &nbsp;·&nbsp; christinerietmann</div>
+    <div class="card-title">Becoming a Tableau Desktop Specialist - Part 9: Create and modify a dashboard</div>
+    <div class="card-excerpt">Welcome back, everyone — Create and Modify a Dashboard is the last blog post of my &#x27;Becoming a Tableau Desktop Specialist Series&#x27;.
+
+
+
+New to this series? Then c</div>
+    <div class="card-cats"><span class="cat-tag">Desktop Specialist Exam</span><span class="cat-tag">Fundamentals</span></div>
+  </div>
+</a>
+<a href="posts/2019-11-01-becoming-a-tabelau-desktop-specialist-part-8-format-your-vie.html" class="card" data-cats="desktop_specialist_exam fundamentals">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2019/10/Bildschirmfoto-2019-10-10-um-11.20.08.png" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Nov 01, 2019 &nbsp;·&nbsp; christinerietmann</div>
+    <div class="card-title">Becoming a Tableau Desktop Specialist - Part 8: Format Your View</div>
+    <div class="card-excerpt">Hi everyone! Last week I introduced a lot of new topics and of course, it is a process to learn these things. More than that, we have to practice a lot until we</div>
+    <div class="card-cats"><span class="cat-tag">Desktop Specialist Exam</span><span class="cat-tag">Fundamentals</span></div>
+  </div>
+</a>
+<a href="posts/2019-10-29-curvy-reference-bands-in-a-scatter-plot.html" class="card" data-cats="chart_types tableau_techniques">
+  <img class="card-img" src="https://public.tableau.com/static/images/Wh/WhereEspositoGretzkyRecchiStandOut/WhereEspositoGretzkyRecchiStandOut/1_rss.png" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Oct 29, 2019 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Curvy Reference Bands in a Scatter Plot</div>
+    <div class="card-excerpt">For this month&#x27;s #sportsvizsunday challenge I created this scatter plot on shot efficiency, goals, and shots on goals of NHL&#x27;s TOP 25 all-time points leaders.
+
+</div>
+    <div class="card-cats"><span class="cat-tag">Chart Types</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</a>
+<a href="posts/2019-10-24-becoming-a-tableau-desktop-specialist-part-7-apply-analytics.html" class="card" data-cats="desktop_specialist_exam fundamentals">
+  <img class="card-img" src="https://i0.wp.com/vizjockey.com/wp-content/uploads/2019/10/Bildschirmfoto-2019-10-07-um-09.54.56.png?fit=810%2C303&amp;amp;ssl=1" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Oct 24, 2019 &nbsp;·&nbsp; christinerietmann</div>
+    <div class="card-title">Becoming a Tableau Desktop Specialist - Part 7: Apply analytics to a worksheet</div>
+    <div class="card-excerpt">Hi, everyone! This week we have a lot of stuff to learn. Our topic &#x27;Apply analytics to a worksheet&#x27; will deal with sort options, reference &amp; trend lines, table </div>
+    <div class="card-cats"><span class="cat-tag">Desktop Specialist Exam</span><span class="cat-tag">Fundamentals</span></div>
+  </div>
+</a>
+<a href="posts/2019-10-16-becoming-a-tableau-desktop-specialist-part-6-sets-groups-and.html" class="card" data-cats="desktop_specialist_exam fundamentals">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2019/09/Bildschirmfoto-2019-09-17-um-11.09.59.png" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Oct 16, 2019 &nbsp;·&nbsp; christinerietmann</div>
+    <div class="card-title">Becoming a Tableau Desktop Specialist - Part 6: Sets, Groups and Filters</div>
+    <div class="card-excerpt">Welcome back! This week I will write about Sets, Groups and Filters. These are all useful instruments for analyzing your data. 
+
+
+
+Check out the further posts o</div>
+    <div class="card-cats"><span class="cat-tag">Desktop Specialist Exam</span><span class="cat-tag">Fundamentals</span></div>
+  </div>
+</a>
+<a href="posts/2019-10-09-the-one-use-case-for-3d-elements-in-tableau-and-how-to-creat.html" class="card" data-cats="fun tableau_techniques">
+  <img class="card-img" src="https://i1.wp.com/vizjockey.com/wp-content/uploads/2019/10/Monosnap-2019-10-08-14-24-13.jpg?fit=810%2C640&amp;amp;ssl=1" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Oct 09, 2019 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">The One Use Case for 3D Elements in Tableau (and How to Create Them)</div>
+    <div class="card-excerpt">3D charts are widely regarded as bad practice in the context of visualizing data. 3D adds no additional information. On the contrary, it clutters the viz and of</div>
+    <div class="card-cats"><span class="cat-tag">Fun</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</a>
+<a href="posts/2019-10-01-becoming-a-tableau-desktop-specialist-part-5-create-basic-ch.html" class="card" data-cats="chart_types desktop_specialist_exam fundamentals">
+  <img class="card-img" src="https://i2.wp.com/vizjockey.com/wp-content/uploads/2019/09/Bildschirmfoto-2019-09-30-um-15.13.08.png?fit=810%2C502&amp;amp;ssl=1" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Oct 01, 2019 &nbsp;·&nbsp; christinerietmann</div>
+    <div class="card-title">Becoming a Tableau Desktop Specialist - Part 5: Create Basic Charts</div>
+    <div class="card-excerpt">Hello, I can&#x27;t believe how time flies, it is already half-time. This thought makes me imminently nervous because the exam day is coming closer. Good to have suc</div>
+    <div class="card-cats"><span class="cat-tag">Chart Types</span><span class="cat-tag">Desktop Specialist Exam</span><span class="cat-tag">Fundamentals</span></div>
+  </div>
+</a>
+<a href="posts/2019-09-24-becoming-a-tableau-desktop-specialist-part-4-discrete-vs-con.html" class="card" data-cats="desktop_specialist_exam fundamentals">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2019/09/Tableau-Book5-2019-09-24-09-11-50-867x1024.jpg" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Sep 24, 2019 &nbsp;·&nbsp; christinerietmann</div>
+    <div class="card-title">Becoming a Tableau Desktop Specialist - Part 4: Discrete vs. Continuous &amp; Aggregated vs. Dis-aggregated</div>
+    <div class="card-excerpt">Hey everyone! This is part 4 of my &#x27;Becoming a Tableau Desktop Specialist&#x27; blog series. Last week&#x27;s post was about dimensions and measures and today I will writ</div>
+    <div class="card-cats"><span class="cat-tag">Desktop Specialist Exam</span><span class="cat-tag">Fundamentals</span></div>
+  </div>
+</a>
+<a href="posts/2019-09-20-visualizing-pl-statements-in-tableau.html" class="card" data-cats="business pamp;l reflection">
+  <img class="card-img" src="https://i1.wp.com/vizjockey.com/wp-content/uploads/2019/09/daimler-pul-2018.jpg?fit=810%2C380&amp;amp;ssl=1" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Sep 20, 2019 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Visualizing P&amp;L Statements</div>
+    <div class="card-excerpt">Visualizing P&amp;L Statements — A few days ago, I came across this tweet about accountants and their love for the standard P&amp;L statement, stated by fellow Tableau </div>
+    <div class="card-cats"><span class="cat-tag">Business</span><span class="cat-tag">P&amp;L</span><span class="cat-tag">Reflection</span></div>
+  </div>
+</a>
+<a href="posts/2019-09-18-becoming-a-tableau-desktop-specialist-part-3-dimensions-and-.html" class="card" data-cats="desktop_specialist_exam fundamentals">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2019/09/Bildschirmfoto-2019-09-11-um-10.32.46.png" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Sep 18, 2019 &nbsp;·&nbsp; christinerietmann</div>
+    <div class="card-title">Becoming a Tableau Desktop Specialist - Part 3: Dimensions and Measures</div>
+    <div class="card-excerpt">Last week was tough, wasn&#x27;t it? I hope you had enough time to take a deep breath and you are ready to start with this week&#x27;s topic: Dimensions and Measures. And</div>
+    <div class="card-cats"><span class="cat-tag">Desktop Specialist Exam</span><span class="cat-tag">Fundamentals</span></div>
+  </div>
+</a>
+<a href="posts/2019-09-12-workoutwednesday2019-week-37-rounded-bar-charts.html" class="card" data-cats="chart_types">
+  <img class="card-img" src="https://public.tableau.com/static/images/Wh/WhatPercentageofsalesisfromthecentralregion-WoW372019/WorkoutWednesday372019/1_rss.png" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Sep 12, 2019 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">#WorkoutWednesday2019 Week 37: Rounded  Bar Charts</div>
+    <div class="card-excerpt">For this week&#x27;s #WorkoutWednesday2019 episode Zen Master Luke Stanke challenged the community to create rounded bar charts:
+
+
+
+This week we are making bar chart</div>
+    <div class="card-cats"><span class="cat-tag">Chart Types</span></div>
+  </div>
+</a>
+<a href="posts/2019-09-10-becoming-a-tableau-desktop-specialist-part-2-data-connection.html" class="card" data-cats="desktop_specialist_exam fundamentals">
+  <img class="card-img" src="https://i2.wp.com/vizjockey.com/wp-content/uploads/2019/09/Bildschirmfoto-2019-09-04-um-09.43.48.png?fit=870%2C466&amp;amp;ssl=1" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Sep 10, 2019 &nbsp;·&nbsp; christinerietmann</div>
+    <div class="card-title">Becoming a Tableau Desktop Specialist - Part 2: Data Connections &amp; Data Properties</div>
+    <div class="card-excerpt">On my way to become a Tableau Desktop Specialist we will finish the first topic this week: Connecting to &amp; Preparing Data. Therefore, we look at data connection</div>
+    <div class="card-cats"><span class="cat-tag">Desktop Specialist Exam</span><span class="cat-tag">Fundamentals</span></div>
+  </div>
+</a>
+<a href="posts/2019-09-05-manifesto-of-internal-data-densification.html" class="card" data-cats="collaborations reflection tableau_techniques">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2019/08/datadens.png" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Sep 05, 2019 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Manifesto of Internal Data Densification</div>
+    <div class="card-excerpt">by Klaus Schulte &amp; Rosario Gauna
+
+
+
+Data Densification - you will have already come across this topic, when you have gone beyond &#x27;Show Me&#x27; in Tableau:
+
+
+
+You&#x27;ve</div>
+    <div class="card-cats"><span class="cat-tag">Collaborations</span><span class="cat-tag">Reflection</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</a>
+<a href="posts/2019-09-03-becoming-a-tableau-desktop-specialist-part-1-create-and-save.html" class="card" data-cats="desktop_specialist_exam fundamentals">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2019/09/Bildschirmfoto-2019-09-02-um-16.09.12.png" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Sep 03, 2019 &nbsp;·&nbsp; christinerietmann</div>
+    <div class="card-title">Becoming a Tableau Desktop Specialist - Part 1: Create and Save Data Connections</div>
+    <div class="card-excerpt">Welcome back!
+
+
+
+This week we will learn how to create and save data connections. This is part of the first skill measured in the Tableau Desktop Specialist Exa</div>
+    <div class="card-cats"><span class="cat-tag">Desktop Specialist Exam</span><span class="cat-tag">Fundamentals</span></div>
+  </div>
+</a>
+<a href="posts/2019-08-31-can-you-create-step-area-charts.html" class="card" data-cats="chart_types table_calculations">
+  <img class="card-img" src="http://tableaumagic.com/wp-content/uploads/2019/08/Tableau-Book3-2019-08-25-13-43-09.jpg" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Aug 31, 2019 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Can You Create Step Area Charts?</div>
+    <div class="card-excerpt">Some weeks ago, I was very honored to be a guest host for the week 32 WorkoutWednesday challenge. Thanks again to Ann, Lorna, Luke, and Curtis for having me! In</div>
+    <div class="card-cats"><span class="cat-tag">Chart Types</span><span class="cat-tag">Table Calculations</span></div>
+  </div>
+</a>
+<a href="posts/2019-08-28-becoming-a-tableau-desktop-specialist.html" class="card" data-cats="desktop_specialist_exam fundamentals reflection">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2019/08/Bildschirmfoto-2019-08-27-um-10.10.59.png" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Aug 28, 2019 &nbsp;·&nbsp; christinerietmann</div>
+    <div class="card-title">Becoming a Tableau Desktop Specialist</div>
+    <div class="card-excerpt">Hi Everyone!
+
+
+My name is Christine and I have been studying business administration at Münster University of Applied Sciences for two years now. I was lucky en</div>
+    <div class="card-cats"><span class="cat-tag">Desktop Specialist Exam</span><span class="cat-tag">Fundamentals</span><span class="cat-tag">Reflection</span></div>
+  </div>
+</a>
+<a href="posts/2019-08-08-polygon-waterfall-charts.html" class="card" data-cats="chart_types">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2019/08/00_Front.png" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Aug 08, 2019 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Polygon Waterfall Charts</div>
+    <div class="card-excerpt">In the past weeks, I had the immense honor to collaborate with Steve Wexler on revisiting his famous Churn Dashboard from the Big Book of Dashboards. The #BBOD </div>
+    <div class="card-cats"><span class="cat-tag">Chart Types</span></div>
+  </div>
+</a>
+<a href="posts/2019-07-31-encoding-change-in-tableau-line-charts.html" class="card" data-cats="chart_types tableau_techniques">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2019/07/1.jpg" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Jul 31, 2019 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Encoding Change in Tableau Line Charts</div>
+    <div class="card-excerpt">Ok, this is probably not a big thing, but I have been thinking about it for quite a while now: How can I encode change in line charts accurately?
+
+
+
+Wait: Encod</div>
+    <div class="card-cats"><span class="cat-tag">Chart Types</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</a>
+<a href="posts/2019-05-15-step-area-charts-in-tableau.html" class="card" data-cats="chart_types">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2019/05/Tableau-Three-Rhinos-A-Day-2019-05-14-22-04-15.jpg" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">May 15, 2019 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Step Area Charts in Tableau</div>
+    <div class="card-excerpt">Step line charts have been introduced with Tableau&#x27;s 2018.1 release and it&#x27;s really hard to remember that there was a time before, where it needed a little hack</div>
+    <div class="card-cats"><span class="cat-tag">Chart Types</span></div>
+  </div>
+</a>
+<a href="posts/2019-04-30-connected-waterfall-charts.html" class="card" data-cats="chart_types">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2019/04/Superstore-Furniture-Profits-2018.png" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Apr 30, 2019 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Connected Waterfall Charts</div>
+    <div class="card-excerpt">Today my students and I practiced a waterfall chart - a chart type you just have to know when you want become an accountant :)
+
+
+
+While practicing I brought up </div>
+    <div class="card-cats"><span class="cat-tag">Chart Types</span></div>
+  </div>
+</a>
+<a href="posts/2019-04-05-ironviz-again.html" class="card" data-cats="fun reflection">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2019/04/OVERSHOT-IronViz-Europe-2019.png" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Apr 05, 2019 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">#IronViz Again</div>
+    <div class="card-excerpt">This week, I published this viz on the Earth Overshoot Day as my entry for the #IronViz European Qualifier 2019 (click to play with the interactive Version on T</div>
+    <div class="card-cats"><span class="cat-tag">Fun</span><span class="cat-tag">Reflection</span></div>
+  </div>
+</a>
+<a href="posts/2019-03-14-custom-sort-control-in-tableau.html" class="card" data-cats="tableau_techniques">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2019/03/WoW-112019.jpg" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Mar 14, 2019 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Custom Sort Control in Tableau</div>
+    <div class="card-excerpt">This week I had a lot of fun recreating Lorna Eden&#x27;s #WorkoutWednesday2019 challenge. One key element was to implement a custom sort control (click to play with</div>
+    <div class="card-cats"><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</a>
+<a href="posts/2019-03-11-datasource-based-lookups-in-tableau.html" class="card" data-cats="business collaborations tableau_techniques">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2019/03/superstore0.jpg" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Mar 11, 2019 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Datasource Based Lookups in Tableau</div>
+    <div class="card-excerpt">a collaborative blog by Ken Flerlage and Klaus Schulte
+The Challenge
+Last week at work I (Klaus) puzzled my head over an interesting question. I was looking at </div>
+    <div class="card-cats"><span class="cat-tag">Business</span><span class="cat-tag">Collaborations</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</a>
+<a href="posts/2019-02-24-free-your-tooltips.html" class="card" data-cats="tableau_techniques">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2019/02/vapiano-share-price.gif" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Feb 24, 2019 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Free Your Tooltips</div>
+    <div class="card-excerpt">When I was reading a news website earlier today I had this nice user experience when I was hovering this chart:
+
+
+
+
+
+
+
+I really like that you don&#x27;t have to foll</div>
+    <div class="card-cats"><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</a>
+<a href="posts/2019-01-30-for-the-very-first-time.html" class="card" data-cats="chart_types fundamentals table_calculations">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2019/01/PowerPoint-Bildschirmpräsentation-Präsentation1-2019-01-30-11-14-12-1.jpg" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Jan 30, 2019 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">For The Very First() Time</div>
+    <div class="card-excerpt">At #TC18, right before #IronViz, I had a nice conversation with Zen Master Ann Jackson about table calculations in Tableau that can be summarized like this:
+
+
+
+</div>
+    <div class="card-cats"><span class="cat-tag">Chart Types</span><span class="cat-tag">Fundamentals</span><span class="cat-tag">Table Calculations</span></div>
+  </div>
+</a>
+<a href="posts/2019-01-20-an-everything-is-a-scatterplot-and-multiple-layer-technique-.html" class="card" data-cats="fun tableau_techniques">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2019/01/screenshot-final-1.jpg" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Jan 20, 2019 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">An &quot;everything-is-a-scatterplot&quot; and &quot;multiple-layer-technique&quot; exercise.</div>
+    <div class="card-excerpt">Do you want to learn more about &quot;everything is a scatterplot&quot; and the &quot;multiple-layer-technique&quot;?
+
+
+
+Then rebuild my kinked bar chart!
+
+
+
+Interactive Version: T</div>
+    <div class="card-cats"><span class="cat-tag">Fun</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</a>
+<a href="posts/2019-01-14-get-rid-of-the-grid-variable-grid-charts-in-tableau.html" class="card" data-cats="chart_types tableau_techniques">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2019/01/Tableau-How-Many-People-Earned-the-Federal-Minimum-Wage-in-Your-State-from-PUBLIC.TABLEAU.COM-DEFAULT-2019-01-14-19-44-07.jpg" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Jan 14, 2019 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Get Rid of the Grid: Variable Grid Charts in Tableau</div>
+    <div class="card-excerpt">For this week&#x27;s #makeovermonday challenge I created this visualization combining a hex map and multiple line charts (click to play with the interactive version </div>
+    <div class="card-cats"><span class="cat-tag">Chart Types</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</a>
+<a href="posts/2019-01-08-calculating-a-tournament-flow-in-a-single-elimination-expone.html" class="card" data-cats="chart_types collaborations">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2019/01/bump-trees-1.png" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Jan 08, 2019 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Building a tournament flow in a single-elimination &amp; exponential tournament structure</div>
+    <div class="card-excerpt">Ludovic Tavernier and I have spent quite some time on our collaboration project about the rise of tennis legend Boris Becker. One key element of our viz is some</div>
+    <div class="card-cats"><span class="cat-tag">Chart Types</span><span class="cat-tag">Collaborations</span></div>
+  </div>
+</a>
+<a href="posts/2018-12-01-sportsvizsunday-challenge-dec-2018.html" class="card" data-cats="fun reflection">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2018/12/IMG_8059.png" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Dec 01, 2018 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">#SportsVizSunday Challenge Dec 2018</div>
+    <div class="card-excerpt">When Simon, Spencer and James asked me earlier this year if I could join the #sportsvizsunday team as a guest host for one of the upcoming months I was very hon</div>
+    <div class="card-cats"><span class="cat-tag">Fun</span><span class="cat-tag">Reflection</span></div>
+  </div>
+</a>
+<a href="posts/2018-10-30-creating-data-driven-scoring-models.html" class="card" data-cats="business tableau_techniques">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2018/10/tableau-africa-the-next-emerging-market-from-public-tableau-com-2018-10-30-10-42-26.jpg" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Oct 30, 2018 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Creating Data-Driven Scoring-Models</div>
+    <div class="card-excerpt">Scoring-Models are something like a Swiss Army Knife in decision-making and you can use them on almost unlimited occasions. They are models in which various cri</div>
+    <div class="card-cats"><span class="cat-tag">Business</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</a>
+<a href="posts/2018-09-27-dynamic-labeling-axis-hierachies.html" class="card" data-cats="tableau_techniques">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2018/09/screenshot.jpg" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Sep 27, 2018 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Dynamic Labeling in Axis Hierarchies</div>
+    <div class="card-excerpt">For this week&#x27;s #workoutwednesday challenge I recreated a viz by Rody Zakovich (click to play with the interactive version on Tableau Public).
+
+
+
+
+
+
+
+What I lik</div>
+    <div class="card-cats"><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</a>
+<a href="posts/2018-09-21-custom-scroll-control-for-synchronized-scrolling.html" class="card" data-cats="business table_calculations tableau_techniques">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2018/09/screenshot-wow.jpg" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Sep 21, 2018 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Custom Scroll Control for Synchronized Scrolling</div>
+    <div class="card-excerpt">Custom Scroll Control for Synchronized Scrolling. — When I did this week&#x27;s #workoutwednesday challenge, I learned how to use the Index-Formula to filter measure</div>
+    <div class="card-cats"><span class="cat-tag">Business</span><span class="cat-tag">Table Calculations</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</a>
+<a href="posts/2018-08-27-custom-zoom-control-for-multiple-maps.html" class="card" data-cats="tableau_techniques">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2018/08/dashboard.jpg" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Aug 27, 2018 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Custom Zoom Control for (Multiple) Maps</div>
+    <div class="card-excerpt">Last week I wrote about how to create bounding boxes in Tableau. In my most recent visualization I used them to create a custom zoom control for multiple maps. </div>
+    <div class="card-cats"><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</a>
+<a href="posts/2018-08-23-bounding-boxes-in-tableau.html" class="card" data-cats="tableau_techniques">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2018/08/bringing-clarity-to-crisis.jpg" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Aug 23, 2018 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Bounding Boxes in Tableau</div>
+    <div class="card-excerpt">For #makeovermonday week 34 I created a viz that is showing fatalities of crisis in Africa and Asia (click the image).
+
+
+
+
+
+
+
+While I was happy to support such </div>
+    <div class="card-cats"><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</a>
+<a href="posts/2018-08-11-almost-connected-dot-plots.html" class="card" data-cats="chart_types">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2018/08/tableau-a-red-card-is-a-bad-thing.jpg" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Aug 11, 2018 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Almost Connected Dot Plots</div>
+    <div class="card-excerpt">In my most recent visualization on red cards in major European football leagues I used a little design trick that led to an &#x27;almost connected dot plot&#x27; (click t</div>
+    <div class="card-cats"><span class="cat-tag">Chart Types</span></div>
+  </div>
+</a>
+<a href="posts/2018-07-26-scatter-plots-reference-lines-bands.html" class="card" data-cats="tableau_techniques">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2018/07/12.jpg" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Jul 26, 2018 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Scatter Plots &amp;amp; Reference Lines/Bands</div>
+    <div class="card-excerpt">Some weeks ago this Tweet by Rody Zakovich caught my eyes:
+
+
+
+New @tableaupublic Viz!
+Top 50 NBA Scoring Leadershttps://t.co/oUSkeSFZgH
+Special thanks to @Jtoth</div>
+    <div class="card-cats"><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</a>
+<a href="posts/2018-07-15-ironviz-recap-part-2-pushing-the-limits.html" class="card" data-cats="fun reflection">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2018/07/photobomb.jpg" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Jul 15, 2018 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">#IronViz Recap Part 2: Pushing the Limits</div>
+    <div class="card-excerpt">Five minutes before showtime, we were already waiting behind the huge stage of the ICC Auditorium for the grand #IronVizEurope final to start. I was taking a de</div>
+    <div class="card-cats"><span class="cat-tag">Fun</span><span class="cat-tag">Reflection</span></div>
+  </div>
+</a>
+<a href="posts/2018-07-06-ironviz-recap-part-1-how-to-build-trapezium-tile-maps.html" class="card" data-cats="chart_types fun reflection">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2018/07/1.jpg" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Jul 06, 2018 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">#IronViz Recap Part 1: How to Build Trapezium Tile Maps</div>
+    <div class="card-excerpt">Some of you may have seen the #IronVizEurope grand final, where trapezium tile maps (Neil Richards labeled them this way and I quite liked it) for Europe played</div>
+    <div class="card-cats"><span class="cat-tag">Chart Types</span><span class="cat-tag">Fun</span><span class="cat-tag">Reflection</span></div>
+  </div>
+</a>
+<a href="posts/2018-05-29-parameter-based-table-calculations.html" class="card" data-cats="table_calculations">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2018/05/dashboard-12.png" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">May 29, 2018 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Parameter-based Table Calculations</div>
+    <div class="card-excerpt">When I was playing around a little bit with this week&#x27;s #MakeoverMonday data on The World’s Most Expensive Prime Property I had the idea to compare prices for p</div>
+    <div class="card-cats"><span class="cat-tag">Table Calculations</span></div>
+  </div>
+</a>
+<a href="posts/2018-05-20-predictions-vs-actuals-in-a-waffle-chart.html" class="card" data-cats="chart_types">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2018/05/dashboard-1.png" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">May 20, 2018 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Predictions vs. Actuals in a Waffle Chart</div>
+    <div class="card-excerpt">For this week&#x27;s #MakeoverMonday I created a visualization to compare Premier League pre season predictions with reality after 38 rounds:
+
+
+
+
+
+
+
+I was inspired b</div>
+    <div class="card-cats"><span class="cat-tag">Chart Types</span></div>
+  </div>
+</a>
+<a href="posts/2018-04-30-creating-circular-dot-plot-timelines-in-tableau.html" class="card" data-cats="chart_types tableau_techniques">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2018/04/dashboard-19.png" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Apr 30, 2018 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">Creating Circular Dot Plot Timelines in Tableau</div>
+    <div class="card-excerpt">For the first #IronViz feeder contest I created a context machine for German literature (click the viz for an interactive version on Tableau Public):
+
+
+
+
+
+
+
+The</div>
+    <div class="card-cats"><span class="cat-tag">Chart Types</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</a>
+<a href="posts/2018-03-18-a-winter-games-viz-tetralogy.html" class="card" data-cats="reflection">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2018/03/olympic-winter-games-heroes.png" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Mar 18, 2018 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">A Winter Games Viz Tetralogy</div>
+    <div class="card-excerpt">In the past weeks, I had quite some fun to create visualizations for the Olympic and the Paralympic Winter Games. Beside a visualization of the most successful </div>
+    <div class="card-cats"><span class="cat-tag">Reflection</span></div>
+  </div>
+</a>
+<a href="posts/2018-01-22-a-hex-tile-map-for-germany.html" class="card" data-cats="chart_types">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2018/01/dashboard-15.png" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Jan 22, 2018 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">A Hex Tile Map for Germany</div>
+    <div class="card-excerpt">There are many blogposts on how to build a hex tile map in tableau (see for example this overview by Charlie Hutcheson). If you ever want to build a hex map jus</div>
+    <div class="card-cats"><span class="cat-tag">Chart Types</span></div>
+  </div>
+</a>
+<a href="posts/2018-01-09-new-viz-do-opposites-attract-or-do-birds-of-a-feather-flock-.html" class="card" data-cats="chart_types">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2018/01/dashboard-14.png" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Jan 09, 2018 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">NEW Viz: Do Opposites Attract or Do Birds of a Feather Flock Together?</div>
+    <div class="card-excerpt">In a 20-country YouGov international study men and women were asked which attributes they prioritise in a partner. The heatmap shows where men and women have si</div>
+    <div class="card-cats"><span class="cat-tag">Chart Types</span></div>
+  </div>
+</a>
+<a href="posts/2018-01-08-new-viz-transfer-expenditures-in-german-football-bundesliga.html" class="card" data-cats="chart_types">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2018/01/dashboard-13.png" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Jan 08, 2018 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">NEW Viz: Transfer Expenditures in German Football Bundesliga</div>
+    <div class="card-excerpt">For the #SWDchallenge I created this annotated line chart showing the Transfer Expenditures in German Football Bundesliga from 1990-2017. Check out the interact</div>
+    <div class="card-cats"><span class="cat-tag">Chart Types</span></div>
+  </div>
+</a>
+<a href="posts/2018-01-04-makeovermonday-1-2018.html" class="card" data-cats="chart_types">
+  <img class="card-img" src="https://vizjockey.wpcomstaging.com/wp-content/uploads/2018/01/original.jpg" alt="" loading="lazy">
+  <div class="card-body">
+    <div class="card-meta">Jan 04, 2018 &nbsp;·&nbsp; vizjockey</div>
+    <div class="card-title">NEW Viz: People in the US Are Eating More Chicken Than Ever</div>
+    <div class="card-excerpt">Starting Point and Goals
+In this first blog post I want to share my work on this week&#x27;s #MakeoverMonday challenge. The Community took a look at US per capita co</div>
+    <div class="card-cats"><span class="cat-tag">Chart Types</span></div>
+  </div>
+</a>
+  </div>
+</div>
+
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+
+<script>
+function filterCat(cat, btn) {
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.card').forEach(card => {
+    if (cat === 'all' || card.dataset.cats.includes(cat)) {
+      card.style.display = '';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+</script>
+</body>
+</html>

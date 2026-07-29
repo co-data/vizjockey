@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visualizing P&amp;L Statements · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">September 20, 2019 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Visualizing P&amp;L Statements</h1>
+    <div class="post-cats"><span class="cat-tag">Business</span><span class="cat-tag">P&amp;L</span><span class="cat-tag">Reflection</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>Visualizing P&amp;L Statements — A few days ago, I came across this tweet about accountants and their love for the standard P&amp;L statement, stated by fellow Tableau community member Vince Baumel:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<blockquote class="twitter-tweet"><p lang="en" dir="ltr">For me, the toughest crowd to win over to the side of data visualization (or any deviation from the status quo, for that matter) are accountants. The standard, decades-old P&amp;L statement is like oxygen to them and I feel like I'm trying to talk them into breathing underwater.</p>— Vince Baumel (@quantum_relic) <a href="https://twitter.com/quantum_relic/status/1172229505559224325?ref_src=twsrc%5Etfw">September 12, 2019</a></blockquote> <script async="" src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+<!-- /wp:html -->
+
+<!-- wp:paragraph -->
+<p>Well, beside Tableau and data visualization, accounting is another passion of mine (no joke 😎). I teach both, financial and management accounting in my role as a professor at Münster School of Business. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>So, in this blog, I would like to bring together these two passions, in particular regarding the above mentioned P&amp;L statements.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>1. About P&amp;L statements</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A P&amp;L statement (profit &amp; loss, or income statement) shows a company's revenues, costs and expenses incurred in a certain period. It transforms the <strong>revenues from the top line</strong> into the <strong>net income at the bottom line</strong>. Main purpose is to inform shareholders and stakeholders about the financial success of the company during this period.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Let's have a look at an examplary income statement, taken from the 2018 annual report from German automobile giant <strong>Daimler</strong>:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1364} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/vizjockey.com__wp-content__uploads__2019__09__daimler-pul-2018.jpg" alt="Daimler consolidated Statement of Income 2018" class="wp-image-1364"/><figcaption>Daimler Consolidated Statement of Income 2018</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Yeah, this is our 'oxygen'!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Looking at this example, we can see a mix of the two methods available to create P&amp;L statements. In a <strong>single step statement</strong> costs and expenses are subtracted from revenues to calculate the net income. Against it, there are several sub-totals in a <strong>multi step P&amp;L statement</strong>. In the Daimler example we see sub-totals for two categories (the gross profit and the profit before income taxes), but no sub-totals for the remaining income and expense categories.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Before thinking about how to improve the presentation of P&amp;L statements, it's important to say, that the official financial reporting (including P&amp;Ls) is based on (legal) requirements. These are set by authorities like for example the FASB in the US or the IASB as an international organization. That means, any kind of 'non-standard' is only possible for voluntary reporting purposes beside the official communication. Non-standard reporting can address internal (e. g. the management) or/and external audiences (any kind of stakeholder).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Ok, let's now focus on the main question: why are accountants so hard to convince? Or: why is it so challenging to visualize a P&amp;L statement?</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>2. Challenges</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>For me there are <strong>two main challenges </strong>when it comes to visualizing P&amp;L statements.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>The Scale Challenge</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A first impulse to try a more visual approach for a P&amp;L statement could be to use a bar chart for the reported year:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1383,"width":387,"height":543} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__09__scaling-problem2-2-729x1024.jpg" alt="scale challenge" class="wp-image-1383" width="387" height="543"/><figcaption>Scaling in a Bar Chart</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The scale is set by the highest value, which normally is the revenue in the top line. The most important value however is the net profit in the bottom line, which usually is a rather small value compared to the revenue. Daimler for example had a return on sales of 4.5% in 2018, but saw a decrease in net profit of almost 30 %, which is quite a decline. Compared to the revenue, this decline appears to be not too spectacular though. Also notice the tiny bars below gross profit. All values seem small compared to the revenue, but are important regarding the net profit.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>We would have the same scaling problem in a waterfall chart, which is an often recommended chart type to visualize P&amp;L statements.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1473,"width":371,"height":502} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__09__scaling-problem3-1-1-757x1024.jpg" alt="scaling problem" class="wp-image-1473" width="371" height="502"/><figcaption>Scaling Problem in a Waterfall Chart</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Similar problems can occur when visualizing <strong>relative change</strong>. In this case, the scale is set by "Other financial income/expenses". But more important positions like in particular the gross profit are flying under radar in this case.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1387} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__09__scaling-problem3-2-995x1024.jpg" alt="relative change" class="wp-image-1387"/><figcaption>Scaling Problem with Relative Change</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>The Color Problem</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I have often seen people using color in their P&amp;L visuals. Color is a strong pre-attentive attribute, which can easily be misused and misunderstood in the context of P&amp;Ls.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Let me demonstrate this by using color to encode change between two periods. It seems natural to color an increase of an income position or a decrease of an expense- or cost position positively (and the other way round).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1471} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__09__color-problem-1024x504-1-1024x504.jpg" alt="color problem" class="wp-image-1471"/><figcaption>Color Problem</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Positions in a P&amp;L statement are not independent from each other. In a growing company for example, both income and costs/expenses will normally increase. Looking at Daimler, we saw a growth in revenue from 2017 to 2018 of 2%. For the selling expenses (position no. 4) there was also an increase, but only of 0.9%, resulting in a higher sales efficiency in 2018 (7.8%) compared to 2017 (7.9%). So, the red colored bar for the selling expenses might be misleading in this case.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Same with R&amp;D costs (position no. 6): the increase of R&amp;D costs doesn't have to be something negative. This and any other change can only be assessed against the goal for this period. So be careful with using colors that are widely associated with 'good' or 'bad'.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Bringing together the scale and the color problem, this is something that you shouldn't demo when you get your chance to convince an accountant. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1404} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/vizjockey.com__wp-content__uploads__2019__09__color_scale.jpg" alt="" class="wp-image-1404"/><figcaption>Don't do this in front of an accountant!</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>There is no additional insight compared to the table. More than that color is even misleading here. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>So, what can you do instead?</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>3. Alternative Approaches</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>In the following, I would like to talk first about my ideas for visualizing P&amp;L statements. These ideas will keep the general tabular layout (with regards to the scale challenge and to what accountants are used to), but will add additional context visually. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>An alternative/additional approach is to use <strong>scorecard layouts</strong>. You can find for example <a rel="noreferrer noopener" aria-label="this beauty (opens in a new tab)" href="http://www.vizwiz.com/2017/07/profit-loss-statement.html" target="_blank">this beauty</a> by Tableau legend Andy Kriebel, that tackles the challenges I've described above <em>(independent scales, coloring based on goals met)</em>. (Please also check <a href="https://t.co/0gPscoi2nQ" target="_blank" rel="noreferrer noopener" aria-label="the viz that inspired Andy's scorecard (opens in a new tab)">the viz that inspired Andy's scorecard</a> created by Lindsey Poulter).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1446} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__09__PL-Statement.png-1.jpeg" alt="" class="wp-image-1446"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Furthermore I will show how simple analytics can help to gain a deeper understanding of a company's financial success.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>1. Bring in More Years</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The easiest way to give additional context is to bring in more years. A standard P&amp;L focusses on two years. More years (or periods in general) can help to interpret the latest changes of each position.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1453,"width":397,"height":497} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/vizjockey.com__wp-content__uploads__2019__09__PL_more_years-2.jpg" alt="bringing in more years" class="wp-image-1453" width="397" height="497"/><figcaption>Bringing in more years</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I've used little sparklines to show 5 years for each position. To deal with the scale problem, each position is scaled independently. And I use color to differentiate income, costs/expenses and (sub-) totals.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I'm using reference lines to bring space between the row dividers and the min/max points and a dual axis to bring the axis label to the top.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>2. Visualize Absolute Change</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Being able to explain why (sub-) totals have changed is crucial when analyzing P&amp;Ls. A simple way to allow this is to visualize the absolute change in a waterfall chart.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1454,"width":495,"height":510} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/vizjockey.com__wp-content__uploads__2019__09__PL_absolute_change.jpg" alt="visualize absolute change" class="wp-image-1454" width="495" height="510"/><figcaption>Visualizing absolute (instead of relative) change</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Color is used here to indicate whether change had a positive or a negative impact on net profit.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>3. Bring in Analytics</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>What accountants do all the time when they look at P&amp;Ls is to build ratios. At least I do.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I recommend to help accountants building these ratios. Best thing is: this is something that can be very easily done in Tableau thanks to Table Calculations, Set Actions, and/or Parameter Actions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":4} -->
+<h4>Margins</h4>
+<!-- /wp:heading -->
+
+<!-- wp:image {"align":"center","id":1458,"width":374,"height":426} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__09__margins.gif" alt="margins" class="wp-image-1458" width="374" height="426"/><figcaption>Exemplary margins</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":4} -->
+<h4>Efficiencies</h4>
+<!-- /wp:heading -->
+
+<!-- wp:image {"align":"center","id":1459,"width":380,"height":433} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__09__efficiencies.gif" alt="efficiencies" class="wp-image-1459" width="380" height="433"/><figcaption>Exemplary efficiency ratios</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":4} -->
+<h4>Percentage of Totals</h4>
+<!-- /wp:heading -->
+
+<!-- wp:image {"align":"center","id":1460,"width":382,"height":436} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__09__of_totals.gif" alt="percentage of totals" class="wp-image-1460" width="382" height="436"/><figcaption>Exemplary percentage-of-totals</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>There is a big set of KPIs that can be calculated for a P&amp;L. And there are even more options when combining P&amp;L figures with balance sheet and cashflow statement data.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>4. Summary</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Accountants are widely regarded as a 'tough audience'. I think, not every kind of visual does work for a P&amp;L because of the scaling challenge. Furthermore, color can be misleading when not used meaningfully.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>My recommendation for visualizing P&amp;L statements is to go easy on charts and colors. Bring in additional context and analytics to help your audience to gain a quick and deep understanding.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1463} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__09__Daimler_PL-1.jpg" alt="daimler example" class="wp-image-1463"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>All visuals and dashboards can be found and downloaded on Tableau Public <a aria-label="here (opens in a new tab)" rel="noreferrer noopener" href="https://public.tableau.com/profile/klaus.schulte#!/vizhome/PuL/Dashboard1" target="_blank">here</a> and <a aria-label="here (opens in a new tab)" href="https://public.tableau.com/profile/klaus.schulte#!/vizhome/PLVisuals/Sparklines" target="_blank" rel="noreferrer noopener">here</a>. Another post related to P&amp;Ls in Tableau on this blog can be found <a href="https://vizjockey.wpcomstaging.com/2020/05/05/drill-down-up-pls-in-tableau/">here</a>. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I hope you enjoyed reading. Feedback is very much appreciated in the comments below. You can also reach out to me on Twitter (<a href="http://twitter.com/profdrkschulte" target="_blank" rel="noreferrer noopener" aria-label="@ProfDrKSchulte (opens in a new tab)">@ProfDrKSchulte</a>).</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

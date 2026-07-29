@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>#IronViz Again · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">April 05, 2019 &nbsp;·&nbsp; vizjockey</div>
+    <h1>#IronViz Again</h1>
+    <div class="post-cats"><span class="cat-tag">Fun</span><span class="cat-tag">Reflection</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>This week, I published this viz on the <strong>Earth Overshoot Day</strong> as my entry for the <strong>#IronViz</strong> European Qualifier 2019 (click to play with the interactive Version on <a href="https://public.tableau.com/profile/klaus.schulte#!/vizhome/Overshot-IronVizEuropeFeeder2019/OVERSHOT-IronVizEurope2019" target="_blank" rel="noopener noreferrer">Tableau Public</a>).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":706,"linkDestination":"custom"} -->
+<figure class="wp-block-image"><a href="https://public.tableau.com/profile/klaus.schulte#!/vizhome/Overshot-IronVizEuropeFeeder2019/OVERSHOT-IronVizEurope2019" target="_blank" rel="noopener noreferrer"><img src="../images/wp-content__uploads__2019__04__OVERSHOT-IronViz-Europe-2019.png" alt="OVERSHOT - IronViz Europe 2019" class="wp-image-706"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>So why entering #IronViz again, after winning the competition last year? For mainly three reasons...</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>1. The Topic</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>For this qualifier entrants are invited to create vizzes on the topic of <strong>energy &amp; sustainability</strong>. I personally think that&nbsp;implementing a sustainable usage of resources to operate the human economy within Earth’s ecological limits is one of the biggest challenges mankind is facing these days. We are becoming more and more aware of the impact that global climate change and unsustainable behavior have on our daily lives - no matter where we live.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Data and data viz can help people to gain a deeper understanding of the topic and give strong arguments against people still denying this threat. Furthermore, we as a dataviz community, can support organizations working on this important topic.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":707} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__04__Footprint-Network-auf-Twitter-22WOW-Check-out-the-data-vis-by-@ProfDrKSchulte.-Thank-you-for-diving-into-our-data-MoveTheDat…-2019-04-05-10-25-15.jpg" alt="Footprint Network auf Twitter: &quot;WOW! Check out the data vis by @ProfDrKSchulte. Thank you for diving into our data! #MoveTheDat… 2019-04-05 10-25-15.jpg" class="wp-image-707"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>2. The Learning Opportunity</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>#IronViz is just a fantastic learning opportunity. While I have been on my Tableau &amp; data viz journey for almost two years now, last year's #IronViz Europe competition was a milestone for my technical (and personal) development. While #makeovermondays or #workoutwednesdays challenges are like sprints, that I love to do regularly, #IronViz is more like a deep dive covering all aspects of a data analyst's live: searching data, preparing the data, analyzing and finding stories in it, designing the viz and pointing out the story, the 'so what?'.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Furthermore I'm always challenging myself with every viz I create, trying new chart types or new techniques. For this project in particular I had the idea of a <strong>proportional world tile map</strong>, I wanted to focus on <strong>table calculations</strong> and to create a <strong>newspaper style long/wide form viz</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":4} -->
+<h4>The Map</h4>
+<!-- /wp:heading -->
+
+<!-- wp:image {"id":708} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__04__OVERSHOT-IronViz-Europe-2019.png-2019-04-05-10-54-08.jpg" alt="OVERSHOT - IronViz Europe 2019.png 2019-04-05 10-54-08" class="wp-image-708"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>For the map, I was building up on work on world tile maps I first saw in visualizations by <a href="https://questionsindataviz.com/2017/11/05/how-do-you-tile-the-world/" target="_blank" rel="noopener noreferrer">Neil Richards</a>. To execute my idea of a proportional world tile map I used the technique of gridless grid charts, that I described in a blogpost some weeks ago ('<a href="https://vizjockey.wpcomstaging.com/2019/01/14/get-rid-of-the-grid-variable-grid-charts-in-tableau/">Get Rid of the Grid</a>'). While the linked post is describing the technique with line charts, I'm using multiple bar charts in this viz, that are actually gantt bars sized by the negative value of the measure I'm displaying here (the change of overshoot index vs. 2005).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The main advantage of a grid map is that all countries have the same size. This is killing the effect, that large countries or states dominate the view, e. g. referred to as the 'Texas-effect'. You can find grid maps using different shapes like circles, rectangles or hexagons. In a 'normal' grid map you lose the size option, most of the time you don't want it anyway. However, in a gridless grid chart, the size option is back. And it helps to identity in this case the countries with the largest footprints or biggest biocapacity very easily. Even with many overlapping bubbles, like for example in Asia, it is no problem to identify the accompanying country in the center of the bubbles thanks to the grid structure on top of them.&nbsp;Another advantage of this kind of map is that we are able to show change over time using the bars (or lines).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>When you want to create own proportional (world) tile maps, make sure to sort the bubbles in the right order (big bubbles at the bottom, small bubbles on top) and to reduce the opacity of the bubble color, to make overlapping bubbles visible.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":4} -->
+<h4>Table Calculations</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Yes, I've been recognized as a Tableau Zen Master earlier this year, but I still feel more like a <a href="https://www.mikevizneros.com/single-post/2018/07/09/Zen-Student" target="_blank" rel="noopener noreferrer">Zen Student</a>, being aware of that there is still a lot to learn.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I wrote some weeks ago about my first serious steps with <a href="https://vizjockey.wpcomstaging.com/2019/01/30/for-the-very-first-time/">table calculations</a>. I have used them before only randomly and most of the time it was a rank-calc. I know of course what lookup and first() and last() can do for me, but this #IronViz project was a good opportunity to dig deeper.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I realized this when I took a first look at the data, and saw that it was pivoted.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":711} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__04__footprintnfa-2018-edition-Workspace-data.world-2019-04-05-13-36-19.jpg" alt="footprint:nfa-2018-edition | Workspace | data.world 2019-04-05 13-36-19" class="wp-image-711"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>My first impulse was to <a href="https://vizpainter.com/unpivot-in-maestro-rows-to-columns/" target="_blank" rel="noopener noreferrer">unpivot the data</a>, but I resisted and ended up using (nested) table calculations for almost all calculations I needed for my viz.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":713} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__04__Tableau-Overshot-IronViz-Europe-2019-2019-04-05-13-39-06-1.jpg" alt="Tableau - Overshot #IronViz Europe 2019 2019-04-05 13-39-06.jpg" class="wp-image-713"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I really feel that I made one step forward with table calculations.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Viz Format</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I normally don't do long or wide form formats. I just feel uncomfortable when this is all I can see of my dashboard:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":714} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__04__Tableau-Overshot-IronViz-Europe-2019-2019-04-05-13-46-38.jpg" alt="Tableau - Overshot #IronViz Europe 2019 2019-04-05 13-46-38.jpg" class="wp-image-714"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>That's why I normally use a dashboard size that fits my screen.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>To handle this I created a lot of image exports during the creation process to check the positioning of the objects and the overall flow. A pleasant side-effect was that I was able to create this little clip to show the evolution of my viz in fast motion.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":715} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__04__gif.gif" alt="gif.gif" class="wp-image-715"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>3. It's a competition!</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Competing with data rockstars from all over the continent is just fun! There are still some days left to enter, give it a try!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Thanks for reading,</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Klaus</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

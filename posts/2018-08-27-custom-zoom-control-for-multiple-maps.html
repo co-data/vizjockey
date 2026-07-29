@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom Zoom Control for (Multiple) Maps · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">August 27, 2018 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Custom Zoom Control for (Multiple) Maps</h1>
+    <div class="post-cats"><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>Last week I wrote about how to create <a href="http://vizjockey.wpcomstaging.com/2018/08/23/bounding-boxes-in-tableau/">bounding boxes in Tableau</a>. In my most recent visualization I used them to create a custom zoom control for multiple maps. Click the dashboard to play with the interactive version on Tableau Public.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":355,"linkDestination":"custom"} -->
+<figure class="wp-block-image"><a href="https://public.tableau.com/profile/klaus.schulte#!/vizhome/CentersoftheWorldsCapitals/Dashboard1?publish=yes" target="_blank" rel="noopener noreferrer"><img src="../images/wp-content__uploads__2018__08__dashboard.jpg" alt="dashboard" class="wp-image-355"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>With the 'zoom in/out'-parameter on the left side you can vary the size of the bounding boxes and because of the automatic adjusting that tableau does with its maps it looks like you are zooming in and out. If I would fix the maps (see again last week's <a href="http://vizjockey.wpcomstaging.com/2018/08/23/bounding-boxes-in-tableau/">post</a> on bounding boxes) a change of the parameter would only change the size of the boxes in the view.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:more -->
+<!--more-->
+<!-- /wp:more -->
+
+<!-- wp:image {"id":1339} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__09__header_zoom.png" class="wp-image-1339"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>In this post I want to share the steps I went through to build this visualization.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>1. Find yourself some data you want to map</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I had the idea to look at centers of global capital cities, mainly because it is so easy in Tableau to identify the geographical centers:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li>Import a list with country and city in Tableau</li><li>Create a view with generated latitude and longitude</li><li>Export the worksheet as a cross tab to Excel</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:image {"id":356} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__08__data.jpg" alt="data.jpg" class="wp-image-356"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":357} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__08__data2.jpg" alt="data2.jpg" class="wp-image-357"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>2. Prepare the data</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>As described in last week's post it needs five points to draw a bounding box. Therefore, I&nbsp;quintupled the data and identified each partition as my point order. That's all data preparation you need (and even this step could have been done in Tableau).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":358} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__08__data3.jpg" alt="data3.jpg" class="wp-image-358"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>3. Constructing the bounding box</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I could then construct my bounding box around my city centers with ∆ lon as width,&nbsp;∆ lat as height and some basic math:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":377} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__08__prc3a4sentation2.png" alt="Präsentation2" class="wp-image-377"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>But then it got tricky. An early version of my viz looked something like this:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":360} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__08__early-version.jpg" alt="early version.jpg" class="wp-image-360"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>All boxes are sized differently. What is going on here?</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>4. Some spatial basics</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I'm not a spatial expert and it took me some time to figure it out. As described in 3. I wanted to add or subtract a lat/lon to my center lat/lon. Unfortunately, a distance expressed in lat/lon is depending on where you are located on the globe (therefore the different sizes of the boxes, the cities are spread around the world).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":361} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__08__fedstats_lat_long.png" alt="FedStats_Lat_long" class="wp-image-361"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>&nbsp;&nbsp;Source: Wikipedia</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This is due to the distance between two longitudes. While the distance between two latitudes is (more or less) constant (111.12 km), the distance between to longitudes has its maximum amplitude at the equator (where it is also 111.12 km) and is zero at the poles.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The distance between two longitudes can be calculated like this:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Distance = 1 nautical mile * 60 * cos(Latitude)<br>
+<em>Distance at the equator = 1,852 m * 60 * cos(0) = 111,120 m (or 111.12 km) with cos(0)=1</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The distance at a&nbsp;latitude of 45 degrees would for example be<br>
+<i>1,852 m * 60 * cos(45) = 78,573.7 m&nbsp;</i></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>That means: a distance expressed in longitude has different lengths around the globe, depending on the latitude. To kill this effect, I just had to normalize the ∆ lon with the cosine of the latitude which I calculated in Tableau with the following formula:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":362} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__08__cosine.jpg" alt="cosine" class="wp-image-362"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>So far so good.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>5. Sizing of the bounding box</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>In an early version I was now able to create two parameters for height and width (expressed in lat and lon) and to draw the boxes, but then I felt it would be cool to have only one parameter expressing the size of the box (s) in square kilometer. Therefore I had to calculate height (x) and width (y) within Tableau.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>To do so it needed the following two equations:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>(1) s = x * y<br>
+(2) f = y/x <em>with f=format of the box (e. g. 16:9, 4:3 or 1:1)</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I could then calculate height and width in meter based on my parameters Square Kilometers, format and lat/lon per 100 m:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":363} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__08__p1.jpg" alt="p1" class="wp-image-363"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":364} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__08__p2.jpg" alt="p2" class="wp-image-364"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":365} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__08__p3.jpg" alt="p3.jpg" class="wp-image-365"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>resulting in these two calculated fields:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":366} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__08__height.jpg" alt="height" class="wp-image-366"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":367} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__08__width.jpg" alt="width.jpg" class="wp-image-367"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>6. Bringing it all together</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The last step before creating the view was to calculate the longitudes and latitudes for each partition of my data.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For the latitudes:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":368} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__08__latitude.jpg" alt="latitude.jpg" class="wp-image-368"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>For the longitudes:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":369} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__08__longitude.jpg" alt="longitude" class="wp-image-369"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>7. Creating the viz</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>To create the viz I went through similar steps like described in my previous post.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":370} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__08__viz-1.jpg" alt="viz 1" class="wp-image-370"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>For the second axis I chose circles from the marks card to place my label with the following formula:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":371} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__08__label.jpg" alt="label" class="wp-image-371"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>That's it (+ a little bit of formatting)!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":355} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__08__dashboard.jpg" alt="dashboard" class="wp-image-355"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Hope you enjoyed this post and you'll find own use cases for this technique!</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

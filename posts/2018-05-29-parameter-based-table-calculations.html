@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parameter-based Table Calculations · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">May 29, 2018 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Parameter-based Table Calculations</h1>
+    <div class="post-cats"><span class="cat-tag">Table Calculations</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>When I was playing around a little bit with this week's #MakeoverMonday data on <a href="https://www.weforum.org/agenda/2018/04/chart-of-the-day-the-worlds-most-expensive-prime-property">The World’s Most Expensive Prime Property</a>&nbsp;I had the idea to compare prices for prime property in the selected cities with each other.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>My first idea was to compare all prices of all cities with each other and therefore I built this crosstab/heat map:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":233} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__05__dashboard-12.png" alt="Dashboard 1" class="wp-image-233"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>However, I wasn't quite satisfied with the result. My main concern was that it could be too hard to read for people who are not familiar with reading such crosstabs.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:more -->
+<!--more-->
+<!-- /wp:more -->
+
+<!-- wp:paragraph -->
+<p>Eventually I remembered a viz which I first saw in a MakeoverMonday-challenge created by Michal Mokwinski.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:quote {"className":"twitter-tweet"} -->
+<blockquote class="wp-block-quote twitter-tweet"><p dir="ltr" lang="en"><a href="https://twitter.com/hashtag/MakeoverMonday?src=hash&amp;ref_src=twsrc%5Etfw">#MakeoverMonday</a> week 46 after the <a href="https://twitter.com/hashtag/MMVizReview?src=hash&amp;ref_src=twsrc%5Etfw">#MMVizReview</a> - thank <a href="https://twitter.com/VizWizBI?ref_src=twsrc%5Etfw">@VizWizBI</a> and <a href="https://twitter.com/TriMyData?ref_src=twsrc%5Etfw">@TriMyData</a> for great critique and tips!<a href="https://t.co/qE4g5bVeAZ">https://t.co/qE4g5bVeAZ</a> …<a href="https://twitter.com/hashtag/dataviz?src=hash&amp;ref_src=twsrc%5Etfw">#dataviz</a> <a href="https://twitter.com/hashtag/tableau?src=hash&amp;ref_src=twsrc%5Etfw">#tableau</a> <a href="https://t.co/88LhR6of75">pic.twitter.com/88LhR6of75</a></p><p>— Michał Mokwiński (@michalmokwinski) <a href="https://twitter.com/michalmokwinski/status/931087976238604288?ref_src=twsrc%5Etfw">16. November 2017</a></p></blockquote>
+<!-- /wp:quote -->
+
+<!-- wp:paragraph -->
+<p>Basically this chart visualizes only one column of my crosstab as a bar chart, but allows the reader to select a column.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I am glad that I resisted my first impulse to download Michal's workbook and to reengineer his viz because creating this chart just needs a few easy steps:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>1. Calculate $/sqm</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>In the first step I calculated the price per square meter by just dividing 1.000.000 by the square meters and built a bar chart sorting the cities in descending order by the calculated '$ per sqm'.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":234} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__05__unbenannt.jpg" alt="Unbenannt" class="wp-image-234"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p><strong>2. Creating the parameter</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>To select different cities it needs a parameter. In this case, I created a parameter based on the dimension 'city'.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:gallery {"ids":[235,236],"columns":3,"linkTo":"attachment"} -->
+<ul class="wp-block-gallery columns-3 is-cropped"><li class="blocks-gallery-item"><figure><img src="../images/wp-content__uploads__2018__05__parameter-1.png" alt="" data-id="235" class="wp-image-235"/></figure></li><li class="blocks-gallery-item"><figure><img src="../images/wp-content__uploads__2018__05__parameter-2.png" alt="" data-id="236" class="wp-image-236"/></figure></li></ul>
+<!-- /wp:gallery -->
+
+<!-- wp:paragraph -->
+<p><strong>3. Add a table calculation</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Then I added a quick table calculation 'percentage difference' on my calculated field '$ per sqm' and made the following settings to compute by cities and relatively to my parameter.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:gallery {"ids":[239,240],"columns":3,"linkTo":"attachment"} -->
+<ul class="wp-block-gallery columns-3 is-cropped"><li class="blocks-gallery-item"><figure><img src="../images/wp-content__uploads__2018__05__unbenannt-31.png" alt="" data-id="239" class="wp-image-239"/></figure></li><li class="blocks-gallery-item"><figure><img src="../images/wp-content__uploads__2018__05__unbenannt-41.png" alt="" data-id="240" class="wp-image-240"/></figure></li></ul>
+<!-- /wp:gallery -->
+
+<!-- wp:image {"id":241,"align":"center"} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2018__05__unbenannt-5.png" alt="Unbenannt 5" class="wp-image-241"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p><strong>4. Select 'Show parameter control' to bring in a dropdown menu to select the cities.</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":242} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__05__unbenannt2.jpg" alt="Unbenannt2" class="wp-image-242"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p><strong>5. Labelling</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I wanted the labels to look like in Michal's visualization. Therefore I first transformed my table calculation into a measure by just dragging the field from the column shelf to the measures shelf and naming it 'difference in %'. Then I created a calculated field calculating -0.5 or +0.5 depending on whether the difference is positive or negative and added this field to columns.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":243} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__05__unbenannt3.jpg" alt="Unbenannt3" class="wp-image-243"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The rest was just creating a dual axis, synchronizing the axes, changing the colours (to white for the 'label axis'), bringing in the labels to both axes and doing some work on the tooltips.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:gallery {"ids":[249,248],"columns":3,"linkTo":"attachment"} -->
+<ul class="wp-block-gallery columns-3 is-cropped"><li class="blocks-gallery-item"><figure><img src="../images/wp-content__uploads__2018__05__unbenannt5.jpg" alt="" data-id="249" class="wp-image-249"/></figure></li><li class="blocks-gallery-item"><figure><img src="../images/wp-content__uploads__2018__05__unbenannt4.jpg" alt="" data-id="248" class="wp-image-248"/></figure></li></ul>
+<!-- /wp:gallery -->
+
+<!-- wp:paragraph -->
+<p>This is the final result:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":232,"linkDestination":"custom"} -->
+<figure class="wp-block-image"><a href="https://public.tableau.com/views/PricesforPrimeProperty/Dashboard2?:embed=y&amp;:display_count=yes" target="_blank" rel="noopener noreferrer"><img src="../images/wp-content__uploads__2018__05__tableau-prices-for-prime-property-2018-05-28-21-45-08.jpg" alt="Tableau - Prices for Prime Property 2018-05-28 21-45-08" class="wp-image-232"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Hope you enjoyed this post!</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

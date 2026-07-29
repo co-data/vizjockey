@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creating Lollipop-Jitter Plots in Tableau · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">July 14, 2020 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Creating Lollipop-Jitter Plots in Tableau</h1>
+    <div class="post-cats"><span class="cat-tag">Business</span><span class="cat-tag">Chart Types</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>A few days ago, I came across this tweet by <strong>We are R-Ladies</strong>, who linked an <a href="https://t.co/LNLf1iWGaI?amp=1" target="_blank" rel="noreferrer noopener nofollow" aria-label="undefined (opens in a new tab)">original post</a> by <a href="https://twitter.com/CedScherer" target="_blank" rel="noreferrer noopener nofollow" aria-label="undefined (opens in a new tab)"><strong>Cédric Scherer</strong></a> from last year. Cédric developed R code to create something that I would call a Lollipop-Jitter plot. This cool chart has it all, the overall picture and the granular details. Really great work!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Also great: the gif he created to demonstrate his thought and developing process starting from a "boring" boxplot.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:core-embed/twitter {"url":"https://twitter.com/WeAreRLadies/status/1280859374668283906?s=20","type":"rich","providerNameSlug":"twitter","className":""} -->
+<figure class="wp-block-embed-twitter wp-block-embed is-type-rich is-provider-twitter"><div class="wp-block-embed__wrapper">
+https://twitter.com/WeAreRLadies/status/1280859374668283906?s=20
+</div></figure>
+<!-- /wp:core-embed/twitter -->
+
+<!-- wp:paragraph -->
+<p>Is a Lollipop-Jitter plot also doable in Tableau? Of course it is :)</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:more -->
+<!--more-->
+<!-- /wp:more -->
+
+<!-- wp:html -->
+<div class="tableauPlaceholder" id="viz1594733511139" style="position: relative"><noscript><a href="#"><img alt=" " src="https://public.tableau.com/static/images/Lo/Lollipop-JitterChart/Lollipop-JitterChart/1_rss.png" style="border: none"></a></noscript><object class="tableauViz" style="display:none;"><param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F"> <param name="embed_code_version" value="3"> <param name="site_root" value=""><param name="name" value="Lollipop-JitterChart/Lollipop-JitterChart"><param name="tabs" value="no"><param name="toolbar" value="yes"><param name="static_image" value="https://public.tableau.com/static/images/Lo/Lollipop-JitterChart/Lollipop-JitterChart/1.png"> <param name="animate_transition" value="yes"><param name="display_static_image" value="yes"><param name="display_spinner" value="yes"><param name="display_overlay" value="yes"><param name="display_count" value="yes"><param name="language" value="de"></object></div>                <script type="text/javascript">                    var divElement = document.getElementById('viz1594733511139');                    var vizElement = divElement.getElementsByTagName('object')[0];                    vizElement.style.width='700px';vizElement.style.height='827px';                    var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>
+<!-- /wp:html -->
+
+<!-- wp:paragraph -->
+<p>Let's see how to create this chart in Tableau.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>1 Data</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I've used Tableau's Superstore data and wanted to take a look at 2019's profit ratios on sub-category and manufacturer level.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>To create the chart in Tableau according to Cédric's example it needs one extra copy of the data. Therefore I dragged on 'Orders' one more time and created a field 'Copy' which I will reference in my formulas.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2406,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__07__Tableau-Lollipop-Jitter-Chart-from-PUBLIC.TABLEAU.COM-DEFAULT-2020-07-13-20-41-51-1024x650.jpg" alt="Data Densification" class="wp-image-2406"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>[Copy]</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>CASE &#91;Table Name]
+WHEN "Orders" THEN 1
+WHEN "Orders$" THEN 2
+END</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph -->
+<p>Another way to do the data densification is the <a href="https://vizjockey.wpcomstaging.com/2019/09/05/manifesto-of-internal-data-densification/" target="_blank" rel="noreferrer noopener" aria-label="undefined (opens in a new tab)">internal data densification</a> method.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Also, I filtered the data down to the 2019 values using a datasource filter.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>2 Calculated Fields</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>[Profit Ratio] (<em>comes with Superstore</em>)</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>SUM(&#91;Profit])/SUM(&#91;Sales])</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph -->
+<p>[PR subcat] (<em>profit ratio by Sub-Category</em>)</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>{ FIXED &#91;Sub-Category]:&#91;Profit Ratio]}</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph -->
+<p>[PR total] (<em>yearly profit ratio</em>)</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>{ FIXED YEAR(&#91;Order Date]) :&#91;Profit Ratio]}</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph -->
+<p>[Jitter Axis]</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>CASE MIN(&#91;Copy])
+WHEN 1 THEN AVG(random())
+WHEN 2 THEN AVG(0.5)
+END</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph -->
+<p>For my first copy of the data I display profit ratios by manufacturer on the x-axis. AVG(random()) will create the jitter effect to prevent the overlapping of data points by randomly placing them on a y-axis between values of 0 and 1. The second copy of the data will be used to display sub-category profit ratio. I wanted this dot to be center aligned on my jitter axis and therefore defined a fixed value of 0.5.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>[Bubbles]</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>CASE MIN(&#91;Copy])
+WHEN 1 THEN &#91;Profit Ratio]
+WHEN 2 THEN AVG(&#91;PR subcat])
+END</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph -->
+<p>For the dot plot, level of detail in my view will be Manufacturer, therefore I can use [Profit Ratio] for my first copy of the data. For the second copy, I will use the [PR subcat]-LOD.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>[Bar 1]</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>IF MIN(&#91;Copy])=2 THEN AVG(&#91;PR subcat]) END</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph -->
+<p>[Bar 2]</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>IF MIN(&#91;Copy])=2 THEN AVG(&#91;PR total]) END</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph -->
+<p>My bar chart will actually be a line chart, connecting each sub-category profit ratio with the total profit ratio. Again, I'm using the (center aligned) second copy of the data.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>That's basically all. There are a few more calculated fields in the workbook for the tooltips, which are not required for the chart itself.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>3 Creating the Lollipop-Jitter Plot</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>With these calculations we are now able to draw our Lollipop-Jitter plot:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Dot Plot:</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul><li>Drag <strong>Sub-Category</strong> on <strong>Rows</strong></li><li>Drag <strong>Jitter-Axis</strong> on Rows</li><li>Drag <strong>Bubbles</strong> on&nbsp;<strong>Columns</strong></li><li>Drag <strong>Sub-Category</strong> on <strong>Color</strong>, <strong>Manufacturer</strong> on <strong>Detail</strong> and <strong>Copy</strong> on <strong>Size</strong>.</li><li>Set <strong>opacity</strong> to 60%</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Edit size accordingly and fix jitter axis from -0.2 to 1.2.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2414,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__07__Tableau-Lollipop-Jitter-Chart-from-PUBLIC.TABLEAU.COM-DEFAULT-2020-07-13-21-37-07.jpg" alt="Marks card dot plot" class="wp-image-2414"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":2415,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__07__Tableau-Lollipop-Jitter-Chart-from-PUBLIC.TABLEAU.COM-DEFAULT-2020-07-13-21-36-11-866x1024.jpg" alt="dot plot" class="wp-image-2415"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>"Bar" Chart</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Like already said, the bar chart is actually a line chart. To create it,</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li>Drag&nbsp;<strong>Bar 1</strong>&nbsp;on&nbsp;<strong>Columns</strong>,</li><li>Drag&nbsp;<strong>Bar 2</strong>&nbsp;on the&nbsp;<strong>Bar 1 axis</strong>&nbsp;until you see two parallel green bars, and let the field drop – this will create a combined axis and&nbsp;<strong>Measure Values</strong>&nbsp;will appear in the green pill on the column shelf.</li><li><strong>Drag off</strong> <strong>Manufacturer</strong> from Detail</li><li><strong>Drag off</strong> <strong>Copy</strong> from <strong>Size</strong> and on <strong>Detail</strong></li><li>Change the mark type to <strong>Line</strong></li><li>Create a <strong>dual axis</strong> and <strong>synchronize the axes</strong></li><li>Set <strong>opacity</strong> to 100%.</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Edit size of the line chart accordingly.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2418,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__07__Tableau-Lollipop-Jitter-Chart-from-PUBLIC.TABLEAU.COM-DEFAULT-2020-07-14-14-05-05.jpg" alt="marks card line chart" class="wp-image-2418"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":2419,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__07__Tableau-Lollipop-Jitter-Chart-from-PUBLIC.TABLEAU.COM-DEFAULT-2020-07-14-14-07-04-803x1024.jpg" alt="combined view" class="wp-image-2419"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2>4 Add Reference &amp; Zero Line</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>To add the vertical reference line for the total profit ratio, put [PR total] on Detail, add a reference line, and select [PR total] to be displayed:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2420,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__07__Edit-Reference-Line-Band-or-Box-2020-07-14-14-13-02-1024x889.jpg" alt="reference line" class="wp-image-2420"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2>Summary</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Last thing you probably want to do is adding some explanatory tooltips. Therefore, you have to create a few calculated fields to define the tooltip depending of the actual copy of the data.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I hope you all enjoyed reading about and that you will find own use cases for this. Again, all credits to Céderic Scherer for sharing this chart on his blog.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>If you have any questions or feedback, please leave a comment below or reach out to me on Twitter&nbsp;<a href="http://twitter.com/ProfDrKSchulte" target="_blank" rel="noreferrer noopener">@ProfDrKSchulte</a>.</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

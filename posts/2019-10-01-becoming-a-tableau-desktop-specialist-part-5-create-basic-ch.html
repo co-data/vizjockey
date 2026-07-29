@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Becoming a Tableau Desktop Specialist - Part 5: Create Basic Charts · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">October 01, 2019 &nbsp;·&nbsp; christinerietmann</div>
+    <h1>Becoming a Tableau Desktop Specialist - Part 5: Create Basic Charts</h1>
+    <div class="post-cats"><span class="cat-tag">Chart Types</span><span class="cat-tag">Desktop Specialist Exam</span><span class="cat-tag">Fundamentals</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>Hello,&nbsp;I can't believe how time flies, it is already <strong>half-time</strong>. This thought makes me imminently nervous because the exam day is coming closer. Good to have such a nice and practical topic this week: <strong>Create basic charts </strong>in Tableau. I'm sure a lot of you already know how to create the most basic chart types, but I will also mention characteristics of the different types, so this might be interesting for everyone.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Check out the further posts of this series to learn more about it:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li><a target="_blank" href="https://vizjockey.wpcomstaging.com/2019/08/28/becoming-a-tableau-desktop-specialist/" rel="noreferrer noopener">Introduction</a></li><li><a target="_blank" href="https://vizjockey.wpcomstaging.com/2019/09/03/becoming-a-tableau-desktop-specialist-part-1-create-and-save-data-connections/" rel="noreferrer noopener">Create and Save Data Connections</a></li><li><a target="_blank" href="https://vizjockey.wpcomstaging.com/2019/09/10/becoming-a-tableau-desktop-specialist-part-2-data-connections-data-properties/" rel="noreferrer noopener">Connecting and Preparing Data</a></li><li><a target="_blank" href="https://vizjockey.wpcomstaging.com/2019/09/18/becoming-a-tableau-desktop-specialist-part-3-dimensions-and-measures/" rel="noreferrer noopener">Dimensions and Measures</a></li><li><a target="_blank" href="https://vizjockey.wpcomstaging.com/2019/09/24/becoming-a-tableau-desktop-specialist-part-4-discrete-vs-continuous-aggregated-vs-dis-aggregated/" rel="noreferrer noopener">Discrete vs. Continuous &amp; Aggregated vs. Dis-aggregated</a></li><li>Create basic charts</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2>General thoughts about chart types</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Not every chart type fits every topic. The right chart type depends on the message you want to communicate. To share your insights the best way possible it is good to know the advantages and disadvantages of the different types. The exam guide focuses on <strong>basic</strong> chart types. However, basic doesn't mean that these are less important, on the contrary, these types have almost <strong>unlimited use cases</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Bar Chart</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I don't know if the following phenomenon only applies to german students or if you all know this feeling. When my class started to create charts we all wanted to show what we had learned and used all the 'new' possibilities to create a viz. So, creating a bar chart seemed too boring for me and I also think to most of the other students because everyone is familiar with bar charts since the fifth grade. But Klaus often told us when he saw our approaches that we could better use a bar chart for this viz.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>So what I learned is: <strong>When things are simple, keep them simple!</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The biggest advantage of the bar is that you can compare values that are close together very well, they are <strong>very accurate</strong>. Bars can be horizontal or vertical (column bar chart). A horizontal bar chart is favorable when you have <strong>long labels</strong>. It is easier to read the labels when they displayed horizontally. Using a column bar chart will often cause the problem that you have to rotate your labels.&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1626} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__09__Bildschirmfoto-2019-09-30-um-15.13.08.png" alt="" class="wp-image-1626"/><figcaption>Column bar chart</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":1628} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__09__Bildschirmfoto-2019-09-30-um-15.12.54.png" alt="" class="wp-image-1628"/><figcaption>Horizontal bar chart</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>There are <strong>many variations</strong> of bar charts. Check out, for example, Jeffrey Shaffer's bar chart gallery <a rel="noreferrer noopener" aria-label=" (opens in a new tab)" href="https://public.tableau.com/profile/jeffrey.shaffer#!/vizhome/BarHoppingThemeandVariationsonaBarChart/BarHopping" target="_blank">here</a> for inspiration. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Line charts</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The favorite use case for line charts is probably to show development over time. In comparison to bar charts (which can be also used to show development) line charts make it easier to bring additional dimensions into the view or rather <strong>to compare the members </strong>of a dimension<em>. </em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1563,"width":755,"height":360} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/vizjockey.com__wp-content__uploads__2019__09__Bildschirmfoto-2019-09-26-um-12.22.05.png" alt="" class="wp-image-1563" width="755" height="360"/><figcaption>Line chart </figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Perfect timing: Yesterday Jeffery Shaffer published a new example for <strong>variations of Line charts</strong>. You can find his blog post <a rel="noreferrer noopener" aria-label="here (opens in a new tab)" href="https://www.dataplusscience.com/LineDancing.html" target="_blank">here</a>. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Scatter Plot</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The scatter plot is another very powerful chart type that visualizes the <strong>intersection </strong>of two measures. In his book, 'Practical Tableau' Ryan Sleeper gives the advice to put the most dependent metric on the y-axis and the explanatory metric on the x-axis. A scatter plot can help you to find patterns. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>To create a scatter plot you need at least two measures and you can use dimensions, but you don't have to.  When you put your first measure on rows and the other one on columns, Tableau will aggregate the measures and show only one mark. This is because of the aggregation (remember <a rel="noreferrer noopener" href="https://vizjockey.wpcomstaging.com/2019/09/24/becoming-a-tableau-desktop-specialist-part-4-discrete-vs-continuous-aggregated-vs-dis-aggregated/" target="_blank">last week</a>!), to see a mark for every row of your data,  go to 'Analysis' and click 'Aggregate Measures' to remove the checkmark. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1564} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-26-um-12.36.59.png" alt="" class="wp-image-1564"/><figcaption>Dis-aggregate measures<br></figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:image {"align":"center","id":1565} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/vizjockey.com__wp-content__uploads__2019__09__Bildschirmfoto-2019-09-26-um-12.29.01.png" alt="" class="wp-image-1565"/><figcaption>Option 1: Dis-aggregated Scatterplot</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The second option is to keep the measures aggregated but to bring dimensions onto the marks shelf. Besides 'Detail' you can also use shapes, color, size or labels to increase the level of detail.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1650} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Bildschirmfoto-2019-10-01-um-08.48.45.png" alt="" class="wp-image-1650"/><figcaption>Option 2: Additional dimensions</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2>Mapping geographic data</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The variation of maps that are created by the Tableau Community is always exciting to me. It seems like there are no limits to creativity.&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Maps make it very easy to process geographic data. In this blog, I want to concentrate on the easiest ones: <strong>symbol maps</strong> and <strong>filled maps</strong>. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>When your data represents a geographical role you only have to double click this dimension and Tableau will create a map.<br>While in a symbol map Tableau draws a <strong>circle</strong> for every combination of longitude and latitude in this dimension, it creates <strong>polygons</strong> for a filled map. Once we created the map we can put more dimensions or measures to the mark shelf. In this way, we can <strong>add context </strong>to the view or increase the level of detail.  For the symbol map you typically use size and for the filled map color is used in most cases. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1569} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/vizjockey.com__wp-content__uploads__2019__09__Bildschirmfoto-2019-09-26-um-12.56.03-1.png" alt="" class="wp-image-1569"/><figcaption>Symbol Map</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:image {"align":"center","id":1570} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/vizjockey.com__wp-content__uploads__2019__09__Bildschirmfoto-2019-09-26-um-12.56.28.png" alt="" class="wp-image-1570"/><figcaption>Filled Map</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2>Dual-axis vs. combined axis</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I still cannot believe that I've just learned about the concept of combined axes only two weeks ago, although I've learned the concept of a dual-axis in one of my first lessons. Both ways are very useful, so let's look at the differences.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Most chart types can display only one measure, dual-axis and combined axis give you the power to bring<strong> more measures </strong>into the view. So, how does it work?&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Dual-axis</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>When you create a dual-axis your measures share the <strong>same x-axis</strong> but every measure has its <strong>own y-axis</strong>. You can synchronize the y-axes, but you don’t have to (but it is recommended to synchronize axes because different axes can cause confusion or misinterpretations). The big advantage of a dual-axis chart is that you can <strong>format your graphs individually</strong>. When you look at the mark shelf you see a card for each measure. This allows you, for instance, to show one measure as a bar and the other one as a line.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1579} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/vizjockey.com__wp-content__uploads__2019__09__Bildschirmfoto-2019-09-27-um-10.47.43.png" alt="" class="wp-image-1579"/><figcaption>Create a dual axis chart<br></figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:image {"align":"center","id":1580} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/vizjockey.com__wp-content__uploads__2019__09__Bildschirmfoto-2019-09-27-um-10.48.17.png" alt="" class="wp-image-1580"/><figcaption>Synchronize axis</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:image {"align":"center","id":1581} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/vizjockey.com__wp-content__uploads__2019__09__Bildschirmfoto-2019-09-27-um-10.45.32.png" alt="" class="wp-image-1581"/><figcaption>Dual axis and synchronized axis</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Combined axis</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A combined axis gives you the power to bring <strong>as many measures </strong>in your view <strong>as you want</strong>. To create a viz like this you use the generated field ‘measure values’ and put it on rows or columns. Now a new shelf with the header ‘Measure Values’ appears under the mark shelf. Tip: Tableau will automatically put all measures into this new shelf, to avoid this put measure names on the filter shelf and select the measures you want to include in your view.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A second option to create a combined axis is to drag the second measure onto the first measure's axis until two green parallel bars appear. When you then drop the measure, this will create the combined axis.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1642} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__09__Monosnap-2019-09-30-20-41-56-1024x658.jpg" alt="" class="wp-image-1642"/><figcaption>Creating a combined axis</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>As you can see in your view, you still have one axis and one mark card, which means that you <strong>can’t format </strong>the measures<strong> independently</strong>. This disadvantage leads to a big advantage because it enables you to <strong>add an additional dual axis.</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1652} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Bildschirmfoto-2019-10-01-um-08.56.57.png" alt="" class="wp-image-1652"/><figcaption>Combined axis</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":1651} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Bildschirmfoto-2019-10-01-um-08.54.38.png" alt="" class="wp-image-1651"/><figcaption>Combined axis and dual axis</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2>Stacked bar charts</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Stacked bar charts slice the measure in your view into <strong>different parts</strong>. By doing this, you can, for example, break down a measure into different dimension members.  </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Something you should keep in mind when you compare more than two categories in a stacked bar chart: the categories in the middle and at the top (in the first example) don't have the same start- or endpoint. Therefore, it is much harder to compare their lengths.&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1572} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/vizjockey.com__wp-content__uploads__2019__09__Bildschirmfoto-2019-09-26-um-13.21.03.png" alt="" class="wp-image-1572"/><figcaption>Stacked bar charts</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:image {"align":"center","id":1573,"width":570,"height":389} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/vizjockey.com__wp-content__uploads__2019__09__Bildschirmfoto-2019-09-26-um-13.20.12.png" alt="" class="wp-image-1573" width="570" height="389"/><figcaption>Stacked bar chart % of Total</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>You can also unstack bar charts (or any other 'stackable' chart type) by turning off stacking.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1644} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__09__Tableau-Book1-2019-09-30-20-55-09.jpg" alt="" class="wp-image-1644"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2>Highlight Tables </h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Tables provide a lot of information but it's hard to process all the information and to find the interesting points. A highlight table makes it easier, for instance, to <strong>identify high or low measures</strong>. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>What do you need? One or more dimensions and one measure. The first step is to create a basic table. Then put your measure on color (now you have the  same measure twice in the mark shelf. One pill is on Label and the other one on Color). After that, change the mark type from 'Text' to 'Square'. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1575} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/vizjockey.com__wp-content__uploads__2019__09__Bildschirmfoto-2019-09-26-um-14.47.48.png" alt="" class="wp-image-1575"/><figcaption>Highlight Table</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I really enjoyed writing this blog because I didn't have to research everything. Most of the time I could just write down what I already knew.  Even it is a simple topic, I hope you have received some valuable information. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I am happy to get your feedback, you can reach out to me on&nbsp;<a href="https://twitter.com/ch_rietmann">Twitter</a>&nbsp;or in the comments below.</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

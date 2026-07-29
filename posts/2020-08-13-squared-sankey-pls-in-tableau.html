@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Squared Sankey P&amp;Ls in Tableau · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">August 13, 2020 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Squared Sankey P&amp;Ls in Tableau</h1>
+    <div class="post-cats"><span class="cat-tag">Business</span><span class="cat-tag">Chart Types</span><span class="cat-tag">Collaborations</span><span class="cat-tag">P&amp;L</span><span class="cat-tag">Table Calculations</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p><em>Squared Sankey P&amp;Ls in Tableau is a joint work of Liam Spencer &amp; Klaus Schulte</em>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Earlier this year, I <em>(Klaus)</em> published a P&amp;L visualization, that grabbeb some attention on Twitter:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:core-embed/twitter {"url":"https://twitter.com/ProfDrKSchulte/status/1214296542074544128?s=20","type":"rich","providerNameSlug":"twitter","className":""} -->
+<figure class="wp-block-embed-twitter wp-block-embed is-type-rich is-provider-twitter"><div class="wp-block-embed__wrapper">
+https://twitter.com/ProfDrKSchulte/status/1214296542074544128?s=20
+</div></figure>
+<!-- /wp:core-embed/twitter -->
+
+<!-- wp:more -->
+<!--more-->
+<!-- /wp:more -->
+
+<!-- wp:paragraph -->
+<p>It shows a P&amp;L flowing from the revenues at the top to the net profit at the bottom of the chart and was inspired by a chart originally created by <a href="https://www.visualcinnamon.com/portfolio/adyen-report-2019" target="_blank" rel="noreferrer noopener">Nadieh Bremer</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>P&amp;Ls are probably the most common and the most boring data visualizations around. There has been some content on this blog dealing with the topic recently. <a href="https://vizjockey.wpcomstaging.com/2019/09/20/visualizing-pl-statements-in-tableau/">Visualizing P&amp;L Statements</a> discusses some general reflections on how to visualize P&amp;Ls. <a href="https://vizjockey.wpcomstaging.com/2020/05/05/drill-down-up-pls-in-tableau/">Drill-Down and Drill-Up P&amp;Ls</a> presented a technique to foster interactivity in the context of P&amp;Ls.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>As you can imagine, I was quite excited, when I saw Liam Spencer posting a rebuild of my sankey style P&amp;L some weeks ago.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:core-embed/twitter {"url":"https://twitter.com/WilhelmsBrick/status/1275931668994457600?s=20","type":"rich","providerNameSlug":"twitter","className":""} -->
+<figure class="wp-block-embed-twitter wp-block-embed is-type-rich is-provider-twitter"><div class="wp-block-embed__wrapper">
+https://twitter.com/WilhelmsBrick/status/1275931668994457600?s=20
+</div></figure>
+<!-- /wp:core-embed/twitter -->
+
+<!-- wp:paragraph -->
+<p>When I was chatting with Liam about the huge efforts it took me and him to create this kind of chart in Tableau, a new collaboration was born: <strong>Let's make this an easy to use template available for everyone in the community!</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>And today — a few weeks later — we can present our Squared Sankey P&amp;L Template. Feel free to call it an <strong>Allen Wrench Chart</strong> (suggested by Steve Wexler) or a <strong>Tetris Chart</strong> (by Rodrigo Calloni). </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div class="tableauPlaceholder" id="viz1597301058395" style="position: relative"><noscript><a href="#"><img alt=" " src="https://public.tableau.com/static/images/PL/PLSquaredSankeyTemplate/PLSquaredSankeyTemplate/1_rss.png" style="border: none"></a></noscript><object class="tableauViz" style="display:none;"><param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F"> <param name="embed_code_version" value="3"> <param name="site_root" value=""><param name="name" value="PLSquaredSankeyTemplate/PLSquaredSankeyTemplate"><param name="tabs" value="no"><param name="toolbar" value="yes"><param name="static_image" value="https://public.tableau.com/static/images/PL/PLSquaredSankeyTemplate/PLSquaredSankeyTemplate/1.png"> <param name="animate_transition" value="yes"><param name="display_static_image" value="yes"><param name="display_spinner" value="yes"><param name="display_overlay" value="yes"><param name="display_count" value="yes"><param name="language" value="de"></object></div>                <script type="text/javascript">                    var divElement = document.getElementById('viz1597301058395');                    var vizElement = divElement.getElementsByTagName('object')[0];                    if ( divElement.offsetWidth > 800 ) { vizElement.style.width='900px';vizElement.style.height='977px';} else if ( divElement.offsetWidth > 500 ) { vizElement.style.width='900px';vizElement.style.height='977px';} else { vizElement.style.width='100%';vizElement.style.height='877px';}                     var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>
+<!-- /wp:html -->
+
+<!-- wp:paragraph -->
+<p>We got rid of some complexity of the original charts to make this work. We dropped the gradients and the curvy design of the inflows and outflows to get a simplified view. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This post will explain the usage of the template and will focus on how to interpret the chart first. Second part will be a step-by-step tutorial on how to upload your own P&amp;L data and how to update the workbook.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2><strong>Interpreting the Chart</strong> </h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A P&amp;L is actually a very simple document, there are only really two things happening: 1. Some things (revenues, income) coming in and 2. Some things (costs, expenses) going out. The perceived complexity (at least for people who do not work in finance) is that these two ‘flows’ get attributed at different stages or levels within a P&amp;L. The chart aids in visualizing this hierarchy. Further to this, an important aspect of reviewing any companies performance is the relative size of any income or cost line. In the chart, we can easily see where and by what proportion of total revenues companies costs/expenses are going.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3><strong>Levels and Width</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The chart is split into multiple levels – as few or as many as you like with the custom template. Each level shows all the necessary information to go from the total of the preceding level to the total of the current level. The width of level one will always represent the total revenues at 100%. The width of any subsequent component is then always relative to level one. Note: the width as described excludes the ‘kickout’ portion of any component as this can be adjusted to preference.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2499,"sizeSlug":"large","ampLayout":"responsive"} -->
+<figure class="wp-block-image size-large" data-amp-layout="responsive"><img src="../images/wp-content__uploads__2020__08__Interpreting-the-chart.png" alt="" class="wp-image-2499"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The requirement for varying levels will be understandable to those working with any financial data sources. For all others, I (Liam) use a more personal example: I am paid 100 euros a month, this would be my level one (income). I am then interested to see how much money I have left after shopping for necessities, this is my level two. I could then continue this exercise showing how much money I have remaining after multiple stages (transport, entertainment, household bills) to gain a greater understanding of the overall health of my finances.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3><strong>Flows In</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Flows in represent any value being added to the chart, the easiest example here is <strong>revenue</strong> at the top of the chart. Total revenues for any business are always the starting point for a P&amp;L and all subsequent information is measured against (“percent to sell”).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2500,"sizeSlug":"large","ampLayout":"responsive"} -->
+<figure class="wp-block-image size-large" data-amp-layout="responsive"><img src="../images/wp-content__uploads__2020__08__flows-in.png" alt="" class="wp-image-2500"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Flows in can be added at any level of the chart to signify income being generated, that must not be included in level one. Examples are <strong>Other Operating Income</strong> or <strong>Interest Income</strong>. Again, using my personal finances, my income may be 100 euros, but on occasion my mother sends me 10 euros in a card. I would not class this as income according to level 1. I may place this at level 2 or 3 – to signify additional income without attributing it to my usual source of income.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3><strong>Flows Out</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>In terms of the composition of the chart flows out are simply the reverse of flows in. These are the values which are removed from the preceding level, and when coupled with any relevant flows in, create the new total for the current level.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2501,"sizeSlug":"large","ampLayout":"responsive"} -->
+<figure class="wp-block-image size-large" data-amp-layout="responsive"><img src="../images/wp-content__uploads__2020__08__flows-out.png" alt="" class="wp-image-2501"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>(Sub-) <strong>Totals</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The total of each level represents the prior levels total, minus all flows out and plus all flows in. In a P&amp;L, these totals are pre-defined and as standardized as possible (variances can occur across countries/accounting principles etc.) to allow comparisons across companies and years.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2502,"sizeSlug":"large","ampLayout":"responsive"} -->
+<figure class="wp-block-image size-large" data-amp-layout="responsive"><img src="../images/wp-content__uploads__2020__08__totals.png" alt="" class="wp-image-2502"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The key takeaway here is that it is not just important to know how large a companies revenues and final profit are, but it is important to know how they generate that profit. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For example, let's imagine two companies with equal sales and profitability: </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li>Company A has extremely low <strong>Cost of Goods</strong> (the materials or products it buys in order to generate revenue) but significantly high <strong>Operating Costs</strong> due to payroll, </li><li>Company B is the reverse.</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>If there was a significant rise in the minimum salary, the risk to Company A is much greater than B, our totals allow us to see this.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3><strong>Remainder</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The remainders do not have a specific relationship to a normal P&amp;L. We've created them to aid the design and aesthetic of the overall chart. Each remainder represents the total value of the level above minus any current outflows.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2503,"sizeSlug":"large","ampLayout":"responsive"} -->
+<figure class="wp-block-image size-large" data-amp-layout="responsive"><img src="../images/wp-content__uploads__2020__08__remainer.png" alt="" class="wp-image-2503"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Labels &amp; Margins</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Labels at the horizontal lines indicate the current year value (bold) and the prior year value for comparison. Vertical lines at the top and at the bottom of the chart show the margins at (sub-) total level. Feel free to add more information like position names as needed.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>In the next chapter, we will describe the usage of the template.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Using the Template</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Upload your P&amp;L data</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>You can download the template workbook from <a href="https://public.tableau.com/profile/klaus.schulte#!/vizhome/PLSquaredSankeyTemplate/PLSquaredSankeyTemplate" target="_blank" rel="noreferrer noopener">Tableau Public</a>. To be able  to update the underlying input sheet, please also download the <a href="https://fhmuenster183-my.sharepoint.com/:x:/g/personal/ks132370_fh-muenster_de/ETI4rPU84mpFs96ZLPq4I58B-gJiDBMgOk5sjYJsXZPfEw?e=XRc3tM" target="_blank" rel="noreferrer noopener">model sheet</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>It contains four sheets, please do not delete or rename any of these sheets.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2518,"sizeSlug":"large","ampLayout":"responsive"} -->
+<figure class="wp-block-image size-large" data-amp-layout="responsive"><img src="../images/wp-content__uploads__2020__08__model-1024x137.jpg" alt="" class="wp-image-2518"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>You can add your P&amp;L data in the <strong>Values</strong> sheet. Again, please do not delete or rename any of the column headers. Add additional information as needed.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2519,"sizeSlug":"large","ampLayout":"responsive"} -->
+<figure class="wp-block-image size-large" data-amp-layout="responsive"><img src="../images/wp-content__uploads__2020__08__model2-1024x396.jpg" alt="" class="wp-image-2519"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Costs/expenses must include <strong>negative signs</strong>. Otherwise the workbook wouldn't identify them as outflows. If you want to upload disaggregated data, you have to update the formulas in the workbook.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Lastly, edit the data source and set the path to the updated excel file on your local machine or an data source on your Tableau server or whatever. Then, set the <strong>Entity</strong> and the <strong>Year</strong> filter accordingly, and the view should update.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Workbook settings</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>After uploading your data, the view will look different from what it looked like with the sample data. There is a bunch of parameters that will help you to get the disired look of your view.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2521,"sizeSlug":"large","ampLayout":"responsive"} -->
+<figure class="wp-block-image size-large" data-amp-layout="responsive"><img src="../images/wp-content__uploads__2020__08__parameters-405x1024.jpg" alt="" class="wp-image-2521"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:list {"ordered":true} -->
+<ol><li><strong>Kickout-side for inflows</strong><br>Revenues can flow in from the left or from the ride. Set the parameter to your preferences.</li><li><strong>Revenue as inflow</strong><br>The <strong>no</strong> setting will show revenues on level 1 as simplified rectangles.</li><li><strong>Height Line</strong><br>Sets height for levels. (=remainder+subtotal)</li><li><strong>Height Subtotal</strong><br>Defines height for subtotals.</li><li><strong>Gap Line</strong><br>Height of the gap between two line.</li><li><strong>Kickout-Length</strong><br>This defines the length of the Allen Wrenchs/Tetris elements.</li><li><strong>Kickout-Offset</strong><br>Parameter sets the length of the shorter sides of the Allen Wrenchs/Tetris elements.</li><li><strong>Length Lines horizontal</strong><br>Sets Lengths of horizontal lines.</li><li><strong>Length Lines vertical</strong><br>Lenght of the vertical lines at top and at the bottom of the chart.</li><li><strong>Gap Label</strong><br>Defines a gap between the chart and the label lines.</li><li><strong>Spacer Labels</strong><br>Depending on what your labels show, adding or deleting blanks from this parameter will prevents overlapping of labels and lines.</li><li><strong>Xaxis_fix_left</strong><br>Controls a reference line to fix the x-axis on the left side.</li><li><strong>Xaxis_fix_right</strong><br>Does the same for the right side.<br></li></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Last thing you want to do is to update the reference line custom tooltip according to your naming conventions for the resprective lines.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2523,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__08__tooltip-1024x430.jpg" alt="" class="wp-image-2523"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":2525,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__08__tooltip2-1024x455.jpg" alt="" class="wp-image-2525"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2>Wrap Up</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>That's pretty much it! </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>We hope, you find good use cases for this. Please reach out to us with feedback in the comments below or on Twitter (<a href="https://twitter.com/ProfDrKSchulte" target="_blank" rel="noreferrer noopener">@ProfDrKSchulte</a> or <a href="https://twitter.com/WilhelmsBrick" target="_blank" rel="noreferrer noopener">@WilhelmsBrick</a>).</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

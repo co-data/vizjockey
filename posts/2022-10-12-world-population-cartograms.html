@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World Population Cartograms · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">October 12, 2022 &nbsp;·&nbsp; vizjockey</div>
+    <h1>World Population Cartograms</h1>
+    <div class="post-cats"><span class="cat-tag">Chart Types</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>In one of my recents projects, I've created a world population cartogram.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3271,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__10__FexjV0TWAAApDdy-1024x634.jpeg" alt="" class="wp-image-3271"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>In such a map, country size represents population. Each one-by-one square stands for 500,000 people. Each country exists of as many squares as needed to represent its population.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>About Cartograms</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>According to Max Roser, founder of OurWorldInData, this is <strong>"the map we need if we want to think about how global living conditions are changing"</strong>. Because it puts people and populations into the focus of attention, other than geographical maps which represent land area.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3296,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__10__image-15-1024x392.png" alt="" class="wp-image-3296"/><figcaption><a href="https://ourworldindata.org/world-population-cartogram" target="_blank" rel="noreferrer noopener">World Population 2018</a>, Max Rosner/Our World In Data</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>To learn about which countries are over- and underrepresented in geographical maps, click the map below created by Lisa Charlotte Muth in <a href="https://blog.datawrapper.de/cartograms/" target="_blank" rel="noreferrer noopener">datawrapper</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<iframe title="One pixel for the same number of people:Which countries are too big?" aria-label="Map" id="datawrapper-chart-RfW2o" src="https://datawrapper.dwcdn.net/RfW2o/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="468"></iframe><script type="text/javascript">!function(){"use strict";window.addEventListener("message",(function(e){if(void 0!==e.data["datawrapper-height"]){var t=document.querySelectorAll("iframe");for(var a in e.data["datawrapper-height"])for(var r=0;r<t.length;r++){if(t[r].contentWindow===e.source)t[r].style.height=e.data["datawrapper-height"][a]+"px"}}}))}();
+</script>
+<!-- /wp:html -->
+
+<!-- wp:paragraph -->
+<p>In the same blog, Lisa Charlotte compares different cartogram types and their advantages and disadvantages.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3284,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="../images/wp-content__uploads__2022__10__image-13.png" alt="" class="wp-image-3284"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2>Cartograms in Tableau</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Unfortunately, in Tableau you cannot create cartograms by default (other than for example in datawrapper). Nevertheless, when you go to the Tableau Public search, you will find some (contiguous and grid/tile) cartograms available too. Many of them are US focused electoral cartograms. In these, state size represents a state's votes in the electoral college to elect the president of the United States.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3289,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="../images/wp-content__uploads__2022__10__image-14.png" alt="" class="wp-image-3289"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p> </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>And there are other examples. Neil Richards for example created cartograms on <a href="https://public.tableau.com/app/profile/neil.richards/viz/spending_16630150169270/worldspending" target="_blank" rel="noreferrer noopener">Military Spendings</a> and medals won by countries at the <a href="https://public.tableau.com/app/profile/neil.richards/viz/HowGlobalistheOlympicGames/MedalMap" target="_blank" rel="noreferrer noopener">Tokyo Olympic Winter Games</a>. I guess Neil created the coordinates manually, so kudos for putting so much work into these great examples!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:gallery {"linkTo":"none"} -->
+<figure class="wp-block-gallery has-nested-images columns-default is-cropped"><!-- wp:image {"id":3291,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__10__Medal-Map-1024x731.png" alt="" class="wp-image-3291"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":3292,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__10__world-spending-1024x370.png" alt="" class="wp-image-3292"/></figure>
+<!-- /wp:image --></figure>
+<!-- /wp:gallery -->
+
+<!-- wp:paragraph -->
+<p>In all of these examples, the data to build these cartograms has been created outside of Tableau. In Tableau, you'll then plot the data with the shape mark to show units (medals, $1bn spending). Other option is to use it with polygons to have a single area by object (like for states in the electoral cartograms).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>World Population Cartogram in Tableau</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Data</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>For my plan to rebuild the Max Roser population cartogram, I was lucky to stumble across this <a href="https://github.com/mattdzugan/World-Population-Cartogram" target="_blank" rel="noreferrer noopener">github repository</a> provided by<strong> Matt Dzugan</strong>, where he provides the data to create it. He also shares further information on how he created the data and how to use it in different tools. A big thank you to Matt - if you're ever going to use this amazing resource, don't forget to pay attribution to Matt! </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>All I did was to grab these two csv Files:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3298,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__10__image-16-1024x329.png" alt="" class="wp-image-3298"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I then built my data model in Tableau by connecting borders.csv and cells.csv on the numeric code. I also added country metadata to connect my sample data on the Human Development Index.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3300,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="../images/wp-content__uploads__2022__10__image-17.png" alt="" class="wp-image-3300"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Symbols</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Use the data from the cells table when you want to use shapes/symbols in your map like in these examples for Europe:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:gallery {"linkTo":"none"} -->
+<figure class="wp-block-gallery has-nested-images columns-default is-cropped"><!-- wp:image {"id":3303,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__10__Circle.png" alt="" class="wp-image-3303"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":3302,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__10__Square.png" alt="" class="wp-image-3302"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":3304,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__10__Shape.png" alt="" class="wp-image-3304"/></figure>
+<!-- /wp:image --></figure>
+<!-- /wp:gallery -->
+
+<!-- wp:paragraph -->
+<p>To create it in Tableau, just bring in X and Y as a dimension and add the country name on detail or color:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3306,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="../images/wp-content__uploads__2022__10__image-18.png" alt="" class="wp-image-3306"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Since there are some overlapping marks (e. g. Holy See within Italy) you might want to use such a field to sort your marks:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>maxID=FIXED [CountryCode (cells.csv)]:MAX([F1 (cells.csv)])}-{ FIXED [CountryCode (cells.csv)]:MIN([F1 (cells.csv)])}</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This way you can make sure to always have smaller countries on top of the bigger ones in case of overlapping marks.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Polygons</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>If you want to create the population map with polygons, you have to use the borders.csv file.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3308,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="../images/wp-content__uploads__2022__10__Polygon-.png" alt="" class="wp-image-3308"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Since we cannot add labels to the polygon mark, you have to use the X and Y coordinates as measures to being able to average them on a second axis. On the second axis, you can then add labels to your preference.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3311,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="../images/wp-content__uploads__2022__10__image-19.png" alt="" class="wp-image-3311"/><figcaption>First Axis</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":3312,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="../images/wp-content__uploads__2022__10__image-20.png" alt="" class="wp-image-3312"/><figcaption>Second Axis</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Again, create a maxID field similar to the one described for the cells file to sort your polygons accordingly.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Map Layers</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Working with the data like described requires manual adjustments of the size of your visual to have the proportions fit. Otherwise it might look squeezed or stretched like in this example. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3314,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__10__image-21-1024x595.png" alt="" class="wp-image-3314"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Also, filtering for example on regions won't work, since the proportions you've figured out only fit for that specific view.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>You won't face this problem when working with the map layers feature. Map layers also come with more flexibility to label your map on as many axes as needed.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>To not run into issues with the default mercator projection in Tableau, you first have to normalize the coordinates. Therefore it needs the maximum values of X and Y:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li>X_max={MAX([X])}</li><li>Y_max={MAX([Y])}</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Subsequently, you can use these values to normalize your data:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li>X_norm=[X]/MAX([X_max],[Y_max])</li><li>Y_norm=[Y]/MAX([X_max],[Y_max])</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Then, create the geometry using your normalized coordinates:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>geometry_borders=MAKEPOINT([Y_norm],[X_norm])</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This way, all coordinates are displayed at (artificial) longitudes and latitudes between 0 and 1. Just double-click the geometry field you've created and build that view with the polygon mark type.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3319,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__10__image-22-1024x594.png" alt="" class="wp-image-3319"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>That's it!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Wrap Up</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Cartograms are a great way to bring data on a map and they are fun to create in Tableau. A world population cartogram in specific is <strong>"the map we need if we want to think about how global living conditions are changing"</strong>, to bring up this quote from Max Roser again.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>However, an important limitation of their usage is that the underlying data is kind of hard to create. There is no simple algorithm available (like Matt describes on his git). That's why there is a latent danger that the underlying population figures are outdated (Matt's data is based on 2018 population figures).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Keep that in mind when working with this data!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Again, thanks to <strong>Max Rosner</strong> for the inspiration and to <strong>Matt Dzugan</strong> for providing such a great resource.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>You can find my example workbook on <a href="https://public.tableau.com/app/profile/klaus.schulte/viz/WorldPopulationCartogram/Circle" target="_blank" rel="noreferrer noopener">Tableau Public</a>. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>If you’ve found this useful, leave a comment below or reach out to me on <a href="https://twitter.com/profdrkschulte">Social</a>!</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

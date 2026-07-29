@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For The Very First() Time · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">January 30, 2019 &nbsp;·&nbsp; vizjockey</div>
+    <h1>For The Very First() Time</h1>
+    <div class="post-cats"><span class="cat-tag">Chart Types</span><span class="cat-tag">Fundamentals</span><span class="cat-tag">Table Calculations</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>At #TC18, right before #IronViz, I had a nice conversation with Zen Master Ann Jackson about table calculations in Tableau that can be summarized like this:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":574} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__PowerPoint-Bildschirmpräsentation-Präsentation1-2019-01-30-11-14-12-1.jpg" alt="PowerPoint-Bildschirmpräsentation - [Präsentation1] 2019-01-30 11-14-12.jpg" class="wp-image-574"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I've remembered this conversation when I was working on this week's #makeovermonday about the Digital Economy and Society Index in the European Union (click to play with the interactive version on <a href="https://public.tableau.com/views/HowdoEU28-CountriescomparetoEstoniasDigitalEconomyandSocietyIndexDESI/Dashboard?:embed=y&amp;:display_count=yes" target="_blank" rel="noopener noreferrer">Tableau Public</a>):</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:more -->
+<!--more-->
+<!-- /wp:more -->
+
+<!-- wp:image {"id":573,"linkDestination":"custom"} -->
+<figure class="wp-block-image"><a href="https://public.tableau.com/views/HowdoEU28-CountriescomparetoEstoniasDigitalEconomyandSocietyIndexDESI/Dashboard?:embed=y&amp;:display_count=yes" target="_blank" rel="noopener noreferrer"><img src="../images/wp-content__uploads__2019__01__Tableau-How-do-EU28-Countries-compare-to-Estonias-Digital-Economy-and-Society-Index-DESI-from-PUBLIC.TABLEAU.COM-DEFAUL…-2019-01-30-11-25-19.jpg" alt="Tableau - How do EU28-Countries compare to Estonia's Digital Economy and Society Index (DESI)? [from PUBLIC.TABLEAU.COM (DEFAUL… 2019-01-30 11-25-19.jpg" class="wp-image-573"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>When I was working on this viz I had to admit to myself that LODs couldn't do for me what I needed to execute my idea for this viz.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>My Idea</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I had the idea of a small multiple radar chart in a grid map and wanted to use the technique Ellen Blackburn described in her <a href="https://www.thedataschool.co.uk/ellen-blackburn/a-simple-way-to-make-a-radar-chart/" target="_blank" rel="noopener noreferrer">blogpost</a>. For the European grid map I once more used the technique I described in one of my previous <a href="https://vizjockey.wpcomstaging.com/2019/01/14/get-rid-of-the-grid-variable-grid-charts-in-tableau/" target="_blank" rel="noopener noreferrer">blogposts</a>&nbsp;(<em>"Get rid of the grid"</em>).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>While it is hard to compare the different radar charts over countries I had the idea to incorporate a reference radar chart which can be selected by using a parameter. With this reference radar chart I would be able to compare all five indicators at once and the regional pattern (notice how much more yellow there is in southern and south-eastern countries when using one of top countries like Denmark) would become even clearer.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":586} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__Tableau-How-do-EU28-Countries-compare-to-Estonias-Digital-Economy-and-Society-Index-DESI-2019-01-30-14-06-34.jpg" alt="Tableau - How do EU28-Countries compare to Estonia's Digital Economy and Society Index (DESI)? 2019-01-30 14-06-34.jpg" class="wp-image-586"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>To be able to plot the reference radar chart I doubled the data (<em>I eventually even tripled the data to bring in the reference rings in the third layer, but that's not relevant for my main problem here</em>) and brought in a field [Layer] to identify each copy of my data.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>My x,y-coordinates were finally calculated like this (<em>I calculated x &amp; y in these formulas like Ellen described in her blogpost using relative scores</em>):</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":575} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__Dialog-2019-01-30-12-51-34.jpg" alt="Dialog 2019-01-30 12-51-34.jpg" class="wp-image-575"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>For the radar charts:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":576} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__Dialog-2019-01-30-12-54-52.jpg" alt="Dialog 2019-01-30 12-54-52" class="wp-image-576"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>For the circles on my second axis:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":577} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__Dialog-2019-01-30-12-55-24.jpg" alt="Dialog 2019-01-30 12-55-24.jpg" class="wp-image-577"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>My Problem</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>So again: my idea for the second layer was to create a reference radar chart that can be selected by using a parameter.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>My first impulse was to use a fixed-LOD:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":578} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__Dialog-2019-01-30-13-18-06.jpg" alt="Dialog 2019-01-30 13-18-06.jpg" class="wp-image-578"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>But this lead me to the following values (<em>I reduced the number of countries only for this example</em>):</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":580} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__Tableau-How-do-EU28-Countries-compare-to-Estonias-Digital-Economy-and-Society-Index-DESI-2019-01-30-13-30-12.jpg" alt="Tableau - How do EU28-Countries compare to Estonia's Digital Economy and Society Index (DESI)? 2019-01-30 13-30-12.jpg" class="wp-image-580"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Notice the values in the last column: my fixed-LOD is fixing the values for the selected country (Denmark) but is averaging the values for all other countries for each indicator. This is not what I needed. <em>(If anybody knows a way to achieve this with LODs, please let me know!)</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>The Solution</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>So I had to try it with table calculations...</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":581} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__Dialog-2019-01-30-13-38-30.jpg" alt="Dialog 2019-01-30 13-38-30" class="wp-image-581"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>...resulting in these values (again look at the last column):</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":582} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__Tableau-How-do-EU28-Countries-compare-to-Estonias-Digital-Economy-and-Society-Index-DESI-2019-01-30-13-41-17.jpg" alt="Tableau - How do EU28-Countries compare to Estonia's Digital Economy and Society Index (DESI)? 2019-01-30 13-41-17.jpg" class="wp-image-582"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>How nice! This calc is showing exactly what it should show: the value of the first country for each indicator.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>So I just had to bring my selected country to the top of this table by using this calculation for sorting.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":583} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__Dialog-2019-01-30-13-46-07.jpg" alt="Dialog 2019-01-30 13-46-07" class="wp-image-583"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Best thing: this sorting-calc can be incorporated directly into the table calculation (<em>I have never used this feature before!</em>):</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":584} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__Sorting-2019-01-30-13-48-05.jpg" alt="Sorting 2019-01-30 13-48-05.jpg" class="wp-image-584"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":585} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__Tableau-How-do-EU28-Countries-compare-to-Estonias-Digital-Economy-and-Society-Index-DESI-2019-01-30-13-52-38.jpg" alt="Tableau - How do EU28-Countries compare to Estonia's Digital Economy and Society Index (DESI)? 2019-01-30 13-52-38.jpg" class="wp-image-585"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Now I have the values from the selected country for all countries and each indicator!&nbsp;That's it!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Think I might start using table calculations more often.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Thanks Ann! 😸</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

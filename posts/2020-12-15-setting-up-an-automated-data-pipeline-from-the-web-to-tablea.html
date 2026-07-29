@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Setting up an Automated Data-Pipeline — From the Web to Tableau Public · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">December 15, 2020 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Setting up an Automated Data-Pipeline — From the Web to Tableau Public</h1>
+    <div class="post-cats"><span class="cat-tag">Business</span><span class="cat-tag">Data Engineering</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>In my work as an analyst and consultant as well as in my work at university, there are few things more satisfying to me, than building automated data-pipelines, with an effective and elegant Tableau or Tableau Public visualization as the icing on the cake: set up once - runs for a lifetime.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>There are countless ways to achieve the data-pipeline part of this, with applications like Tableau Prep, Alteryx or Pentaho PDI (this is the one I have specialized on before Tableau Prep became a thing), or with Code solutions using R, Python or any other programming language to your preference. We can use all of these tools and programming languages to create automated and scheduled processes, which will then for example update databases or Tableau datasources.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:more -->
+<!--more-->
+<!-- /wp:more -->
+
+<!-- wp:paragraph -->
+<p>However, when it comes to publishing the final dashboard to Tableau Public, we are very limited because there is exactly one data source that can get a daily refresh on Tableau Public: <strong>Google Sheets</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>While there have already been some blogposts about this topic (like t<a href="https://public.tableau.com/en-us/s/blog/2017/10/living-dashboards-how-automate-your-data-google-sheets" target="_blank" rel="noreferrer noopener">his one by Jacob Olsufka</a> on the Tableau Public blog), I'd like to dig a little bit deeper in this post and show a no-cost (under certain assumptions) and (almost) no-code solution, to scrape data from the web, save it to a database and bring the data to a Tableau visualization using Google Sheets, Google BigQuery and — of course — Tableau Public. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Prerequisites</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Step 1: Create A Google Account (or use your existing)</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>For this blog, I've set up a brand new google account. It takes just a few clicks and you're ready to go.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2665,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__12__googleaccount-1024x607.jpg" alt="" class="wp-image-2665"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Step 2: Sign Up to Google Cloud</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Sign up to <a href="https://console.cloud.google.com" target="_blank" rel="noreferrer noopener">Google Cloud</a> using the credentials you've just created in step 1 and start your free trial. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2667,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__12__GoogleCloud-1024x546.jpg" alt="" class="wp-image-2667"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I've signed up as an individual. And don't be surprised: you will be asked for your credit card information for billing purposes. However, the Google Cloud free trial includes $300 in credit to spend over the next 90 days. More than that, even after this period, 10 GB of storage and 1 TB of queries are free every month. Please check the <a target="_blank" href="https://cloud.google.com/bigquery/pricing" rel="noreferrer noopener">BigQuery pricing information</a> if you need more than that.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Step 3: Enable the Google Sheets API</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Within the Google Cloud Platform select <strong>APIs &amp; Services</strong> from the hamburger menu, then select the API <strong>library</strong> and search for the Google Sheets API. Then — you guess it — enable the API. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2671,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__12__GS-API-1024x235.jpg" alt="" class="wp-image-2671"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Now you're set to create your data-pipeline.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>My Data-Pipeline Project</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>There are one million use cases for data pipelines, I chose to create a self-updating table of Germany's 1. Bundesliga standings. Why did I choose this example — mainly because I want to reuse a visualization created for one of the recent #WoW2020 challenges, <a href="https://public.tableau.com/profile/klaus.schulte#!/vizhome/PremierLeagueTableWOW46/EPLWoW" target="_blank" rel="noreferrer noopener">a Premier League table </a>originally created by Luke Stanke.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>In the following, I will...</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol><li>...scrape matchday data from German Football Bundesliga from a website with the Google Sheets <strong>IMPORTHTML</strong> function.</li><li>...do parts of the data prep in Google Sheets.</li><li>...create a BigQuery table from this Google Sheet.</li><li>...schedule a daily query and stream the data from my BigQuery table to a second BigQuery table.</li><li>...create a third consolidated table in BigQuery.</li><li>...query the consolidated table from Google Sheets. <em>(The third table would be ready to use in Tableau or on Tableau Server/Online. To be able to share an up-to-date visualization on Tableau Public, I will go back to Google Sheets with my data.)</em></li><li>...connect a Tableau visualization to this Google Sheet and publish the visualization on Tableau Public.</li></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>There are a lot of blogposts around which describe how-to set up the Google Sheets/BigQuery part of this. I've mainly leaned on <a href="https://towardsdatascience.com/connect-bigquery-to-google-sheets-e3c4f1377659" target="_blank" rel="noreferrer noopener">this blog by Richard Peterson</a> to name one.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Step 1: Scraping Web-Data with IMPORTHTML</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>First step was to find a website that shows the current matchday. It didn't take long to find this one on <strong>sportschau.de</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2674,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__12__sportschau-1024x556.jpg" alt="" class="wp-image-2674"/><figcaption>https://www.sportschau.de/fussball/bundesliga/spieltag/index.html</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>When I saw the URL, I knew that this site will always show the current matchday, because no matchday number is included.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Again, there are many blogs available about how to use the IMPORTHTML function in Google Sheets. To keep it very short, all you need is an <strong>URL</strong>, a <strong>Query</strong> (table or list) and an <strong>Index</strong>. Having only one table on this website, this was easy to figure out.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2675,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__12__importhtml-1024x561.jpg" alt="" class="wp-image-2675"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Under <strong>File/Spreadsheet Settings</strong> I chose the spreadsheet to be recalculated <strong>On change and every hour</strong> (I thing even the default setting "On change" should do it).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2684,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__12__setting-1024x609.jpg" alt="" class="wp-image-2684"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Step 2: Data Prep</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>While the result includes all the data I need, we have some columns whith multiple variables. Therefore, I will split the information into separate columns to be able to process the variables separately in later steps.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Here I'm splitting up column B into columns F&amp;G using the SPLIT function. Then I'm calculating the missing times in column H with an IF-statement.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2678,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__12__Split1-1-1024x311.jpg" alt="" class="wp-image-2678"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Column C is split up into columns I and J again using the SPLIT-Function.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2680,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__12__Split2-1024x308.jpg" alt="" class="wp-image-2680"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>To split up column D I used a combination of SPLIT and INDEX (and an IF-statement for the games not yet played).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Here for the overall goals scored by the home team (<em>and away goals (column L), halftime home goals (column M), and halftime away goals (column N) accordingly</em>):</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2682,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__12__Split3-1024x345.jpg" alt="" class="wp-image-2682"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>That's the data prep part!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Step 3: Create a BigQuery table from the Google Sheet</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>First thing we have to do in BigQuery is to create a dataset in our brand new project, let's name it <strong>codatablog</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2686,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__12__dataset-1024x373.jpg" alt="" class="wp-image-2686"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":2688,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__12__dataset2-1024x649.jpg" alt="" class="wp-image-2688"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Then, within codatablog we can create our first table:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2690,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__12__create1-1024x516.jpg" alt="" class="wp-image-2690"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>To create the table, choose the following settings.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2691,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__12__create3-1024x781.jpg" alt="" class="wp-image-2691"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The URL can be taken from the Share-dialogue in Google Sheets:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2693,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__12__create2-1024x414.jpg" alt="" class="wp-image-2693"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Choosing the Google Sheets file format can course some problems with identifying table headers and formats correctly; it should work fine with the CSV format most of time.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Et voila: we have our table, which can be queried with Google's Standard SQL...</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2696,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__12__create4-1024x575.jpg" alt="" class="wp-image-2696"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>...which gives us back the data from our Google Sheet:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2697,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__12__create5-1024x510.jpg" alt="" class="wp-image-2697"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Nice! Thanks to the connection through the Google Sheets API, this table will always contain the latest information from the website we've imported into Google Sheets.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Step 4: Schedule a daily query and save the data into a second table</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>For my second table, I can get rid of some of the columns. I will also define a key and add a timestamp which I will use later to consolidate my data. Under <strong>More</strong>, I can define the second table (matchday_datalake) to write the data into.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2707,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__12__query5-1-1024x562.jpg" alt="" class="wp-image-2707"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":2705,"width":580,"height":903,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large is-resized"><img src="../images/wp-content__uploads__2020__12__query4-657x1024.jpg" alt="" class="wp-image-2705" width="580" height="903"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Hitting <strong>Run</strong> will execute the query and create my second table.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Next step is to schedule this query. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2709,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__12__query7-1024x528.jpg" alt="" class="wp-image-2709"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>To do so, you first have to enable the BigQuery Data Transfer API:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2702,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__12__query2-1024x500.jpg" alt="" class="wp-image-2702"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>After a short time, you are then able to create a new scheduled query. Something End-of-Day-ish seems a good time to schedule the query, since all games end before 11pm at latest. I'm also defining an end date for my scheduled query, since season normally ends mid of June. I've added some extra days here because of the COVID uncertainty in this season.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The data from each query will be appended to the destination table.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2713,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__12__query9-1.jpg" alt="" class="wp-image-2713"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Part of the scheduling process is also to enable billing. Again — 10 GB of storage and 1 TB of queries are free every month.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Step 5: Create a third consolidated table in BigQuery</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>This daily query will create duplicate records, because it runs everyday. Therefore, and basically the same way like in Step 4, I'm creating a third table <strong>matchday_cons</strong> and schedule a second query to consolidate my "datalake" using this SQL-statement:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>SELECT  
+Key,
+Date,
+time_comp,
+Home,
+Away,
+G_Home,
+G_Away,
+H_Home,
+H_Away,
+max(timestamp)
+
+FROM `unitxxxxxxxxxx.codatablog.matchday_datalake` 
+
+where G_Home is not null
+
+Group by Key, Date, time_comp, Home, Away, G_Home, G_Away, H_Home, H_Away</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:paragraph -->
+<p>Make sure to choose "Overwrite table" instead of "Append to table" to keep only distinct matches in this third table.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Also, make sure to schedule this query some time after the query from step 4 to make sure that the latest data is included.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>That's it for the BigQuery part.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Step 6: Query the consolidated table from Google Sheets</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The easiest way to connect Google Sheets to BigQuery would be <strong>Connected Sheets</strong>, which is however limited to certain google accounts (G Suite Enterprise, G Suite Enterprise for Education, and&nbsp;G Suite Enterprise Essentials).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Another way to do it is to use the OWOX BI BigQuery Reports add-on. To install it, choose Get add-ons from the Add-ons menu, search for it and install it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2721,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__12__owox.jpg" alt="" class="wp-image-2721"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Then create a new report with this add-on. Choose Add a new report, then select the BigQuery project and create a new query. With a <em>Select * from table</em> I'm just querying all the data from my consolidated table.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2722,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__12__owox2.jpg" alt="" class="wp-image-2722"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":2724,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__12__owox3-1024x285.jpg" alt="" class="wp-image-2724"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Next step is to schedule refreshes of the report:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2726,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__12__owox4.jpg" alt="" class="wp-image-2726"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":2727,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__12__owox5.jpg" alt="" class="wp-image-2727"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>While my other two queries run shortly before midnight, I've set this one to be updated directly after midnight.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Now, we're all set to connect this Google Sheet to a Tableau visualization.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Step 7: Connect a Tableau visualization</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Like mentioned before, I'm reusing a visualization from a recent WorkoutWednesday. To be able to use it, I'm pivoting<strong> the Home and the Away columns</strong> and adopting the calculations where necessary. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Last things to do are replacing the data source, changing colors a little bit, <a href="https://public.tableau.com/profile/klaus.schulte#!/vizhome/1_BundesligaSeason20202021/1_BundesligaSeason" target="_blank" rel="noreferrer noopener">uploading on Tableau Public</a>, </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>et voilá:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div class="tableauPlaceholder" id="viz1608028438876" style="position: relative"><noscript><a href="#"><img alt=" " src="https://public.tableau.com/static/images/1_/1_BundesligaSeason20202021/1_BundesligaSeason/1_rss.png" style="border: none"></a></noscript><object class="tableauViz" style="display:none;"><param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F"> <param name="embed_code_version" value="3"> <param name="site_root" value=""><param name="name" value="1_BundesligaSeason20202021/1_BundesligaSeason"><param name="tabs" value="no"><param name="toolbar" value="yes"><param name="static_image" value="https://public.tableau.com/static/images/1_/1_BundesligaSeason20202021/1_BundesligaSeason/1.png"> <param name="animate_transition" value="yes"><param name="display_static_image" value="yes"><param name="display_spinner" value="yes"><param name="display_overlay" value="yes"><param name="display_count" value="yes"><param name="language" value="de"><param name="filter" value="publish=yes"></object></div>                <script type="text/javascript">                    var divElement = document.getElementById('viz1608028438876');                    var vizElement = divElement.getElementsByTagName('object')[0];                    vizElement.style.width='700px';vizElement.style.height='827px';                    var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>
+<!-- /wp:html -->
+
+<!-- wp:heading -->
+<h2>Wrap Up</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>This post describes a way to keep your Tableau Public visualizations up-to-date. It may cause costs for the Google Cloud services leveraged here if used too excessively, so please keep an eye on that. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For any questions/feedback please use the comments below or reach out to me on <a href="https://twitter.com/profdrkschulte" target="_blank" rel="noreferrer noopener">Twitter</a> or <a href="https://www.linkedin.com/in/klaus-schulte-006891169/" target="_blank" rel="noreferrer noopener">LinkedIn</a>.</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

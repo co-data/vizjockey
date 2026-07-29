@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Get Rid of the Grid: Variable Grid Charts in Tableau · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">January 14, 2019 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Get Rid of the Grid: Variable Grid Charts in Tableau</h1>
+    <div class="post-cats"><span class="cat-tag">Chart Types</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>For this week's #makeovermonday challenge I created this visualization combining a hex map and multiple line charts (click to play with the interactive version on <a rel="noopener noreferrer" href="https://public.tableau.com/views/HowManyPeopleEarnedtheFederalMinimumWageinYourState/Dashboard1?:embed=y&amp;:display_count=yes" target="_blank">Tableau Public</a>):</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":541,"linkDestination":"custom"} -->
+<figure class="wp-block-image"><a href="https://public.tableau.com/views/HowManyPeopleEarnedtheFederalMinimumWageinYourState/Dashboard1?:embed=y&amp;:display_count=yes" target="_blank" rel="noopener noreferrer"><img src="../images/wp-content__uploads__2019__01__Tableau-How-Many-People-Earned-the-Federal-Minimum-Wage-in-Your-State-from-PUBLIC.TABLEAU.COM-DEFAULT-2019-01-14-19-44-07.jpg" alt="Tableau - How Many People Earned the Federal Minimum Wage in Your State? [from PUBLIC.TABLEAU.COM (DEFAULT)] 2019-01-14 19-44-07.jpg" class="wp-image-541"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The "normal" way to create such a small multiple chart is to blend the data with a secondary data source for the geographical coding &nbsp;(I used Matt Chambers <a href="https://www.sirvizalot.com/2015/11/hex-tile-maps-in-tableau.html" target="_blank" rel="noopener noreferrer">hex map file</a>) and to put columns on columns and rows on rows. Quite easy.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:more -->
+<!--more-->
+<!-- /wp:more -->
+
+<!-- wp:image {"id":542} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__Tableau-Book3-2019-01-14-20-06-04.jpg" alt="Tableau - Book3 2019-01-14 20-06-04.jpg" class="wp-image-542"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Unfortunately you are not able to make this look like a hex map because Tableau doesn't allow your shapes to leave the borders of the cells within the grid. So this might be the closest hex mapish thing you can achieve using this technique:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":560} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__Tableau-How-Many-People-Earned-the-Federal-Minimum-Wage-in-Your-State-from-PUBLIC.TABLEAU.COM-DEFAULT-2019-01-15-10-01-07.jpg" alt="Tableau - How Many People Earned the Federal Minimum Wage in Your State? [from PUBLIC.TABLEAU.COM (DEFAULT)] 2019-01-15 10-01-07" class="wp-image-560"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Looks not even close like a proper hex map. So how can this be achieved?</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The answer is:&nbsp;<strong><em>Get rid of the grid! </em></strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>And this takes just a few steps:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>1. Data Prep</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The first step I did was to join the #makeovermonday-data with my hex map data.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>2. Normalizing the Years</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I needed some calculations on my x-axis, therefore I first normalized the years from the data. This brought me a <strong>1</strong> for the first year in the data and a <strong>16</strong> for the last year.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":544} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__Dialog-2019-01-14-20-23-23.jpg" alt="Dialog 2019-01-14 20-23-23.jpg" class="wp-image-544"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2>3. Calculating the X-Axis</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Next step was to calculate the x-axis:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":545} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__Dialog-2019-01-14-20-27-19.jpg" alt="Dialog 2019-01-14 20-27-19.jpg" class="wp-image-545"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>This calculation is "sorting" my line charts horizontally. It is a similar technique like the one Ludovic and I used in our Boris Becker viz and described in this <a rel="noopener noreferrer" href="https://vizjockey.wpcomstaging.com/2019/01/08/calculating-a-tournament-flow-in-a-single-elimination-exponential-tournament-structure/" target="_blank">blogpost</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":546} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__01__Tableau-How-Many-People-Earned-the-Federal-Minimum-Wage-in-Your-State-from-PUBLIC.TABLEAU.COM-DEFAULT-2019-01-14-20-31-17.jpg" alt="Tableau - How Many People Earned the Federal Minimum Wage in Your State? [from PUBLIC.TABLEAU.COM (DEFAULT)] 2019-01-14 20-31-17.jpg" class="wp-image-546"/><figcaption>Starting Point</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:image {"align":"center","id":555} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__01__Tableau-How-Many-People-Earned-the-Federal-Minimum-Wage-in-Your-State-from-PUBLIC.TABLEAU.COM-DEFAULT-2019-01-14-20-52-52.jpg" alt="Tableau - How Many People Earned the Federal Minimum Wage in Your State? [from PUBLIC.TABLEAU.COM (DEFAULT)] 2019-01-14 20-52-52.jpg" class="wp-image-555"/><figcaption>Horizontally sorted line charts based on "column"</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I added a parameter [Gap Column] to be able to play with the exact positioning of my charts at a later stage.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>4. Calculating the Y-Axis</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The same thing had to be done for the y-axis:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":548} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__Dialog-2019-01-14-20-35-40.jpg" alt="Dialog 2019-01-14 20-35-40.jpg" class="wp-image-548"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Again this calculation is "sorting" the line charts, in this case vertically:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":556} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__01__Tableau-How-Many-People-Earned-the-Federal-Minimum-Wage-in-Your-State-from-PUBLIC.TABLEAU.COM-DEFAULT-2019-01-14-20-54-04.jpg" alt="Tableau - How Many People Earned the Federal Minimum Wage in Your State? [from PUBLIC.TABLEAU.COM (DEFAULT)] 2019-01-14 20-54-04.jpg" class="wp-image-556"/><figcaption>Vertically sorted line charts based on "row"</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Looks nice!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>5. Adding a Hex Shape</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>For the hexagon shape I calculated one single point in the middle of each line chart...</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":551} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__Dialog-2019-01-14-20-42-27.jpg" alt="Dialog 2019-01-14 20-42-27.jpg" class="wp-image-551"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>...and brought this in on a secondary axis, created a dual axis, chose shape from the marks card, and changed the shape to a hexagon.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":553} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__Tableau-How-Many-People-Earned-the-Federal-Minimum-Wage-in-Your-State-from-PUBLIC.TABLEAU.COM-DEFAULT-2019-01-14-20-48-24.jpg" alt="Tableau - How Many People Earned the Federal Minimum Wage in Your State? [from PUBLIC.TABLEAU.COM (DEFAULT)] 2019-01-14 20-48-24.jpg" class="wp-image-553"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2>6. Positioning of the Line Charts</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Last step was the positioning and the scaling of the line charts using my parameters:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":554} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__Tableau-How-Many-People-Earned-the-Federal-Minimum-Wage-in-Your-State-from-PUBLIC.TABLEAU.COM-DEFAULT-2019-01-14-20-50-32.jpg" alt="Tableau - How Many People Earned the Federal Minimum Wage in Your State? [from PUBLIC.TABLEAU.COM (DEFAULT)] 2019-01-14 20-50-32.jpg" class="wp-image-554"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>That's it! (+labelling, formatting, tooltips, reference lines etc.)</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":541,"linkDestination":"custom"} -->
+<figure class="wp-block-image"><a href="https://public.tableau.com/views/HowManyPeopleEarnedtheFederalMinimumWageinYourState/Dashboard1?:embed=y&amp;:display_count=yes" target="_blank" rel="noopener noreferrer"><img src="../images/wp-content__uploads__2019__01__Tableau-How-Many-People-Earned-the-Federal-Minimum-Wage-in-Your-State-from-PUBLIC.TABLEAU.COM-DEFAULT-2019-01-14-19-44-07.jpg" alt="Tableau - How Many People Earned the Federal Minimum Wage in Your State? [from PUBLIC.TABLEAU.COM (DEFAULT)] 2019-01-14 19-44-07" class="wp-image-541"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Hope you enjoyed reading and that you'll find own use cases for this!</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Step Area Charts in Tableau · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">May 15, 2019 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Step Area Charts in Tableau</h1>
+    <div class="post-cats"><span class="cat-tag">Chart Types</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>Step line charts have been introduced with Tableau's 2018.1 release and it's really hard to remember that there was a time before, where it needed a little hack to create such a step line, like for example described in&nbsp;<a href="http://www.datatableauandme.com/2017/10/create-step-chart-in-tableau-without.html" target="_blank" rel="noopener noreferrer">this post</a> by Rody Zakovich.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>When I was working on this week's #makeovermonday dataset I had the idea of creating a step area chart. Unfortunately the options to create a step area chart the same way like step line charts&nbsp;aren't available for the area mark:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":738} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__05__Tableau-Three-Rhinos-A-Day-2019-05-14-22-04-15.jpg" alt="Tableau - Three Rhinos A Day 2019-05-14 22-04-15" class="wp-image-738"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":737} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__05__Tableau-Three-Rhinos-A-Day-2019-05-14-22-03-09.jpg" alt="Tableau - Three Rhinos A Day 2019-05-14 22-03-09" class="wp-image-737"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>We don't have a path-card to choose the step line type or to create a step line using the index-function like described in Rody's post.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>So, what to do?</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>1. Data Prep</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The only way left to create a step line needs some data prep first. I doubled the data when I queried it from data.world (I eventually even tripled the data to get more flexibility for the labels of my step area chart):</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">SELECT
+1 as copy
+, year
+, rhinos_poaced
+
+from rhino_poaching
+
+union ALL
+
+SELECT
+2 as copy
+, year
+, rhinos_poaced
+
+from rhino_poaching</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:heading {"level":3} -->
+<h3>2. My X-Axis</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Second step is to calculate my x-axis using the <strong>copy</strong> and <strong>year</strong> fields and a <strong>parameter</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":739} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__05__Dialog-2019-05-14-22-24-23.jpg" alt="Dialog 2019-05-14 22-24-23.jpg" class="wp-image-739"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>For the linear line type I set the placing parameter to zero:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":742} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__05__Tableau-Three-Rhinos-A-Day-2019-05-14-22-33-19.jpg" alt="Tableau - Three Rhinos A Day 2019-05-14 22-33-19.jpg" class="wp-image-742"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>This <strong>size()</strong> function is showing that there 11 marks, one for every year in the data. Like it should be.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>To create a step line, we need two points for every year. When I change the parameter to 0.3 (or "a little bit stepish" in my workbook) you get 22 marks, two for every year in the data. This is what we need.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":743} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__05__Tableau-Three-Rhinos-A-Day-2019-05-14-22-34-53.jpg" alt="Tableau - Three Rhinos A Day 2019-05-14 22-34-53" class="wp-image-743"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>For the perfect step line my first impulse was to set the parameter to 0.5. But look what happens:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":744} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__05__Tableau-Three-Rhinos-A-Day-2019-05-14-22-39-58.jpg" alt="Tableau - Three Rhinos A Day 2019-05-14 22-39-58.jpg" class="wp-image-744"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>We only get 12 marks on our axis. Because we get the same values for the years +0.5 and the next year -0.5 (e. g. 2006+0.5=2007-0.5). That doesn't work.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>3. The Solution</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The solution is to set the parameter very close to 0.5, I therefore chose a value of 0.499999.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":746} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__05__Edit-Parameter-placing-2019-05-14-22-43-58.jpg" alt="Edit Parameter [placing] 2019-05-14 22-43-58.jpg" class="wp-image-746"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>We still only see 12 marks, but size is showing that there are actually 22, including for example 2006+0.499999=2006.499999 and 2007-0.499999=2006.500001.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":747} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__05__Tableau-Three-Rhinos-A-Day-2019-05-14-22-45-26.jpg" alt="Tableau - Three Rhinos A Day 2019-05-14 22-45-26.jpg" class="wp-image-747"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Awesome!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>4. Build the Chart</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>We can now build the chart very easily.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For the line chart use the line mark, and for an area chart use the area mark:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":748} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__05__Tableau-Three-Rhinos-A-Day-2019-05-14-22-49-23.jpg" alt="Tableau - Three Rhinos A Day 2019-05-14 22-49-23.jpg" class="wp-image-748"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":749} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__05__Tableau-Three-Rhinos-A-Day-2019-05-14-22-50-06.jpg" alt="Tableau - Three Rhinos A Day 2019-05-14 22-50-06.jpg" class="wp-image-749"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Or combining both + a little bit of formatting:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":750} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__05__Tableau-Three-Rhinos-A-Day-2019-05-14-22-51-11.jpg" alt="Tableau - Three Rhinos A Day 2019-05-14 22-51-11.jpg" class="wp-image-750"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>5. Final Dashboard</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>For my final dashboard I used the "A little bit stepish" parameter (click to play with the interactive version on <a href="https://public.tableau.com/profile/klaus.schulte#!/vizhome/ThreeRhinosADay/ThreeRhinosADay" target="_blank" rel="noopener noreferrer">Tableau Public</a>) and bars behind the area to create the shadow effect. You can download the how-to workbook <a href="https://public.tableau.com/profile/klaus.schulte#!/vizhome/HowtoCreateStepAreaCharts/LineTypes" target="_blank" rel="noopener noreferrer">here</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":751,"linkDestination":"custom"} -->
+<figure class="wp-block-image"><a href="https://public.tableau.com/profile/klaus.schulte#!/vizhome/ThreeRhinosADay/ThreeRhinosADay" target="_blank" rel="noopener noreferrer"><img src="../images/wp-content__uploads__2019__05__mom20_5.png" alt="mom20_5" class="wp-image-751"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Hope you enjoyed reading and find own use cases for this!</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

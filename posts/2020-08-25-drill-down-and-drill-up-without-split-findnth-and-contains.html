@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drill-Downs and Drill-Ups in Tableau without CONTAINS · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">August 25, 2020 &nbsp;·&nbsp; deibel_lukas@gmx.de</div>
+    <h1>Drill-Downs and Drill-Ups in Tableau without CONTAINS</h1>
+    <div class="post-cats"><span class="cat-tag">Business</span><span class="cat-tag">Drill-Down</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>As a constant visitor on Klaus' blog I came across&nbsp;the blog series of&nbsp;Drill-Downs and Drill-Ups in Tableau. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li>Rosario introduced the general technique in this <a data-type="URL" data-id="https://rosariogaunag.wordpress.com/2020/02/27/drill-down-with-left-menu-drill-up-with-top-menu/" href="https://rosariogaunag.wordpress.com/2020/02/27/drill-down-with-left-menu-drill-up-with-top-menu/">post</a>.</li><li>Rosario and&nbsp;Klaus leverage the technique in their piece on <a href="https://vizjockey.wpcomstaging.com/2020/04/15/exploration-dashboards-with-multiple-drill-downs-in-tableau/">Exploration Dashboards with Multiple Drill-Downs</a>.</li><li>Klaus, Rosario, and Robert Crocker also presented a&nbsp;<a href="https://vizjockey.wpcomstaging.com/2020/05/05/drill-down-up-pls-in-tableau/">use case in the context of P&amp;Ls</a>.</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:more -->
+<!--more-->
+<!-- /wp:more -->
+
+<!-- wp:paragraph -->
+<p>I appreciated the proposed way and how it is leveraging visual elements to provide a guided Drill-Down experience for your users. I only had one issue: SAP HANA. Since SAP HANA doesn't support the Split and FINDNTH function, I needed to figure out a way to avoid them... Which I did, only to find Klaus' new blog post <a href="https://vizjockey.wpcomstaging.com/2020/08/08/drill-down-and-drill-up-without-split-and-findnth/">Drill-Down and Drill-Up without Split and FINDNTH</a> two days later. You really need to be quick to beat this guy ;) Looking into the details I noticed that we use different approaches. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>In the following, the blog adapts Klaus' example so that you can use Superstore to create a hierarchy of four levels, with a fifth level to return to the first level. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Step 1: Create Parameters</h2>
+<!-- /wp:heading -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table><thead><tr><th>PARAMETER</th><th>TYPE</th><th>CURRENT VALUE</th><th>ALLOWABLE VALUES</th></tr></thead><tbody><tr><td>Level</td><td>Integer</td><td>0</td><td>All</td></tr><tr><td>Path</td><td>String</td><td>Overall</td><td>All</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:heading -->
+<h2>Step 2: Definitions for Drill-Down</h2>
+<!-- /wp:heading -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table><tbody><tr><td>DD Level</td><td>IIF([Level] = 5, 1, [Level] + 1)</td></tr><tr><td>DD Label</td><td>CASE [Level]<br>WHEN 1 THEN [Region]<br>WHEN 2 THEN [State]<br>WHEN 3 THEN [City]<br>WHEN 4 THEN str([Postal Code])<br>WHEN 5 THEN "Top"<br>END</td></tr><tr><td>Reg/State</td><td>[Region]+[State]</td></tr><tr><td>Reg/State/City</td><td>[Region]+[State]+[City]</td></tr><tr><td>Reg/State/City/PC</td><td>[Region]+[State]+[City]+str([Postal Code])</td></tr><tr><td>DD Path</td><td>CASE [Level]<br>WHEN 1 THEN [Region]<br>WHEN 2 THEN [Reg/State]<br>WHEN 3 THEN [Reg/State/City]<br>WHEN 4 THEN [Reg/State/City/PC]<br>WHEN 5 THEN 'Top'<br>END</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>Drag and drop the <strong>"DD Level"</strong> field to <strong>dimensions</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>My first solution was even a bit simpler and faster, however had&nbsp;a big downside. It&nbsp;was only applicable for Drill-Downs with dimensions that have&nbsp;unambiguous values.&nbsp;Klaus had the idea to use Combined Fields to get a unique connection between the values. Although Combined Fields can't be used in CASE or IF Statements the idea to concatenate the information did the trick. Instead of Combined Fields you can use a Calculated Field. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The difference to Rosarios and Klaus' approach is the way how the Path Parameter is populated. Instead of dynamically adding the selection to the Path Parameter, you can use the concatenated string to feed the Parameter.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table><tbody><tr><td>Filter      </td><td>CASE [Level]<br>WHEN 2 THEN [Region] = [Path]<br>WHEN 3 THEN [Reg/State] = [Path]<br>WHEN 4 THEN [Reg/State/City] = [Path]<br>WHEN 5 THEN [Reg/State/City/PC] = [Path]<br>ELSE TRUE<br>END</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>For each value in the hierarchy there is a unique string, which can be leveraged to filter the views. The advantage of this approach is, that it avoids the CONTAINS Function which in my experience causes a huge load on the data base.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Step 3: Definitions for Drill-Up</h2>
+<!-- /wp:heading -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table><tbody><tr><td>DU Densification</td><td>INT([Order Date]) % [Level]</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>Convert "<strong>DU Densification</strong>" into a&nbsp;<strong>Dimension</strong>&nbsp;with a right click or just drag it to dimensions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The formula calculates the remainder of dividing the numerical value of the date of the <strong>“Order Date” </strong>by the level. In case the level equals 3 the days are clustered into three groups (0,1,2), one for each required menu option. In contrast to the original posts the amount of columns which are returned is flexible and depends on the level.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table><tbody><tr><td>DU Level</td><td>[DU Densification]+1</td></tr><tr><td>DU Label</td><td>CASE [DU Densification]<br>WHEN 0 THEN "Top"<br>WHEN 1 THEN [Region]<br>WHEN 2 THEN [State]<br>WHEN 3 THEN [City]<br>WHEN 4 THEN STR([Postal Code])<br>WHEN 5 THEN "Top"<br>END</td></tr><tr><td>DU Color</td><td>[DU Densification]+1 = [Level]</td></tr><tr><td>DU Path</td><td>CASE [DU Densification]<br>WHEN 1 THEN [Region]<br>WHEN 2 THEN [Reg/State]<br>WHEN 3 THEN [Reg/State/City]<br>END</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:heading -->
+<h2>Step 4: Creating the worksheets</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The steps to put together the views and to set the parameter actions are very similar to the original post.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Make sure to apply the Filter to both views, the drill-down and the drill-up view.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2587,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__08__0-2.png" alt="" class="wp-image-2587"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":2586,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__08__0.png" alt="" class="wp-image-2586"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2>Step 5: Putting together the dashboard</h2>
+<!-- /wp:heading -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table><thead><tr><th>PARAMETER ACTION</th><th>SOURCE</th><th>TARGET PARAMETER</th><th>FIELD OR VALUE</th><th>AGGREGATION</th></tr></thead><tbody><tr><td>DD Level</td><td>Chart</td><td>Level</td><td>DD Level</td><td>None</td></tr><tr><td>DD Path</td><td>Chart</td><td>Path</td><td>DD Path</td><td>None</td></tr><tr><td>DU Level</td><td>Menu</td><td>Level</td><td>DU Level</td><td>None</td></tr><tr><td>DU Path</td><td>Menu</td><td>Path</td><td>DU Path</td><td>None</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:group -->
+<div class="wp-block-group"><div class="wp-block-group__inner-container"><!-- wp:html -->
+<div class="tableauPlaceholder" id="viz1598341679259" style="position: relative"><noscript><a href="#"><img alt=" " src="https://public.tableau.com/static/images/Dr/Drill-DownandDrill-UpwithoutSPLITFINDNTHandContains/Drill-DownandDrill-UpwithoutSPLITFINDNTHandCONTAINS/1_rss.png" style="border: none"></a></noscript><object class="tableauViz" style="display:none;"><param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F"> <param name="embed_code_version" value="3"> <param name="site_root" value=""><param name="name" value="Drill-DownandDrill-UpwithoutSPLITFINDNTHandContains/Drill-DownandDrill-UpwithoutSPLITFINDNTHandCONTAINS"><param name="tabs" value="no"><param name="toolbar" value="yes"><param name="static_image" value="https://public.tableau.com/static/images/Dr/Drill-DownandDrill-UpwithoutSPLITFINDNTHandContains/Drill-DownandDrill-UpwithoutSPLITFINDNTHandCONTAINS/1.png"> <param name="animate_transition" value="yes"><param name="display_static_image" value="yes"><param name="display_spinner" value="yes"><param name="display_overlay" value="yes"><param name="display_count" value="yes"><param name="language" value="de"></object></div>                <script type="text/javascript">                    var divElement = document.getElementById('viz1598341679259');                    var vizElement = divElement.getElementsByTagName('object')[0];                    if ( divElement.offsetWidth > 800 ) { vizElement.style.width='550px';vizElement.style.height='577px';} else if ( divElement.offsetWidth > 500 ) { vizElement.style.width='550px';vizElement.style.height='577px';} else { vizElement.style.width='100%';vizElement.style.height='827px';}                     var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>
+<!-- /wp:html --></div></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph -->
+<p></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Thanks for reading. If you enjoyed this blog post leave a comment and share it with a friend!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><em>Note: The Drill-Up menu like presented in this post will only work under the assumptions of <a href="https://vizjockey.wpcomstaging.com/2019/09/05/manifesto-of-internal-data-densification/">Internal Data Densification</a> (and unfortunately not in the presented case). For a working solution (including CONTAINS but also usable with SAP HANA connections) see this post: <a href="https://vizjockey.wpcomstaging.com/2020/08/08/drill-down-and-drill-up-without-split-and-findnth/">Drill-Down and Drill-Up without Split and FINDNTH</a>. We're working on it!</em></p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

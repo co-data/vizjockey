@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Can You Create Step Area Charts? · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">August 31, 2019 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Can You Create Step Area Charts?</h1>
+    <div class="post-cats"><span class="cat-tag">Chart Types</span><span class="cat-tag">Table Calculations</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:html -->
+<p></p><p>Some weeks ago, I was very honored to be a guest host for the week 32 WorkoutWednesday challenge. Thanks again to Ann, Lorna, Luke, and Curtis for having me! In this blog, you can now find the long overdue solution guide!</p><h2>My Challenge</h2><p>Step Line Charts have been introduced with Tableau’s 2018.1 release and it’s really hard to remember that there was a time before, where it needed a little hack to create such a step line.<!--more--></p><p></p>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<p></p><p>For the Area mark, we haven’t got the same options to create Step Area Charts yet. During&nbsp;<a href="https://twitter.com/ltavernier7">Ludovic Tavernier‘s</a> and my talk at&nbsp;<a href="https://www.youtube.com/watch?v=PYSPAXKSUb0" target="_blank" rel="noreferrer noopener">TCE in Berlin</a>&nbsp;some weeks ago I demoed how to create them using one extra copy of the data, and I also described the how-to in a blog <a href="https://vizjockey.wpcomstaging.com/2019/05/15/step-area-charts-in-tableau/" target="_blank" rel="noopener noreferrer">earlier this year</a>.</p><p><span style="color: var(--color-text);">After my presentation in Berlin, I talked to Ann Jackson about my Step Area Chart and she was wondering (I assume she was already knowing) if there was a way to create such a chart without doubling the data and using table calculations instead. Well, Ann – you were (of course) right!</span></p><p></p>
+<!-- /wp:html -->
+
+<!-- wp:paragraph -->
+<p></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This blog post will guide you through the steps to create a Step Area Chart without any data prep – I hope you will enjoy this!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html /-->
+
+<!-- wp:heading -->
+<h2>Data</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Any Superstore data will do!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Implementation Concept</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Let's demonstrate the general implementation concept with&nbsp;<strong>2018 Superstore sales</strong>&nbsp;by&nbsp;<strong>month</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>To create a Step Area Chart, you basically have to draw a Step Line manually (and then change the mark to area mark). To do this, we add for each month the previous sales to get the step line. (Make sure to check out&nbsp;<a href="https://twitter.com/RodyZakovich" target="_blank" rel="noreferrer noopener">Rody Zakovich</a>‘s blogpost&nbsp;<a href="http://www.datatableauandme.com/2017/10/create-step-chart-in-tableau-without.html" target="_blank" rel="noreferrer noopener">CREATE A STEP CHART IN TABLEAU WITHOUT DATA MODELING</a>&nbsp;to learn more about this technique.)</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":14705,"linkDestination":"custom"} -->
+<figure class="wp-block-image"><a href="https://public.tableau.com/profile/klaus.schulte#!/vizhome/CanYouCreateStepAreaCharts/CanYouCreateStepAreaCharts" target="_blank" rel="noreferrer noopener"><img src="http://tableaumagic.com/wp-content/uploads/2019/08/Tableau-Book3-2019-08-25-13-43-09.jpg" alt="" class="wp-image-14705"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2>Calculated Fields</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>Previous Sales</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">IFNULL(LOOKUP(SUM([Sales]),-1),SUM([Sales]))</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:paragraph -->
+<p><strong>Difference Sales</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">IFNULL(ZN(SUM([Sales])) - LOOKUP(ZN(SUM([Sales])), -1),0)</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:paragraph -->
+<p><strong>Sales Calculated</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">[Previous Sales]+[Difference Sales]</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:heading -->
+<h2>Worksheet</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>With just these three calculations we are now able to draw our Step Area Chart:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li>Drag continuous&nbsp;<strong>MONTH(Order Date)</strong>&nbsp;on&nbsp;<strong>Columns</strong></li><li>Drag&nbsp;<strong>Previous Sales</strong>&nbsp;on&nbsp;<strong>Rows</strong></li><li>Drag&nbsp;<strong>Sales Calculated</strong>&nbsp;on the&nbsp;<strong>Previous Sales axis</strong>&nbsp;until you see two parallel green bars, and let the field drop – this will create a combined axis and&nbsp;<strong>Measure Values</strong>&nbsp;will appear in the green pill on the rows shelf</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:image {"id":14711} -->
+<figure class="wp-block-image"><img src="http://tableaumagic.com/wp-content/uploads/2019/08/Monosnap-2019-08-25-14-09-21.jpg" alt="" class="wp-image-14711"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:list -->
+<ul><li><strong>Measure Names</strong>&nbsp;will have been added to the color shelf automatically. You can get rid of it and you will see a step line.</li><li>Change the mark type to the&nbsp;<strong>Area mark</strong>&nbsp;and you will see the following.</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:image {"id":14712} -->
+<figure class="wp-block-image"><img src="http://tableaumagic.com/wp-content/uploads/2019/08/Tableau-Book3-2019-08-25-14-17-31.jpg" alt="" class="wp-image-14712"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Nice&nbsp;:)</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>To label my Step Area Charts, I like to create a dual-axis, where I choose the&nbsp;<strong>line mark</strong>,&nbsp;<strong>YEAR(Order Date)</strong>&nbsp;on&nbsp;<strong>Path</strong>&nbsp;and continuous&nbsp;<strong>MONTH(Order Date) on detail</strong>&nbsp;to create vertical lines for each month. You can then add sales to the label card and label only the line ends. This will only label the actual sales for each month.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":14714} -->
+<figure class="wp-block-image"><img src="http://tableaumagic.com/wp-content/uploads/2019/08/Tableau-Book3-2019-08-25-14-28-15.jpg" alt="" class="wp-image-14714"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2>Summary</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The tricky part for the Step&nbsp;<strong>Area</strong>&nbsp;Chart is, that we cannot use&nbsp;<strong>Path</strong>&nbsp;to define the order, in which the marks have to be connected (previous sales first, then actual sales for each month). This is due to the missing&nbsp;<strong>Path</strong>&nbsp;card for the&nbsp;<strong>Area</strong>&nbsp;mark:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":14707} -->
+<figure class="wp-block-image"><img src="http://tableaumagic.com/wp-content/uploads/2019/08/Step-Area-Charts-in-Tableau-%E2%80%93-VIZJOCKEY-2019-08-25-13-50-41.jpg" alt="" class="wp-image-14707"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>That’s why we have to use&nbsp;<strong>Sales Calculated</strong>&nbsp;instead of a simple&nbsp;<strong>sum(Sales)</strong>. Both measures have identical values, but the Step Area Chart just won’t work with the latter.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><p>Besides the labelling, you can also use the second axis for highlighting certain months, like required in this challenge.</p><p>Click the image to play with the interactive version on&nbsp;<a href="https://public.tableau.com/profile/klaus.schulte#!/vizhome/CanYouCreateStepAreaCharts/CanYouCreateStepAreaCharts" target="_blank" rel="noreferrer noopener">Tableau Public</a>! Of course, you can also download the viz.</p></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":14715,"linkDestination":"custom"} -->
+<figure class="wp-block-image"><a href="https://public.tableau.com/profile/klaus.schulte#!/vizhome/CanYouCreateStepAreaCharts/CanYouCreateStepAreaCharts" target="_blank" rel="noreferrer noopener"><img src="http://tableaumagic.com/wp-content/uploads/2019/08/Tableau-Can-You-Create-Step-Area-Charts-from-PUBLIC.TABLEAU.COM-2019-08-25-14-39-50.jpg" alt="" class="wp-image-14715"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I hope you all enjoyed reading and that you will find own use cases for this. Please leave a comment below or reach out to me on Twitter&nbsp;<a href="http://twitter.com/ProfDrKSchulte" target="_blank" rel="noreferrer noopener">@ProfDrKSchulte</a>.</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

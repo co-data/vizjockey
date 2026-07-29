@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Mapping For Everyone · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">November 15, 2023 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Data Mapping For Everyone</h1>
+    <div class="post-cats"><span class="cat-tag">Business</span><span class="cat-tag">Data Engineering</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>I'm just coming back from Vizit Berlin, a two-day-event organized from the Tableau community (thank you Sarah, Heidi, Annabelle &amp; Tore) for the community. It was so great to reconnect with old friends and make new friends. I also had the pleasure to give a presentation on the first day, where I introduced two ways to decouple Tableau's Data Mapping feature from the accelerator workbooks (the intended use case), and therefore allow everyone to use it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Data Mapping: What is it?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>What's data mapping? I personally consider data mapping to be one of the least used features in the product at all. And when I asked people, who was actively using or who has ever used it, only few hands went up. Part of the reason is probably that the feature is designed to be used with Tableau's accelerator dashboards, and remains invisible when working with the default product.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Replacing Data Sources</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Replacing data sources has always been one of the not-so-fun-things to do in Tableau. Most of the time, something breaks and you can quickly end up in a big mess. To avoid this, I for my part use two different approaches:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><!-- wp:list-item -->
+<li>In a more strategic approach: Prepare the new data source really well: match field names and data types and then do the replace data source stunt.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>In a more chaotic approach: Replace data source right away, and then fix broken fields with the replace references feature.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>When accelerators came up, Tableau needed something to support users in this process. The data mapping feature was introduced in version 2023.1 and uses my second approach (kind of), but wraps it together in a nice user interface.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3655,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2023__11__Data-Mapping-v2-1024x640.gif" alt="" class="wp-image-3655"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:list -->
+<ul><!-- wp:list-item -->
+<li>It lists all fields in the old and in the new data source,</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>gives even context to these fields like data types and domain values,</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>then maps fields to fields from the new data source,</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>changes the data source, </li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>and replaces all references from the old to the new fields when hitting "Replace Data".</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>That's already a giant step forward!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Try Yourself!</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>If you have never used the feature, go and try it out:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><!-- wp:list-item -->
+<li>Open the accelerator gallery directly from Tableau Desktop</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Find a data mapping enabled accelerator (check the "data mapping enabled" option), download and open workbook.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>You'll then see the data mapper launching in the bottom left corner of the window. Select "Get started" and you will be prompted to the user interface (you can later also open it from the data menu at a later point).</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>If you haven't already, you can add the new data source directly from the data mapping interface, or select from the data sources in the workbook.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Then map the fields from the current data source to the new data source, and use the handy features within data mapping (preview of data type, domain values, fields already assigned). </li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>A nice addition in 2023.2 was, that non-matching data types are greyed out, so there is really almost nothing that can go wrong.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Hit "Replace Data", and you're done (you might also want to check for calculated fields with hard-coded references and for non-dynamically updating parameters).</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:image {"id":3657,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="../images/wp-content__uploads__2023__11__dm1.png" alt="" class="wp-image-3657"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Hack It!</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I've immediately found it kind of annoying, that this feature is limited to accelerator workbooks only, because I think there is a need for this feature for other use cases as well:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><!-- wp:list-item -->
+<li>Internal calculation templates</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Replacing a dev data source with a prod data source</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Making all the great stuff from Tableau Public easier useable with your own data</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>That's why I wanted to understand what's going on here. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>First I discovered, that I have a different menus for a data mapping enabled workbook than for the default workbooks, although being on the same product version.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3660,"width":"517px","height":"auto","sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large is-resized"><img src="../images/wp-content__uploads__2023__11__dm2-1024x436.png" alt="" class="wp-image-3660" style="width:517px;height:auto"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>At this part, I thought that it can only be in the workbook, and then first tried my quick-and-dirty approach: Deleting everything from a data enabled workbook, and then connect some other data. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3666,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="../images/wp-content__uploads__2023__11__dm3.gif" alt="" class="wp-image-3666"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Nice!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>That means, it had to be something in the XML of the workbook, and my good friend Merlijn Buit pointed me to the area in the XML that does the trick.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3668,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2023__11__dm4-1024x665.png" alt="" class="wp-image-3668"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Here we go! </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>If you don't want to change the XML your own, you can download a blank workbook that has data mapping enabled from my <a href="https://public.tableau.com/app/profile/klaus.schulte/viz/DataMappingEnabledBlankWorkbook/Sheet1">Tableau Public profile</a>. (Note: it's not officially recommended/supported from Tableau to hack the XML 😉😅)</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Thanks for reading, do something nice with it!</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

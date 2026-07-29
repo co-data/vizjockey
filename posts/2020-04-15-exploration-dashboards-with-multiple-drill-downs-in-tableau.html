@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multiple Drill-Downs in Tableau · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">April 15, 2020 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Multiple Drill-Downs in Tableau</h1>
+    <div class="post-cats"><span class="cat-tag">Business</span><span class="cat-tag">Collaborations</span><span class="cat-tag">Drill-Down</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>Multiple Drill-Downs in Tableau. — Some weeks ago, Rosario published a blog where she presented a technique to <a rel="noreferrer noopener" href="https://rosariogaunag.wordpress.com/2020/02/27/drill-down-with-left-menu-drill-up-with-top-menu/" target="_blank">both drill-down and drill-up a view</a> as a single sheet solution using the <a href="https://vizjockey.wpcomstaging.com/2019/09/05/manifesto-of-internal-data-densification/">Internal Data Densification</a> technique for the drill-up. With this solution, drill-down in combination with drill-up dashboards have become really suitable for everyday dashboards.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:more {"customText":"Read more"} -->
+<!--more Read more-->
+<!-- /wp:more -->
+
+<!-- wp:heading -->
+<h2>Multiple Drill-Downs in Tableau</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>In this blog, we would like to share a solution where we used multiple drill-down/drill-up combinations on one dashboard for an explorative analysis.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2263,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__04__header.png" alt="Multiple Drill-Downs in Tableau" class="wp-image-2263"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Being able to analyze sales (or other) variances is a typical requirement in finance departments. Finance people want to know for example which subsidiary, which product category, with customer segment or with region accounts for which part of the total variance.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>In our example we've included 10 different dimensions in three separate drill-down/drill-up hierarchies drawing on the example of Tableau's sample superstore. The conventional way would be to create a view and to put these 10 dimensions on the filter shelf and offer them to the dashboard user as quick filters to find her or his path through the analysis. This comes with the drawback to run into out filtered dashboards or a slow dashboard performance when showing relevant values only. Running into dead ends can also occur when using filter actions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Our example gets by without any filter but still is very intuitive to use. You just click an element in one of the three tables to drill down and all three tables update according to the new drill level. Click through the drill hierarchy to start over again or use the drill-up circles indicating the current or higher levels.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div class="tableauPlaceholder" id="viz1586943676415" style="position: relative"><noscript><a href="#"><img alt=" " src="https://public.tableau.com/static/images/Sa/SalesVarianceExplorationDrillDownDrillUp_15869433735070/SALESVARIANCEEXPLORATION/1_rss.png" style="border: none"></a></noscript><object class="tableauViz" style="display:none;"><param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F"> <param name="embed_code_version" value="3"> <param name="site_root" value=""><param name="name" value="SalesVarianceExplorationDrillDownDrillUp_15869433735070/SALESVARIANCEEXPLORATION"><param name="tabs" value="no"><param name="toolbar" value="yes"><param name="static_image" value="https://public.tableau.com/static/images/Sa/SalesVarianceExplorationDrillDownDrillUp_15869433735070/SALESVARIANCEEXPLORATION/1.png"> <param name="animate_transition" value="yes"><param name="display_static_image" value="yes"><param name="display_spinner" value="yes"><param name="display_overlay" value="yes"><param name="display_count" value="yes"><param name="filter" value="publish=yes"></object></div>                <script type="text/javascript">                    var divElement = document.getElementById('viz1586943676415');                    var vizElement = divElement.getElementsByTagName('object')[0];                    if ( divElement.offsetWidth > 800 ) { vizElement.style.width='1300px';vizElement.style.height='827px';} else if ( divElement.offsetWidth > 500 ) { vizElement.style.width='1300px';vizElement.style.height='827px';} else { vizElement.style.width='100%';vizElement.style.height='2477px';}                     var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>
+<!-- /wp:html -->
+
+<!-- wp:heading -->
+<h2>How to Do it</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The steps to create the drill-down and drill-up sheets are perfectly described in <a rel="noreferrer noopener" href="https://rosariogaunag.wordpress.com/2020/02/27/drill-down-with-left-menu-drill-up-with-top-menu/" target="_blank">Rosario's blog</a>. We won't repeat them in this blog, but will point out where we've made little changes.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Defining the Hierarchies</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>For our dashboard, we defined three separate hierarchies:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2245,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__04__Dialog-2020-04-11-20-39-03.jpg" alt="DD Label product" class="wp-image-2245"/><figcaption>Product Hierarchy</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":2246,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__04__Dialog-2020-04-11-20-39-56.jpg" alt="DD Label location" class="wp-image-2246"/><figcaption>Location Hierarchy</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":2247,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__04__Dialog-2020-04-11-20-41-07.jpg" alt="DD Label segment" class="wp-image-2247"/><figcaption>Segment Hierarchy</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>For all three hierarchies we also had to define separate parameters 'level' and 'path' and calculated fields for Level, Path and Filter. In this example we omit the fields for title and subtitle and used the path parameter in the title of each view instead.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Merging the Drill-Down Menu and the Main Chart</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Like Rosario suggested in her post, we merged the drill-down menu and the main chart in this example.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2243,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__04__Tableau-Sales-Variance-Exploration-Drill-DownDrill-Up-2020-04-11-20-25-02.jpg" alt="Merging the Drill-Down Menu and the Main Chart" class="wp-image-2243"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The main chart is a tabular waterfall chart, where the total variance is broken down to the members of the current hierarchy level.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Synchronizing the Views</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>To synchronize the three views, we applied all three drill-down filters on all three sheets. All DD Filters have to be 'true' (='Wahr').</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2250,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__04__Tableau-Sales-Variance-Exploration-Drill-DownDrill-Up-2020-04-11-20-51-22.jpg" alt="Synchronizing the Views to get multiple drill-downs in tableau" class="wp-image-2250"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Symplifiying the Drill-Up Menu</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The fields Level, Path, Color and Filter had to be defined again for all three hierarchies separately. We simplified the drill-up menu by just showing grey circles and a yellow circle for the current level.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2251,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__04__Tableau-Sales-Variance-Exploration-Drill-DownDrill-Up-2020-04-11-20-55-42.jpg" alt="Symplifiying the Drill-Up Menu" class="wp-image-2251"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Multiple Colors for the Path</h3>
+<!-- /wp:heading -->
+
+<!-- wp:image {"id":2258,"width":374,"height":165,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large is-resized"><img src="../images/wp-content__uploads__2020__04__db2.jpg" alt="Multiple Colors for the Path" class="wp-image-2258" width="374" height="165"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>To color the current level of our hierarchies, we've split the path into two field by using these formulas and used them in the title.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2261,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__04__db4.jpg" alt="DD Path1" class="wp-image-2261"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":2260,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__04__db3.jpg" alt="DD Path2" class="wp-image-2260"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Setting the Parameter Actions</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Last step was to define the parameter actions for all three hierarchies.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2254,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__04__Actions-2020-04-11-20-59-07.jpg" alt="Setting the Parameter Actions" class="wp-image-2254"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>That's it. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>We hope you enjoyed reading and find own use cases for multiple drill-downs in Tableau. Find &amp; download the workbook on Tableau Public <a rel="noreferrer noopener" href="https://public.tableau.com/views/SalesVarianceExplorationDrillDownDrillUp_15869433735070/SALESVARIANCEEXPLORATION?:retry=yes&amp;:display_count=y&amp;:origin=viz_share_link" target="_blank">here</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>If you have any questions, reach out to us on Twitter (<a rel="noreferrer noopener" href="https://twitter.com/ProfDrKSchulte" target="_blank">@ProfDrKSchulte</a> &amp; <a rel="noreferrer noopener" href="https://twitter.com/rosariogaunag" target="_blank">@rosariogaunag</a>)!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><em>Rosario &amp; Klaus</em></p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

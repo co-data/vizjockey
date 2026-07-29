@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curvy Reference Bands in a Scatter Plot · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">October 29, 2019 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Curvy Reference Bands in a Scatter Plot</h1>
+    <div class="post-cats"><span class="cat-tag">Chart Types</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>For this month's #sportsvizsunday challenge I created this scatter plot on shot efficiency, goals, and shots on goals of NHL's TOP 25 all-time points leaders.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div class="tableauPlaceholder" id="viz1572357075678" style="position: relative"><noscript><a href="#"><img alt=" " src="https://public.tableau.com/static/images/Wh/WhereEspositoGretzkyRecchiStandOut/WhereEspositoGretzkyRecchiStandOut/1_rss.png" style="border: none"></a></noscript><object class="tableauViz" style="display:none;"><param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F"> <param name="embed_code_version" value="3"> <param name="site_root" value=""><param name="name" value="WhereEspositoGretzkyRecchiStandOut/WhereEspositoGretzkyRecchiStandOut"><param name="tabs" value="no"><param name="toolbar" value="yes"><param name="static_image" value="https://public.tableau.com/static/images/Wh/WhereEspositoGretzkyRecchiStandOut/WhereEspositoGretzkyRecchiStandOut/1.png"> <param name="animate_transition" value="yes"><param name="display_static_image" value="yes"><param name="display_spinner" value="yes"><param name="display_overlay" value="yes"><param name="display_count" value="yes"></object></div>                <script type="text/javascript">                    var divElement = document.getElementById('viz1572357075678');                    var vizElement = divElement.getElementsByTagName('object')[0];                    if ( divElement.offsetWidth > 800 ) { vizElement.style.width='920px';vizElement.style.height='1012px';} else if ( divElement.offsetWidth > 500 ) { vizElement.style.width='920px';vizElement.style.height='1012px';} else { vizElement.style.width='100%';vizElement.style.height='1277px';}                     var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>
+<!-- /wp:html -->
+
+<!-- wp:more -->
+<!--more-->
+<!-- /wp:more -->
+
+<!-- wp:paragraph -->
+<p>Key elements here are the reference bands<strong> indicating goals shot </strong>by a player in a season as the product of shots on goal (x-axis) and shot efficiency (y-axis). These reference bands add a fourth dimension to the scatter plot beside the two axes and the size of the bubbles, visualizing games played in the corresponding season. A nice technique to add context to your visualization.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I've blogged about <a rel="noreferrer noopener" aria-label="reference bands in scatter plots (opens in a new tab)" href="https://vizjockey.wpcomstaging.com/2018/07/26/scatter-plots-reference-lines-bands/" target="_blank">reference bands in scatter plots</a> (first created in Tableau by Rody Zachovic) before, but without describing the steps to create the reference band data and to implement the bands in the view step-by-step.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Creating the Band Data</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I created the data in Excel. Feel free to download the file I'm going to describe in the next paragraphs here.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:file {"id":1927,"href":"https://vizjockey.wpcomstaging.com/wp-content/uploads/2019/10/data_curvy_referencebands.xlsx"} -->
+<div class="wp-block-file"><a href="https://vizjockey.wpcomstaging.com/wp-content/uploads/2019/10/data_curvy_referencebands.xlsx">Data curvy Reference Bands</a><a href="https://vizjockey.wpcomstaging.com/wp-content/uploads/2019/10/data_curvy_referencebands.xlsx" class="wp-block-file__button" download>Download</a></div>
+<!-- /wp:file -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Create Line Data</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The lines I want to draw represent the results of a&nbsp;<em>multiplication</em>&nbsp;of <strong>shot efficiency</strong>&nbsp;and&nbsp;<strong>shots on goal</strong>. Therefore, I took one of my dimensions (shots on goal), set the number of goals (19, 20, ... , 100), and calculated the shot efficiency as the dependent variable.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1912} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__bands-2019-10-29-15-07-25.jpg" alt="" class="wp-image-1912"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Create Bands Data</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>To create my bands data, I copied the line data in a first step.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1913} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__bands-2019-10-29-15-10-11.jpg" alt="" class="wp-image-1913"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>For the copied data, I then deleted the last line (Goal = 100).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1914} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__bands-2019-10-29-15-11-54.jpg" alt="" class="wp-image-1914"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Next steps are to sort the copied data by goals and PointOrder in descending order...</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1915} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__bands-2019-10-29-15-13-31.jpg" alt="" class="wp-image-1915"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>...and to calculate the new PointOrder in the copied data.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1916} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__bands-2019-10-29-15-15-12.jpg" alt="" class="wp-image-1916"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>This data creates bands for goal ranges from 10-20, 20-30, ... , 90-100. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Furthermore, I had to add the coordinates to complete the first "band" from 0-10 goals manually.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1917} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__bands-2019-10-29-15-17-30.jpg" alt="" class="wp-image-1917"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>In the last step, I brought everything together, the original line data, the adjusted copy of this line data and my three records to complete the first band.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Implementing the Bands in the View</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Creating the bands in Tableau was quite easy using my four columns from the dataset we've just created.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1919} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Tableau-Where-Esposito-Gretzky-Recchi-Stand-Out-from-PUBLIC.TABLEAU.COM-DEFAULT-2019-10-29-15-22-54.jpg" alt="" class="wp-image-1919"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>To implement the bands into my scatter plot, I first created an image.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1920} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Tableau-Where-Esposito-Gretzky-Recchi-Stand-Out-from-PUBLIC.TABLEAU.COM-DEFAULT-2019-10-29-15-24-36.jpg" alt="" class="wp-image-1920"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I then leveraged this image as a background image in my scatter plot.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1922} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Edit-Background-Image-2019-10-29-15-26-56.jpg" alt="" class="wp-image-1922"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Make sure to fix the axes at the same values in both your visualizations, the bands viz and the scatter plot itself.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>That's it! </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I hope you enjoyed reading. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Klaus</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

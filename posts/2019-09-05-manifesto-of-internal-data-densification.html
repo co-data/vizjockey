@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manifesto of Internal Data Densification · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">September 05, 2019 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Manifesto of Internal Data Densification</h1>
+    <div class="post-cats"><span class="cat-tag">Collaborations</span><span class="cat-tag">Reflection</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p><em>by Klaus Schulte &amp; Rosario Gauna</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Data Densification - you will have already come across this topic, when you have gone beyond 'Show Me' in Tableau:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li>You've added curvy aspects to your designs with curved lines or polygons,</li><li>you've created radial bar charts, or</li><li>you've created other visualizations, where the original data was simply not enough, to let your design idea come to life.</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:more -->
+<!--more-->
+<!-- /wp:more -->
+
+<!-- wp:paragraph -->
+<p>For all these mentioned and unmentioned use cases, you have used <strong>Data Densification</strong> to enrich the original data by adding extra points.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>1. Data Densification</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>There are a lot of good blogs around describing the techniques that can be used for Data Densification. We can highly recommend for example Ken Flerlage's video "<a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=c6wO75QWzl8" target="_blank">An Introduction to Data Densification</a>" as part of the #ThinkDataTuesday campaign by Tableau and the accompanied <a rel="noopener noreferrer" href="https://www.kenflerlage.com/2019/05/intro-to-data-densification.html" target="_blank">blogpost</a>. Tableau greats like <a rel="noreferrer noopener" href="https://twitter.com/HighVizAbility" target="_blank">Jeffrey Shaffer</a>, <a rel="noreferrer noopener" href="https://twitter.com/jonathandrummey" target="_blank">Jonathan Drummey</a>, and <a rel="noreferrer noopener" aria-label="Joe Mako (opens in a new tab)" href="https://twitter.com/joemako" target="_blank">Joe Mako</a> have also talked and written about the topic.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>About Data Densification</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>In Ludovic Tavernier's and my (Klaus) session <a rel="noopener noreferrer" href="https://www.youtube.com/watch?v=PYSPAXKSUb0" target="_blank">Surprise Me - Creating Advanced and Unique Charts in Tableau</a> at Tableau Conference Europe in Berlin earlier this year, Ludovic explained the concept of Data Densification with this slide:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":867} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__08__datadens.png" alt="datadens.png" class="wp-image-867"/><figcaption>Data Densification techniques</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>When do we need Data Densification?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul><li>Let's assume, the original data had only one record.</li><li>Now you have your design idea to visualize the data coming from this record as a rectangle. You cannot draw a rectangle with only one point, you need four points.</li><li>When you want to draw a curve, you need even more than four points, for a sigmoid curve some authors recommend for example 49 points. For shorter or longer curves, you may need less or more than 49 points.</li><li>So, for both design ideas, you have to<strong> add extra points</strong>.</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3} -->
+<h3>How can we add extra points?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul><li>There are two techniques to add extra points, for both techniques, a set of records has to be created outside Tableau in a so-called <strong>model dataset</strong>.</li><li>The first technique uses <strong>pre-densified data</strong> in the model dataset. That means, the model dataset includes as many rows as needed for your design (e. g. four rows for a rectangle or 49(ish) rows for a curve).</li><li>The second technique uses <strong>bins to artificially densify</strong> the data. To create the bins in Tableau at a later stage, it needs only two rows to define the range in the model dataset, wherein the bins will be calculated (e. g. 1 &amp; 4 for the rectangle and 1 &amp; 49 for the curve) later.</li><li>For both techniques, the <strong>Cartesian product</strong> has to be built using a common link or a join calculation.</li><li>That means we have <strong>multiple copies</strong> of the data for the first technique (e. g. 49 copies for curvy designs). For the range &amp; bins-technique the <strong>data has doubled</strong>.</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3} -->
+<h3>In a Nutshell</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Both techniques perform Data Densification on <strong>row level</strong>. The main advantage is that you could drill down to row level in your visualization and the design would still work. The biggest <strong>disadvantage</strong> is, obviously, that you have to duplicate your data. When you already have a ton of data, you probably don't want to do this.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><span style="color: #000000"><em>But: Do we really have to? Let's try something different...</em></span></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>2. Internal Data Densification</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The common techniques of Data Densification allow users to drill down to <strong>row level</strong>. There are for sure use cases, when you visualize row level data, for example when the data is pre-aggregated. We have seen this for example in many #makeovermonday datasets.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>But in many, if not even in most (real world) visualizations, we visualize <strong>aggregations</strong>, often based on transactional data, like&nbsp;practiced many times with Tableau Superstore.&nbsp;And this is the key to a technique, that we have named <strong>Internal Data Densification</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>About Internal Data Densification</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>While Data Densification densifies and multiplies the data by a factor <strong>n</strong> using a model dataset, Internal Data Densification creates a <strong>densificator</strong> from&nbsp;<strong>the original data</strong> and splits up the data into <strong>n</strong> partitions (these partitions do not necessarily have the same number of records). E. g. for n=2 we would double the data with Data Densification and build two (smaller) partitions with Internal Data Densification.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This can be done based on any dimension or measure in the original data, that has at least two distinct (for doubling the data) members, and that's why this technique only works for <strong>aggregations</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This is <strong>important</strong>: Internal Data Densification is based on the assumption, that you always have enough members for the desired number of "copies" in your densification dimension for the <strong>level of detail in your view</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Let's come back to this assumption after introducing the <strong>techniques</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>How can we add "extra" points?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:image {"align":"center","id":1108} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/vizjockey.com__wp-content__uploads__2019__09__idd_neu.png" alt="" class="wp-image-1108"/><figcaption>Internal Data Densification techniques</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:list -->
+<ul><li>Use <strong>IF- or CASE-Statements</strong> for qualitative dimensions like names or geographical data.</li><li>Use <strong>Modulus</strong> for date dimensions like minutes, hours, days, weeks, or months and for any integer dimension or measure. <em>(With the ASCII-function you can translate every name into an integer to be able to use Modulus as well.)</em></li><li>With Data Densification, each copy of the data is identical. Therefore, you can for example sum up averages. You can't do this with Internal Data Densification. To get back the aggregation we've split up into our different partitions, we can use<strong> LODs. </strong>We come back to this later when we will show some use cases for this technique.</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Let's give an example with Tableau Superstore data and try to "<strong>double</strong>" the data with Internal Data Densification. The visualization we have in mind is to show <strong>category sales 2018 by month</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><span style="text-decoration: underline"><strong>EXAMPLE 1</strong></span></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Using [Region] as densificator with an IF-Statement:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">[Region_Dens] = IF [Region]="West" THEN 1 ELSE 2 END</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:paragraph -->
+<p>Creating a view with MONTH(OrderDate) on columns, Category on rows and COUNTD(Region_dens) on label shows us, whether this densificator is valid:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":874} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__08__Tableau-Inverted-Data-Densification-2019-08-24-13-54-17.jpg" alt="Tableau - Inverted Data Densification 2019-08-24 13-54-17" class="wp-image-874"/><figcaption>Densificability Check</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Yes, we have two distinct values (1, and 2) in each period for each category.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Would it also work for Sub-Category?</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":875} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__08__Tableau-Inverted-Data-Densification-2019-08-24-13-56-08.jpg" alt="Tableau - Inverted Data Densification 2019-08-24 13-56-08.jpg" class="wp-image-875"/><figcaption>Densificability Check</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>No, we have periods with only one value (e. g. region West <em>or</em> one of the other regions) and some periods without any sales.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><span style="text-decoration: underline"><strong>EXAMPLE 2</strong></span></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Using [Order Date] as densificator with Modulus:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">[OrderDate_Dens] = DATEPART('day',[Order Date]) % 2</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:paragraph -->
+<p>Modulus calculates a <strong>remainder</strong>. In this case, the formula above is calculating a "0" for even days (e. g. 8 = <strong>2</strong> x 4, remainder = <span style="text-decoration: underline"><strong>0</strong></span>) and a "1" for odd days (e. g. 7 = <strong>2</strong> x 3, remainder = <span style="text-decoration: underline"><strong>1</strong></span>).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>You can use Modulus with any other dividend to define your densificator.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1052,"width":504,"height":481} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__09__modulus.png" alt="" class="wp-image-1052" width="504" height="481"/><figcaption>Example Modulus</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>When we look again at&nbsp;MONTH(OrderDate) on columns, category on rows and COUNTD(OrderDate_dens) on label, we can see that [OrderDate_Dens] is also a valid densificator.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":877} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__08__Tableau-Inverted-Data-Densification-2019-08-24-14-03-51.jpg" alt="Tableau - Inverted Data Densification 2019-08-24 14-03-51" class="wp-image-877"/><figcaption>Densificability Check</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p><span style="text-decoration: underline"><strong>EXAMPLE 3</strong></span></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>What if we needed <strong>four copies</strong> of the data? We can again use [Order Date] as our densificator:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">[OrderDate_Dens_4x] = STR(DATEPART('day',[Order Date]) % 2)+"-" +STR(DATEPART('week',[Order Date]) % 2)</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:paragraph -->
+<p>This formula is combining a "0" for even and a "1" for odd <strong>days</strong> with a "0" for even and a "1" for odd <strong>weeks</strong> and is giving us four possible combinations (0-0,0-1,1-0,1-1).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Is it valid? Yes, it is!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":878} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__08__Tableau-Inverted-Data-Densification-2019-08-24-14-11-51.jpg" alt="Tableau - Inverted Data Densification 2019-08-24 14-11-51" class="wp-image-878"/><figcaption>Densificability Check</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p><span style="text-decoration: underline"><strong>EXAMPLE 4</strong></span></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For the visualization we have in mind here (<strong>category sales 2018 by month</strong>) the number of "copies" you can create with this data is limited. We managed to create 10 copies by combining two densificators, but not more.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Superstore is not the perfect dataset for this technique. Perfect would be for example production data, where we <strong>have logs that come in regularly</strong> like every minute or every 10 seconds or something like that.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Trying modulus with data from my (Klaus) solar power plant (where the data comes in every 5 minutes), we managed to put together 3,456 valid combinations within minutes using modulus with days, hours and minutes on MONTH(Time)- and "Dimension"-level.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":887} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__08__Tableau-Book4-2019-08-26-13-43-26.jpg" alt="Tableau - Book4 2019-08-26 13-43-26" class="wp-image-887"/><figcaption>Granular data</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:image {"align":"center","id":886} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__08__Tableau-Book4-2019-08-26-13-42-21.jpg" alt="Tableau - Book4 2019-08-26 13-42-21" class="wp-image-886"/><figcaption>Densificability Check</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Enough "copies" to draw some nice curves 😎.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>In a Nutshell</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul><li>Internal Data Densification&nbsp;<strong>creates a densificator from the original data</strong>. This can be done based on any dimension or measure in the original data, that has at least two distinct members.</li><li>The technique performs Data Densification on&nbsp;<strong>aggregation level</strong>.</li><li>In order to use the technique, it must always be&nbsp;<strong>ensured that there are enough members for the desired number of "copies"&nbsp;</strong>in the densification dimension. Therefore, we highly recommend <strong>densificability checks</strong> (<em>this term was made up by Ken Flerlage</em>).</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Ok, let's head over to some use cases to demonstrate the capabilities of this technique. And these are massive!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>3. Use Cases</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Curved Line Charts</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>For our first use case, we want to create <strong>a Sigmoid-Style Line Chart</strong>. You&nbsp;can of course argue the purpose of such a chart - but hey, this is just to demonstrate the capabilities of Internal Data Densification.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":900} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__08__Tableau-Book2-2019-08-26-20-31-41.jpg" alt="Tableau - Book2 2019-08-26 20-31-41.jpg" class="wp-image-900"/><figcaption>A curvy line chart</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>To create this, we are leveraging Internal Data Densification in combination with range &amp; bins-technique. To do this, we need one extra "copy" of our data.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":4} -->
+<h4>i. Defining the Densificator</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>We want to show <strong>category profits for all years.</strong> Let's check first if there is a valid densificator and try again Modulus with day of Order Date:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">[Densificator] = DATEPART('day',[Order Date]) % 2</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:image {"align":"center","id":901} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__08__Tableau-Book2-2019-08-26-20-38-52.jpg" alt="Tableau - Book2 2019-08-26 20-38-52" class="wp-image-901"/><figcaption>Densificability Check</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Yes, we have a valid densificator!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":4} -->
+<h4>ii. Setting the Range</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>For the range &amp; bins-technique we have to set the range of 49 first.&nbsp;This is the number of points we want to use for our sigmoid-style curve. We call this calculated field&nbsp;<strong>path</strong>...</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">[Path] = [Densificator] * 48</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:paragraph -->
+<p>...and this gives us either a 0 or a 48. When we now create a bin and set the bin size to 1, we should get our 49 points.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":903} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__08__Edit-Bins-Path-2019-08-26-21-08-28.jpg" alt="Edit Bins [Path] 2019-08-26 21-08-28" class="wp-image-903"/><figcaption>Artificial densification with bins</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Let's check: Yes, 49 marks (you have to select "Show missing values" to get this)!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":904} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__08__Tableau-Book2-2019-08-26-21-11-39.jpg" alt="Tableau - Book2 2019-08-26 21-11-39" class="wp-image-904"/><figcaption>Range &amp; Bins-Technique</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":4} -->
+<h4>iii. Defining the Measure</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>We have split up our data into two parts, therefore we have to redefine our Profit using a LOD:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">[Profit LOD] = { FIXED MONTH([Order Date]),[Category]:SUM([Profit])}</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:paragraph -->
+<p>We want to select YEAR(Order Date) as a filter at a later point. Make sure to set the filter as a context filter, otherwise you would have to add YEAR(Order Date) to this Fixed-LOD.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>You can now use [Path] and [Profit LOD] and follow for example <a rel="noreferrer noopener" aria-label="this blog (opens in a new tab)" href="https://tableaumagic.com/sigmoid-area-charts-in-tableau/" target="_blank">this blog</a> by Toan Hoang to create curvy line charts.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Check out the curvy lines using this technique on <a rel="noreferrer noopener" aria-label="Tableau Public (opens in a new tab)" href="https://public.tableau.com/views/CurvyLineswithInternalDataDensification/CurvyLinesInternalDataDensification?:embed=y&amp;:display_count=yes&amp;publish=yes&amp;:origin=viz_share_link" target="_blank">Tableau Public</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Radial Bar Charts</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>In this exercise, I (Rosario) used the technique to create a radial chart with <strong>weekly sales in 2018</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1055,"width":485,"height":483} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__09__radial.png" alt="" class="wp-image-1055" width="485" height="483"/><figcaption>Radial Bar Chart</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":4} -->
+<h4>i. Defining the Densificator</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>In this viz, we want to show <strong>weekly sales</strong> and two data points are required per week. Let’s again check first if there is a valid densificator and try Modulus, but now with the <strong>ASCII value</strong> of the first character of the Product Name field:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">[Densificator] ﻿=&nbsp;ASCII([Product Name]) % 2</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:image {"align":"center","id":1103,"width":493,"height":392} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__09__check1new.png" alt="" class="wp-image-1103" width="493" height="392"/><figcaption>Densificability Check</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Yes, we get a valid densificator.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":4} -->
+<h4>ii. Defining the Measure</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>We have split up our data into&nbsp;<strong>two partitions</strong>, therefore we have to redefine our weekly sales with the following LOD:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">[Weekly Sales] = ﻿{FIXED [Week]:&nbsp;SUM([Sales])}</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:paragraph -->
+<p>In this exercise, using the technique allows each of the partitions to use different values for the radius:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">[Radius] = 
+0.15+(ATTR([Data_Dens]) * (sum(﻿[Weekly Sales] / {FIXED: MAX([Weekly Sales])}))</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:paragraph -->
+<p>Resulting in:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li>When densificator equal 0: [Radius] = 0.15</li><li>When densificator equal 1: [Radius] = 0.15 + (﻿sum([Weekly Sales] / {FIXED: MAX([Weekly Sales])}))</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Play with the interactive version or download the workbook&nbsp;<a rel="noreferrer noopener" aria-label="here (opens in a new tab)" href="https://public.tableau.com/profile/rgauna#!/vizhome/RadialChartWeeklySales/DRadialChart" target="_blank">here</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Enriched Line Charts</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Just a few weeks ago, I (Klaus) wrote about <a href="https://vizjockey.wpcomstaging.com/2019/07/31/encoding-change-in-tableau-line-charts/" target="_blank" rel="noopener noreferrer">how to encode change in line charts</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":803} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__07__10-1.jpg" alt="10" class="wp-image-803"/><figcaption>Visualizing change between two marks</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The <a rel="noreferrer noopener" aria-label="blogpost (opens in a new tab)" href="https://vizjockey.wpcomstaging.com/2019/07/31/encoding-change-in-tableau-line-charts/" target="_blank">blogpost</a> describes how the data was tripled to achieve this. Again, let's try it with Internal Data Densification.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":4} -->
+<h4>i. Defining the Densificator</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>In this viz, we want to show <strong>category sales for all years.</strong> Let's check first if there is a valid densificator and try again Modulus with day of Order Date:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1110} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__09__idd_neu3.jpg" alt="" class="wp-image-1110"/><figcaption>Densificability Check</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>No, we have some months with only two distinct remainders and therefore the densificator<strong> isn't valid</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>What about this:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">[Densificator] = int(Sales) % 3</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:image {"id":1111} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__09__idd_neu4.jpg" alt="" class="wp-image-1111"/><figcaption>Densificability Check</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Yes, with Modulus of integer Sales, we get a valid one.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":4} -->
+<h4>ii. Defining the Measure</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>We have split up our data into three partitions, therefore we have to redefine our Sales with the following LOD:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">[Sales LOD] = { FIXED YEAR([Order Date]), MONTH([Order Date]),               [Catego<span style="background: var(--color-neutral-0); color: var(--color-text)">ry]: SUM([Sales])}</span></pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:paragraph -->
+<p>Here, we've included YEAR(Order Date) in our LOD and can take year and category just as a dimension filter.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The rest is just finding and replacing both the old densificator ("Table Name") and the old measure (Sales) with our new ones. That's it!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>You can find and download the updated workbook on <a href="https://public.tableau.com/profile/klaus.schulte#!/vizhome/EncodingChangeinLineCharts/EncodingChangeinLineCharts" target="_blank" rel="noreferrer noopener" aria-label="Tableau Public (opens in a new tab)">Tableau Public</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Stock Portfolio</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>In this exercise, I (Rosario) used the technique to <strong>avoid pivoting</strong>&nbsp;data with three measures (Low, High and Price) contained in each daily record by stock. Thus, I&nbsp;could simplify the&nbsp;necessary&nbsp;calculations.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1063} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__09__stock.png" alt="" class="wp-image-1063"/><figcaption>Stock Portfolio - #WorkoutWednesday 45/2017</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The challenge in question was launched by the unique and incredible <a rel="noreferrer noopener" aria-label="Andy Kriebel (opens in a new tab)" href="https://twitter.com/VizWizBI" target="_blank">Andy Kriebel</a> and corresponds to the <a href="http://www.vizwiz.com/2017/11/stock-portfolio.html" target="_blank" rel="noreferrer noopener" aria-label="45th week (opens in a new tab)">45th week</a> of 2017 of #WorkoutWednesday. In that week, he challenged us to build a beautiful display style of a portfolio of stocks, an idea originally coming from <a rel="noreferrer noopener" aria-label="Jeffrey Shaffer (opens in a new tab)" href="https://twitter.com/HighVizAbility" target="_blank">Jeffrey Shaffer</a>. This exercise was the first time where I experienced the benefits of using the Internal Data Densification technique. Below I share a summary of the main steps of the solution, applying the technique as I use it today.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":4} -->
+<h4>i. Defining the Densificator</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>In this viz, we want to show the&nbsp;<strong>52-week low</strong> and the&nbsp;<strong>52-week high</strong> of a stock in the last year and the&nbsp;<strong>current price</strong>. Three data points are required per Stock (or Symbol). Let’s again check first if there is a valid densificator:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">[Marks_Dens] = 
+﻿CASE DATEPART(‘day’, [Date]) % 3
+WHEN 0 THEN “Low”
+WHEN 1 THEN “High”
+WHEN 2 THEN “Close”
+END</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:image {"align":"center","id":1104,"width":315,"height":311} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__09__check2new.png" alt="" class="wp-image-1104" width="315" height="311"/><figcaption>Densificability Check</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Yes, we get a valid densificator.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":4} -->
+<h4>ii. Defining the Measures</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>We have split up our data into&nbsp;<strong>three partitions</strong>, therefore&nbsp;we&nbsp;get the value of the minimum&nbsp;price&nbsp;and the maximum price per stock in the last year and the current price per stock (the stock, in the table is identified with the name of Symbol) with the following LOD calculations:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">[﻿52-Week Low] = ﻿ ﻿{FIXED [Symbol] : MIN([High])}</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">[﻿52-Week High] = ﻿{FIXED [Symbol] : MAX([High])}</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">﻿[﻿Price] = ﻿{FIXED [Symbol]:&nbsp;SUM(IIF([Date] = {FIXED: MAX([Date])}, [Close], NULL))}</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:paragraph -->
+<p>Subsequently, for each of the three possible densifier values, associate a value within the x-axis.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">﻿﻿[﻿﻿Mark Axis Value] =&nbsp;﻿
+﻿﻿﻿CASE [Marks_Dens]
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN "Low" THEN0.004
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN "High" THEN0.996
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN "Close" THEN
+&nbsp;&nbsp;&nbsp;&nbsp;([Price]&nbsp;-[52-Week Low])&nbsp;&nbsp;/
+&nbsp;&nbsp;&nbsp;&nbsp;([52-Week High]&nbsp;-[52-Week Low])
+END</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:paragraph -->
+<p>Finally, for each of the three possible densifier values, associate a measure with the label you wish to display.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">﻿[﻿﻿Mark Label Value] =&nbsp;﻿﻿
+CASE [Marks_Dens]
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN "Low" THEN [52-Week Low]
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN "High" THEN [52-Week High]
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN "Close" THEN NULL
+END</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:image {"align":"center","id":1105} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__09__check3new.png" alt="" class="wp-image-1105"/><figcaption>Formula Results</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>In this exercise, using the technique allows us to show for each of the stocks three marks (thanks to densification) and also for each of the marks to use <strong>independent measure values</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The updated version of the viz can be found&nbsp;<a href="https://public.tableau.com/profile/rgauna#!/vizhome/StockPortafolio_/D_StockDD" target="_blank" rel="noreferrer noopener" aria-label="here (opens in a new tab)">here</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>4. Summary</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>We both think, that <strong>Internal Data Densification</strong> is a very powerful technique, that allows you to create any chart in Tableau that would normally require the addition of extra points. We've shown four use cases but could have added many more. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Internal Data Densification can be used only under certain <strong>assumptions</strong>. Like described in our use cases, there has to be a <strong>valid densificator</strong>. Furthermore, it <strong>works only on aggregation level</strong> and best with large and granular data sets. Therefore, it is a nice addition to the existing Data Densification techniques, because these data sets are the cases, where Data Densification would 'hurt' the most. As mentioned before: when you already have tons of data, you don't want to multiply it. For small or/and pre-aggregated data sets, you won't have a problem to multiply your data. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>That means, you have to <strong>know your data</strong>! We don't recommend using this technique with live data, where you cannot be sure about what data comes in. Use it with completed/closed data sets or in cases, where you have full control over extract refreshes. <strong>Make sure that your densificator will work in ANY case!</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>That said we hope you enjoyed reading. Please use this technique and share your use cases with us on Twitter (<a rel="noreferrer noopener" aria-label="@ProfDrKSchulte (opens in a new tab)" href="https://twitter.com/ProfDrKSchulte" target="_blank">@ProfDrKSchulte</a> and <a rel="noreferrer noopener" aria-label="@rosariogaunag (opens in a new tab)" href="https://twitter.com/rosariogaunag" target="_blank">@rosariogaunag</a>) or in the comments below.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Thanks for feedback along the way to Jeffery Shaffer, Ken Flerlage and Ludovic Tavernier.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><em>Rosario &amp; Klaus</em></p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

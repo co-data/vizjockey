@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drill-Down and Drill-Up without SPLIT and FINDNTH · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">August 08, 2020 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Drill-Down and Drill-Up without SPLIT and FINDNTH</h1>
+    <div class="post-cats"><span class="cat-tag">Business</span><span class="cat-tag">Drill-Down</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>Drill-Down and Drill-Up without SPLIT and FINDNTH. — This post is an addition to previous posts on this blog and on Rosario Gauna's blog.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li>Rosario introduced the general technique in this <a href="https://rosariogaunag.wordpress.com/2020/02/27/drill-down-with-left-menu-drill-up-with-top-menu/" target="_blank" rel="noreferrer noopener">post</a>.</li><li>Rosario and I leverage the technique in our piece on <a href="https://vizjockey.wpcomstaging.com/2020/04/15/exploration-dashboards-with-multiple-drill-downs-in-tableau/">Exploration Dashboards with Multiple Drill-Downs</a>.</li><li>Together with Robert Crocker, we've also presented a <a href="https://vizjockey.wpcomstaging.com/2020/05/05/drill-down-up-pls-in-tableau/">use case in the context of P&amp;Ls</a>.</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:more -->
+<!--more-->
+<!-- /wp:more -->
+
+<!-- wp:paragraph -->
+<p>In the meantime it turned out, that not all of the functions used in Rosario's initial blog are supported for every available data connection in Tableau. I personally came across an issue with SAP HANA live connections, where SPLIT and FINDNTH are not supported. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This post will adjust the formulas for these use cases.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Step 1: Create Parameters</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>This step is unchanged to the original post. Create two parameters "Level" and "Path".</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table><tbody><tr><td><strong>PARAMETER</strong></td><td><strong>TYPE</strong></td><td><strong>CURRENT VALUE</strong></td><td><strong>ALLOWABLE VALUES</strong></td></tr><tr><td>Level</td><td>Integer</td><td>0</td><td>All</td></tr><tr><td>Path</td><td>String</td><td>Overall</td><td>All</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:heading -->
+<h2>Step 2: Definitions for Drill-Down</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Drawing on Rosario's example, we take Superstore to create a hierarchy of four levels, with a fifth level to return to the first level.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Therefore we need:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table><tbody><tr><td><strong>DD Level</strong></td><td>IIF([Level] = 4, 0, [Level] + 1)</td></tr><tr><td><strong>DD Label</strong></td><td>CASE [Level]<br>WHEN 0 THEN [Region]<br>WHEN 1 THEN [State]<br>WHEN 2 THEN [City]<br>WHEN 3 THEN str([Postal Code])<br>WHEN 4 THEN “Top”<br>END</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>Convert the “<strong>DD Level</strong>” field to a <strong>dimension</strong> with a right click or just drag it to dimensions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>DD Path is the dimension, that will feed the Path parameter. I will add the current "Level" to the delimiter. I also recommend to use a uncommon string as delimiter to not run into problems at a later stage.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table><tbody><tr><td><strong>DD Path</strong></td><td>IIF([Level] = 4, “Top”, [Path] + “|”+str([Level]) + [DD Label])</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>According to the addition of the Level in die DD Path field, we have to add this information to the DD Filter field.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table><tbody><tr><td><strong>DD Filter</strong></td><td>CONTAINS("Top|0" + [Region] + "|1" + [State] + "|2" + [City] + "|3" + STR([Postal Code]), [Path])</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:heading -->
+<h2>Step 3: Definitions for Drill-Up</h2>
+<!-- /wp:heading -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table><tbody><tr><td><strong>DU Level</strong></td><td>INT([Order Date]) % 5</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>Convert “<strong>DU Level</strong>” to a <strong>dimension</strong> with a right click or just drag it to dimensions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The formula described here calculates the residual of dividing the numerical value of the date of the “Order Date” field by 5, giving possible values ​​as numbers between 0 and 4. That is, we are arbitrarily grouping the days into five groups (0, 1, 2, 3, 4), one for each required value for the new dimension or menu options required.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This technique is known as <a href="https://vizjockey.wpcomstaging.com/2019/09/05/manifesto-of-internal-data-densification/">Internal Data Densification</a>. Make sure to check, whether the selected field from the data (here based on Order Date) gives back a valid new dimension with the required number of members.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table><tbody><tr><td><strong>DU Path</strong></td><td>IIF([DU Level]=[Level], [Path], LEFT([Path],FIND([Path],"|"+STR([DU Level]))-1))</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>DU Path takes the relevant part from the Path parameter using <strong>LEFT</strong> and <strong>FIND</strong> functions and the combination of delimiter and pervious DU Level.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table><tbody><tr><td><strong>DU Label</strong></td><td>IIF([DU Level] = 0, "TOP", RIGHT([DU Path],LEN([DU Path])-FIND([DU Path],"|"+STR([DU Level]-1))-1))</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>DU Label also takes the relevant part from the Path parameter using <strong>RIGHT</strong>, <strong>LEN</strong> and <strong>FIND</strong> functions and the combination of delimiter and pervious DU Level. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table><tbody><tr><td><strong>DU Filter</strong></td><td>[DU Level] &lt;= [Level]</td></tr><tr><td><strong>DU Color</strong></td><td>[DU Level] = [Level]</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:heading -->
+<h2>Step 4: Putting together the dashboards</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The steps to put together the views and to set the parameter actions are unchanged. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>You can find them in Rosarios initial post or in this workbook on <a href="https://public.tableau.com/profile/klaus.schulte#!/vizhome/Drill-DownandDrill-UpwithoutSPLITandFINDNTH/Drill-DownandDrill-UpwithoutSPLITandFINDNTH?publish=yes" target="_blank" rel="noreferrer noopener">Tableau Public</a>:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div class='tableauPlaceholder' id='viz1596878173186' style='position: relative'><noscript><a href='#'><img alt=' ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Dr&#47;Drill-DownandDrill-UpwithoutSPLITandFINDNTH&#47;Drill-DownandDrill-UpwithoutSPLITandFINDNTH&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='Drill-DownandDrill-UpwithoutSPLITandFINDNTH&#47;Drill-DownandDrill-UpwithoutSPLITandFINDNTH' /><param name='tabs' value='no' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Dr&#47;Drill-DownandDrill-UpwithoutSPLITandFINDNTH&#47;Drill-DownandDrill-UpwithoutSPLITandFINDNTH&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='de' /><param name='filter' value='publish=yes' /></object></div>                <script type='text/javascript'>                    var divElement = document.getElementById('viz1596878173186');                    var vizElement = divElement.getElementsByTagName('object')[0];                    if ( divElement.offsetWidth > 800 ) { vizElement.style.width='800px';vizElement.style.height='627px';} else if ( divElement.offsetWidth > 500 ) { vizElement.style.width='800px';vizElement.style.height='627px';} else { vizElement.style.width='100%';vizElement.style.height='827px';}                     var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>
+<!-- /wp:html -->
+
+<!-- wp:paragraph -->
+<p>Thanks for reading — I hope you find good use cases to drill-down and drill-up without SPLIT and FINDNTH!</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

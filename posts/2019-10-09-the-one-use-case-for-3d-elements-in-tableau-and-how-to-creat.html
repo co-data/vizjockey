@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The One Use Case for 3D Elements in Tableau (and How to Create Them) · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">October 09, 2019 &nbsp;·&nbsp; vizjockey</div>
+    <h1>The One Use Case for 3D Elements in Tableau (and How to Create Them)</h1>
+    <div class="post-cats"><span class="cat-tag">Fun</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>3D charts are widely regarded as bad practice in the context of visualizing data. 3D adds no additional information. On the contrary, it clutters the viz and often complicates the visual perception of information. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>It can only get worse when you add bananas. 🍌</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:core-embed/twitter {"url":"https://twitter.com/TdeBeus/status/950367540194275328?s=20","type":"rich","providerNameSlug":"twitter","className":""} -->
+<figure class="wp-block-embed-twitter wp-block-embed is-type-rich is-provider-twitter"><div class="wp-block-embed__wrapper">
+https://twitter.com/TdeBeus/status/950367540194275328?s=20
+</div></figure>
+<!-- /wp:core-embed/twitter -->
+
+<!-- wp:more -->
+<!--more-->
+<!-- /wp:more -->
+
+<!-- wp:paragraph -->
+<p>However, you <strong>can</strong> of course create 3D elements in Tableau. But for me, the one and only use case you should actually use them is when you <strong>do not need to display quantitative information</strong> <strong>accurately</strong> and 3D is just a <strong>design element</strong> in your viz.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This is something Samuel Parsons did for example in his stunning <a rel="noreferrer noopener" aria-label="#IronViz feeder (opens in a new tab)" href="https://public.tableau.com/views/SOWINGSEEDSINAMERICAIronViz2019Feeder1/SOWINGSEEDS?:embed=y&amp;:display_count=yes&amp;:origin=viz_share_link" target="_blank">#IronViz feeder Sowing Seeds in America</a> from earlier this year. He created this nice 3D element to connect his map with the bar chart. The quantitative information however is only represented in the bottom part. There is a common base line and the reader can perceive the information accurately. What a beauty, Sam!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1782} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Monosnap-2019-10-08-14-24-13.jpg" alt="" class="wp-image-1782"/><figcaption>Sowing Seeds in America by Samual Parsons</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>For the #BelgiumTUG logo contest I created a 3D bar chart. Again there is no accurate quantitative information I wanted to display here, there are just longer and shorter fries :)</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div class="tableauPlaceholder" id="viz1570471998271" style="position: relative"><noscript><a href="#"><img alt=" " src="https://public.tableau.com/static/images/Be/BelgiumTUGLogo-Sub-CategorySalesFriesChart/BelgiumTUGLogo/1_rss.png" style="border: none"></a></noscript><object class="tableauViz" style="display:none;"><param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F"> <param name="embed_code_version" value="3"> <param name="site_root" value=""><param name="name" value="BelgiumTUGLogo-Sub-CategorySalesFriesChart/BelgiumTUGLogo"><param name="tabs" value="no"><param name="toolbar" value="yes"><param name="static_image" value="https://public.tableau.com/static/images/Be/BelgiumTUGLogo-Sub-CategorySalesFriesChart/BelgiumTUGLogo/1.png"> <param name="animate_transition" value="yes"><param name="display_static_image" value="yes"><param name="display_spinner" value="yes"><param name="display_overlay" value="yes"><param name="display_count" value="yes"><param name="filter" value="publish=yes"></object></div>                <script type="text/javascript">                    var divElement = document.getElementById('viz1570471998271');                    var vizElement = divElement.getElementsByTagName('object')[0];                    vizElement.style.width='800px';vizElement.style.height='827px';                    var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>
+<!-- /wp:html -->
+
+<!-- wp:paragraph -->
+<p>Sure, most of you won't ever feel the need to create a 3D fries chart. Nevertheless, I thought this little project was worth a blog post to describe the steps I went through. Because it is a good example to learn and understand <strong>how to draw in Tableau</strong>. Gaining a deep understanding of how to draw in Tableau will allow you to create anything you want in Tableau. Even 3D elements!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><em>Note: Drawing in Tableau is something Ludovic Tavernier and I talked about in <a rel="noreferrer noopener" aria-label="our session at Tableau Conference Europe (opens in a new tab)" href="https://youtu.be/PYSPAXKSUb0" target="_blank">our session at Tableau Conference Europe</a> and Ivett Kovacs and I will also talk about in our session at Tableau Conference in November.</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<iframe width="560" height="315" src="https://www.youtube.com/embed/PYSPAXKSUb0?start=623" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+<!-- /wp:html -->
+
+<!-- wp:paragraph -->
+<p>Ok, let's start!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>About the Project</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3>The Logo Contest</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Saturday morning, I received a message from Marian Eerens. I had met Marian three days earlier at a meetup of the Netherlands Tableau User Group in Eindhoven and we were talking about the #BelgiumTUG. Marian is a co-leader of this new TUG and, together with her co-leaders, she has launched a logo contest, inviting the Tableau community to create a logo for the TUG.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1759} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Twitter-2019-10-07-21-30-22.jpg" alt="" class="wp-image-1759"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I had made a joke that evening in Eindhoven that I was thinking about creating a fries chart, to pay tribute to the inventors of fries.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Well, such a nice message, I just could not say no!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Inspiration</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>To get some inspiration, I searched the internet for some fries advertising posters and borrowed some of the elements I found. The circle in the middle of my logo symbolizing a plate, the red container (<em>although it looks a little bit McDish</em>) and of course the 3D fries.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1754} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__10__fries-inspiration.png" alt="" class="wp-image-1754"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2>3D Fries Chart</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Proof of concept</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>After creating a first quick chart with Superstore sub-category sales, I knew this could work <em>(Some sub-categories had very small values, I therefore added 100,000 directly in my sales pill.)</em>. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1823} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Tableau-BelgiumTUG-Logo-Sub-Category-Sales-Fries-Chart-from-PUBLIC.TABLEAU.COM-2019-10-09-17-01-25.jpg" alt="" class="wp-image-1823"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>It needed a continuous x-axis to let my fries overlap. I therefore calculated the x-coordinate for each sub-category with a case statement. I could have also used <strong>index()</strong> here, but I wanted to avoid table calculations.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1841} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Dialog-2019-10-09-20-23-32.jpg" alt="" class="wp-image-1841"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Sketching the 3D bar</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>To create my 3D Polygon Fries, I first created a sketch. While my proof of concept was a bar chart, I had only one mark sitting center aligned at the top of my bar (black dot). For a 3D bar I would need eight points (red dots).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1840} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__10__3d-sketch-3.png" alt="" class="wp-image-1840"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>So I had to do some data densification first. I leveraged the internal data densification method here and created two fields IDD1 (for the front and the side of the bar) and IDD2 (for having four points on both 'sides' of the bar):</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">IDD1 = DATEPART('month',[Order Date]) %2</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">IDD2 = 
+CASE YEAR([Order Date])
+ WHEN 2016 THEN 1
+ WHEN 2017 THEN 2
+ WHEN 2018 THEN 3
+ WHEN 2019 THEN 4
+END</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:paragraph -->
+<p>This created 8 valid partitions for each of my 17 sub-categories.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1829} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Tableau-BelgiumTUG-Logo-Sub-Category-Sales-Fries-Chart-from-PUBLIC.TABLEAU.COM-2019-10-09-19-39-19.jpg" alt="" class="wp-image-1829"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I then calculated a fixed LOD to get back my original sales:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">Sales LOD = { FIXED [Sub-Category]:SUM([Sales])}+100000</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:paragraph -->
+<p><em>Never heard of Internal Data Densification? Then check out Rosario Gauna's and my </em><a rel="noreferrer noopener" aria-label="Manifesto of Internal Data Densification (opens in a new tab)" href="https://vizjockey.wpcomstaging.com/2019/09/05/manifesto-of-internal-data-densification/" target="_blank"><em>Manifesto of Internal Data Densification</em></a><em>!</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>The X-Value</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>First, I created a<strong> field 'size'</strong> that gave me out three different widths for my fries based on a parameter 'Size Fries'.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>The size field:</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1765} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__10__Dialog-2019-10-07-22-27-05.jpg" alt="" class="wp-image-1765"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>According to my sketch I was then able to calculate the position of each point (IDD2) on each side of my 3D bar (IDD1) using 'x (Sketch)', 'size', and 'Shadow X'.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1831} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Dialog-2019-10-09-19-57-10.jpg" alt="" class="wp-image-1831"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>The Y-Value</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>For the Y-value I used the Sales LOD field and a parameter 'Shadow Y' and again calculated the position for each of my partitions according to my sketch.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1835} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Dialog-2019-10-09-20-02-29.jpg" alt="" class="wp-image-1835"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Creating the Viz</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Creating the viz was then quite easy and I ended up setting my parameters like this:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1836} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Tableau-BelgiumTUG-Logo-Sub-Category-Sales-Fries-Chart-from-PUBLIC.TABLEAU.COM-2019-10-09-20-04-52.jpg" alt="" class="wp-image-1836"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Different layouts can be achieved easily by changing the parameters:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1838} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Tableau-BelgiumTUG-Logo-Sub-Category-Sales-Fries-Chart-from-PUBLIC.TABLEAU.COM-2019-10-09-20-07-28.jpg" alt="" class="wp-image-1838"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>For the 3D effect, I colored the sides in a slightly darker yellow. I also did this for the bars in the last row.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>That's it!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Wrap Up</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Writing a tutorial to create 3D charts in Tableau might be controversial. So please keep in mind what I said at the beginning of this post: Don't use them when you want to display quantitative information accurately.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For all other use cases take this and add another dimension to your visualizations!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I hope you enjoyed reading and I'm looking very much forward to your comments below. You can also reach out to me on Twitter (<a href="http://twitter.com/profdrkschulte" target="_blank" rel="noreferrer noopener" aria-label="@ProfDrKSchulte (opens in a new tab)">@ProfDrKSchulte</a>).</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

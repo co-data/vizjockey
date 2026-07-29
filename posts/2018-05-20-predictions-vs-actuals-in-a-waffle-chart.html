@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Predictions vs. Actuals in a Waffle Chart · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">May 20, 2018 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Predictions vs. Actuals in a Waffle Chart</h1>
+    <div class="post-cats"><span class="cat-tag">Chart Types</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>For this week's #MakeoverMonday I created a visualization to compare&nbsp;Premier League pre season predictions with reality after 38 rounds:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":215,"linkDestination":"custom"} -->
+<figure class="wp-block-image"><a href="https://t.co/w27Y4Arthy" target="_blank" rel="noopener noreferrer"><img src="../images/wp-content__uploads__2018__05__dashboard-1.png" alt="Dashboard 1.png" class="wp-image-215"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I was inspired by an article in our local newspaper some weeks ago where possible changes at the last matchday in German Bundesliga were visualized this way:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:more -->
+<!--more-->
+<!-- /wp:more -->
+
+<!-- wp:quote {"className":"twitter-tweet"} -->
+<blockquote class="wp-block-quote twitter-tweet"><p dir="ltr" lang="de">I like this viz by muensterlandzeitung. <a href="https://t.co/kl77cQscLD">pic.twitter.com/kl77cQscLD</a></p><p>— Klaus Schulte (@ProfDrKSchulte) <a href="https://twitter.com/ProfDrKSchulte/status/994474661743333376?ref_src=twsrc%5Etfw">10. Mai 2018</a></p></blockquote>
+<!-- /wp:quote -->
+
+<!-- wp:paragraph -->
+<p>I recreated the basic idea of this viz by using a waffle chart.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>If you want to recreate my viz it just needs the following few steps.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>1. Create a waffle</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>To build the waffle I created this data in Excel combining twenty rows ("Zeile") with twenty columns ("Spalte") to get the 400 cells of my matrix.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":218} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__05__waffle-2018-05-20-17-14-41.jpg" alt="waffle 2018-05-20 17-14-41" class="wp-image-218"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Bringing in "Zeile" on rows and "Spalte" on columns, selecting square in the marks card and a little bit of sizing the squares creates this waffle in Tableau.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":220} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__05__tableau-premier-league-predictions-vs-reality-von-public-tableau-com-2018-05-20-17-25-06.jpg" alt="Tableau - Premier League Predictions vs. Reality [von PUBLIC.TABLEAU.COM] 2018-05-20 17-25-06" class="wp-image-220"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p><strong>2. Linking waffle and data</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>After linking my two data sources on "Zeile" and "Actual Finish" I was able to bring in the teams on rows.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:gallery {"ids":[227,228],"columns":3,"linkTo":"attachment"} -->
+<ul class="wp-block-gallery columns-3 is-cropped"><li class="blocks-gallery-item"><figure><img src="../images/wp-content__uploads__2018__05__tableau-premier-league-predictions-vs-reality-von-public-tableau-com-default-2018-05-25-19-42-30-e1527270501520.jpg" alt="" data-id="227" class="wp-image-227"/></figure></li><li class="blocks-gallery-item"><figure><img src="../images/wp-content__uploads__2018__05__beziehungen-2018-05-25-19-43-51.jpg" alt="" data-id="228" class="wp-image-228"/></figure></li></ul>
+<!-- /wp:gallery -->
+
+<!-- wp:image {"id":221} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__05__tableau-premier-league-predictions-vs-reality-von-public-tableau-com-2018-05-20-17-30-00.jpg" alt="Tableau - Premier League Predictions vs. Reality [von PUBLIC.TABLEAU.COM] 2018-05-20 17-30-00" class="wp-image-221"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p><strong>3. Coloring the waffle</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>To color the waffle it just needs two boolean calculations:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>a) [Spalte]=[Zeile] for the actual finish (the diagonal) and</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>b) The difference between actual and predicted finish</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":222} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__05__dialogfeld-2018-05-20-17-38-22.jpg" alt="Dialogfeld 2018-05-20 17-38-22" class="wp-image-222"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":223} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__05__tableau-premier-league-predictions-vs-reality-von-public-tableau-com-2018-05-20-17-42-23.jpg" alt="Tableau - Premier League Predictions vs. Reality [von PUBLIC.TABLEAU.COM] 2018-05-20 17-42-23.jpg" class="wp-image-223"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The rest is just a little bit of formatting.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Et voilá:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":215} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__05__dashboard-1.png" alt="Dashboard 1" class="wp-image-215"/></figure>
+<!-- /wp:image -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

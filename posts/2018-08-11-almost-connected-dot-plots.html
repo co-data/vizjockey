@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Almost Connected Dot Plots · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">August 11, 2018 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Almost Connected Dot Plots</h1>
+    <div class="post-cats"><span class="cat-tag">Chart Types</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>In my most recent visualization on red cards in major European football leagues I used a little design trick that led to an 'almost connected dot plot' (click to see the <a href="https://public.tableau.com/profile/klaus.schulte#!/vizhome/ARedCardisaBadThing/Dashboard2" target="_blank" rel="noopener noreferrer">interactive version</a>).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":320,"linkDestination":"custom"} -->
+<figure class="wp-block-image"><a href="https://public.tableau.com/profile/klaus.schulte#!/vizhome/ARedCardisaBadThing/Dashboard2" target="_blank" rel="noopener noreferrer"><img src="../images/wp-content__uploads__2018__08__tableau-a-red-card-is-a-bad-thing.jpg" alt="Tableau - A Red Card is a Bad Thing" class="wp-image-320"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>My design idea was to create connections that end shortly before the dots. I quite like the result so here comes the how-to if you want to build own 'almost connected dot plots'.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:more -->
+<!--more-->
+<!-- /wp:more -->
+
+<!-- wp:image {"id":321} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__08__1.jpg" alt="1" class="wp-image-321"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>1. Create a connected dot plot</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>There are many sources around that describe how to build connected dot plots. Find blogposts, videos and example workbooks in this <a href="https://learningtableaublog.wordpress.com/2016/07/09/dna-charts/" target="_blank" rel="noopener noreferrer">overview</a> by Charlie Hutcheson. Basically you build a dual axis chart where the first axis is used to plot the dots and the second one to build a Gantt chart that starts at one point (often at min or max) and is sized by the difference to the other point that has to be connected.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>2. Define the gap</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I wanted to keep the gap between the points and the connections variable. So I created a parameter:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":322} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__08__gap.jpg" alt="gap" class="wp-image-322"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>You will have to edit the values of the parameter according to the values in your viz.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>3. Create a dummy starting point</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>To create your dummy starting point just calculate your starting point and add the parameter:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":323} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__08__starting-point-1.jpg" alt="starting point 1.jpg" class="wp-image-323"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>In my viz I used a parameter to select the difference to be highlighted (normal vs. short handed and normal vs. majority) by my connections, so I had to calculate a second starting point.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":324} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__08__starting-point-2.jpg" alt="starting point 2.jpg" class="wp-image-324"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Depending on which difference I wanted to highlight I could then calculate the gantt starting point for my viz:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":325} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__08__starting-point-viz.jpg" alt="starting point viz.jpg" class="wp-image-325"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>4. Calculate the Gantt size</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Now I had to calculate the dummy difference which had to include the first and the second gap ('2*Gap'):</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":326} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__08__dummy-difference-1.jpg" alt="dummy difference 1.jpg" class="wp-image-326"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Here I also had to calculate a second difference...</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":327} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__08__dummy-difference-2.jpg" alt="dummy difference 2.jpg" class="wp-image-327"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>...and the 'viz-difference' depending on my second parameter:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":328} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__08__dummy-difference-3.jpg" alt="dummy difference 3" class="wp-image-328"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>5. Creating the viz</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>To create the viz I just followed the necessary steps to build a connected dot plot (see 1.), set the gap by adjusting my 'Gap-parameter' and labeled the difference. Make sure that you use the real difference for labeling!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":330} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__08__viz1.jpg" alt="viz" class="wp-image-330"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I hope you enjoyed this post and that you will find own use cases for this technique!</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

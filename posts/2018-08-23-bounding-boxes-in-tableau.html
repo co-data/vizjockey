@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bounding Boxes in Tableau · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">August 23, 2018 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Bounding Boxes in Tableau</h1>
+    <div class="post-cats"><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>For #makeovermonday week 34 I created a viz that is showing fatalities of crisis in Africa and Asia (click the image).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":336,"linkDestination":"custom"} -->
+<figure class="wp-block-image"><a href="https://public.tableau.com/views/BringingClaritytoCrisis/Dashboard1?:embed=y&amp;:display_count=yes" target="_blank" rel="noopener noreferrer"><img src="../images/wp-content__uploads__2018__08__bringing-clarity-to-crisis.jpg" alt="Bringing Clarity to Crisis" class="wp-image-336"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>While I was happy to support such an amazing and important project I was also happy to work on my mapping skills because this #makeovermonday was all about mapping. Most of the work I put into this viz went into a tiny little part: an overview map which is highlighting the selected country with a so-called bounding box.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:more -->
+<!--more-->
+<!-- /wp:more -->
+
+<!-- wp:image {"id":337} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__08__gif_blog.gif" alt="gif_blog" class="wp-image-337"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The basic idea of a bounding box is to identify the minimum and maximum longitude and latitude and connect these points with a rectangle.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":338} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__08__idea.jpg" alt="idea.jpg" class="wp-image-338"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I first identified the&nbsp;four min-/max-points out of the provided data but then realized that the resulting boxes were partly very small because of only few events in these countries. A quick google search led me to <a href="https://gist.github.com/graydon/11198540#file-country-bounding-boxes-py" target="_blank" rel="noopener noreferrer">GitHub</a> where I found the data for all countries.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I imported the data to excel and labeled the min/max longitude/latitude:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":339} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__08__data-2018-08-23-17-03-03.jpg" alt="data 2018-08-23 17-03-03" class="wp-image-339"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>To draw a bounding box on my map it just needed to calculate the four corners of the rectangle (and a fifth to close the loop):</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":342} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__08__idea22.jpg" alt="idea2.jpg" class="wp-image-342"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Well, that was quickly done in excel:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":343} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__08__data-2018-08-23-17-18-00.jpg" alt="data 2018-08-23 17-18-00.jpg" class="wp-image-343"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The rest was just bringing my bounding box data to Tableau, linking my bounding box data and the #makeovermonday data on 'country' in Tableau and creating the viz:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>1. Creating the bounding boxes</h3>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3><figure><img class="alignnone size-full wp-image-344" src="../images/wp-content__uploads__2018__08__viz2.jpg" alt="viz" width="2606" height="1682"></figure></h3>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3>2. Building a dual axis with polygons</h3>
+<!-- /wp:heading -->
+
+<!-- wp:image {"id":345} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__08__viz21.jpg" alt="viz2" class="wp-image-345"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I set opacity to 20%.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>3. Fixing the map</h3>
+<!-- /wp:heading -->
+
+<!-- wp:image {"id":346} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__08__viz3.jpg" alt="viz3.jpg" class="wp-image-346"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>4. Setting up a conditional filter</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I wanted to use a parameter to filter my countries in my detailed map, that's why I used this parameter to filter my bounding boxes too.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":347} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__08__viz4.jpg" alt="viz4" class="wp-image-347"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>5. Et voilà:</h3>
+<!-- /wp:heading -->
+
+<!-- wp:image {"id":349} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__08__viz51.jpg" alt="viz5" class="wp-image-349"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>A nice way to give orientation to the user of your dashboard.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I hope you enjoyed this post and you'll find own use cases for bounding boxes!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Feedback would be highly appreciated!</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

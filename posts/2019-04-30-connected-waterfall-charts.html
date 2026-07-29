@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connected Waterfall Charts · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">April 30, 2019 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Connected Waterfall Charts</h1>
+    <div class="post-cats"><span class="cat-tag">Chart Types</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>Today my students and I practiced a waterfall chart - a chart type you just have to know when you want become an accountant :)</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>While practicing I brought up the idea of a connected waterfall chart, something I did for the first time in a #makeovermonday some weeks ago (<em>click for the interactive version on Tableau Public</em>).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:more -->
+<!--more-->
+<!-- /wp:more -->
+
+<!-- wp:image {"id":718,"linkDestination":"custom"} -->
+<figure class="wp-block-image"><a href="https://public.tableau.com/profile/klaus.schulte#!/vizhome/ConnectedWaterfallCharts/SuperstoreFurnitureProfits2018" target="_blank" rel="noopener noreferrer"><img src="../images/wp-content__uploads__2019__04__Superstore-Furniture-Profits-2018.png" alt="Superstore Furniture Profits 2018" class="wp-image-718"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Most of all I just like the visual effect of connecting the bars. But furthermore there is a nice side effect in bringing in a second axis, being able to label the bars at different positions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>So here's a quick how-to:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>1. Create a Waterfall Chart</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Most of you might have seen many times before how to create a waterfall chart:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":719} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__04__Tableau-Book1-2019-04-30-13-35-27.jpg" alt="Tableau - Book1 2019-04-30 13-35-27.jpg" class="wp-image-719"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I filtered down my data to 2018 and to furnitures. On rows I put running total of sum(profits) and chose gantt bars from the marks card. The size of the gantt bars is the negative value of sum(profit) for each month.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>2. Create a Step Line Chart</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Second steps are to duplicate the running total of sum(profit), change the mark type to line chart, and to choose the stepped type under path.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":720} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__04__Monosnap-2019-04-30-13-42-07.jpg" alt="Monosnap 2019-04-30 13-42-07.jpg" class="wp-image-720"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>3. Dual Axis</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>After creating the dual axis your waterfall should look something like this.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":721} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__04__Tableau-Book1-2019-04-30-13-45-18.jpg" alt="Tableau - Book1 2019-04-30 13-45-18.jpg" class="wp-image-721"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>To hide the line chart I changed the pills on rows, set down the size of the line chart to minimum and set a border for the bars in the same color.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>4. Labels</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Having two axes we are now able to label the bars at different positions by just creating two simple formulas like here shown for negative profits:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":726} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__04__Dialog-2019-04-30-14-11-36.jpg" alt="Dialog 2019-04-30 14-11-36" class="wp-image-726"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image -->
+<figure class="wp-block-image"><img alt=""/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I labelled positive profits at the top of the bars and negative profits at the bottoms.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>In case that your are not a fan of my connected waterfalls, just set down the opacity of the line chart to zero and you can keep the side effect of more labelling flexibiltiy.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":723} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__04__Tableau-Book1-2019-04-30-13-50-41.jpg" alt="Tableau - Book1 2019-04-30 13-50-41.jpg" class="wp-image-723"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I hope you enjoyed reading!</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

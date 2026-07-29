@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cost-Plus-Pricing with Tableau &amp; Tableau Prep · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">October 17, 2021 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Cost-Plus-Pricing with Tableau &amp; Tableau Prep</h1>
+    <div class="post-cats"><span class="cat-tag">Business</span><span class="cat-tag">Data Engineering</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>I've just finished a project where I had a very interesting and fun challenge:<a href="https://public.tableau.com/views/PricingApp/Cost-PlusPricingTool?:language=de-DE&amp;publish=yes&amp;:display_count=n&amp;:origin=viz_share_link" target="_blank" rel="noreferrer noopener"> <strong>Create a Cost-Plus-Pricing Tool in Tableau</strong></a><strong>.</strong> </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div class='tableauPlaceholder' id='viz1634469764671' style='position: relative'><noscript><a href='#'><img alt='COST-PLUS PRICING APP ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Pr&#47;PricingApp&#47;Cost-PlusPricingTool&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='PricingApp&#47;Cost-PlusPricingTool' /><param name='tabs' value='no' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Pr&#47;PricingApp&#47;Cost-PlusPricingTool&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='de-DE' /></object></div>                <script type='text/javascript'>                    var divElement = document.getElementById('viz1634469764671');                    var vizElement = divElement.getElementsByTagName('object')[0];                    if ( divElement.offsetWidth > 800 ) { vizElement.style.width='700px';vizElement.style.height='727px';} else if ( divElement.offsetWidth > 500 ) { vizElement.style.width='700px';vizElement.style.height='727px';} else { vizElement.style.width='100%';vizElement.style.height='1027px';}                     var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>
+<!-- /wp:html -->
+
+<!-- wp:paragraph -->
+<p><em>"No, you can't do pricing in a BI Tool", or "We need flexibility for our pricing tool, that only Excel gives us"</em> is something I've already heart many times, when discussing about pricing. But of course you can! Tableau Prep and Tableau Desktop are powerful tools, and if you are able to use them both, you can in deed create a very handy pricing tool. In this post, I'd like to share the basic idea and my main calculations, which will then allow you go from here and to create your own pricing tool in Tableau.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>(And please forgive me for not wanting to discuss the advantages and disadvantages of the cost-plus pricing method here, there are many resources about this topic out there.)</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Data Model in Tableau Prep</h2>
+<!-- /wp:heading -->
+
+<!-- wp:image {"id":2803,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2021__09__flow-1024x279.jpg" alt="Prep Flow to set up the data model." class="wp-image-2803"/><figcaption>Data Model in Tableau Prep</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>For my data model, I imagine a two-stage production process. All products must first pass through a capacity point of the first production level in order to be finally processed at the second production level. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":2830,"width":464,"height":198,"sizeSlug":"large","linkDestination":"none"} -->
+<div class="wp-block-image"><figure class="aligncenter size-large is-resized"><img src="../images/wp-content__uploads__2021__09__stage_a-1024x438.jpg" alt="Sample machinery data for stage A machines." class="wp-image-2830" width="464" height="198"/><figcaption>Stage 1 capacities</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>In my example, we have cost rates per unit for my first and my second production stage. Imagine these are costs for labor, indirect material, energy, or whatever.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":2831,"width":472,"height":282,"sizeSlug":"large","linkDestination":"none"} -->
+<div class="wp-block-image"><figure class="aligncenter size-large is-resized"><img src="../images/wp-content__uploads__2021__10__stage_b-1024x613.jpg" alt="Sample machinery data for stage B machines." class="wp-image-2831" width="472" height="282"/><figcaption>Stage 2 capacities</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Obviously, you'll find different and komplexer set ups in the wild. All of these informations you'll get directly from your ERP and/or your cost accounting system.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For both production stages, I've also added a row for my default filter setting I will use at a later stage.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>In the next step, I'll join these two tables on the stage variable with the "!=" operator. This get's me all possible combinations between stage 1 and state 2 aggregates. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":2833,"width":356,"height":392,"sizeSlug":"full","linkDestination":"none"} -->
+<div class="wp-block-image"><figure class="aligncenter size-full is-resized"><img src="../images/wp-content__uploads__2021__10__join.jpg" alt="Step 1 join of the two tables on stage variable where stage != stage" class="wp-image-2833" width="356" height="392"/><figcaption>Join</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>For my pricing scheme, I will then need the different positions. Although I will only calculate everything later in Tableau Desktop, I already need the placeholders in my data model. Therefore I create the fields (Direct Material, Direct Labor, Indirect Material, Overhead, Scrap, Discount, Markup) and then just add NULL in the formula editor.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":2835,"width":732,"height":482,"sizeSlug":"large","linkDestination":"none"} -->
+<div class="wp-block-image"><figure class="aligncenter size-large is-resized"><img src="../images/wp-content__uploads__2021__10__positions-1024x676.jpg" alt="Set up of positions with NULL variables" class="wp-image-2835" width="732" height="482"/><figcaption>Positions</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>A pivot step will then transform these dummy columns to rows and create a position and a value variable.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":2836,"width":806,"height":430,"sizeSlug":"large","linkDestination":"none"} -->
+<div class="wp-block-image"><figure class="aligncenter size-large is-resized"><img src="../images/wp-content__uploads__2021__10__pivot-1024x547.jpg" alt="Pivot step to get a position and a value variable" class="wp-image-2836" width="806" height="430"/><figcaption>Pivot</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Last step in Prep is to create a sub-total variable and group the positions according to the pricing model, e. g. Direct Material, Machine Costs and Scrap add up to the Manufacturing Costs. I'm also changing the value data type from boolean to Number (decimal).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2839,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2021__10__sub-total-1024x626.jpg" alt="Grouping of positions to sub-totals" class="wp-image-2839"/><figcaption>Sub-Total</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>That's it!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Building the App in Tableau Desktop</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>First step in Desktop is to parametrize the inputs according to the pricing model:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":2841,"width":444,"height":264,"sizeSlug":"full","linkDestination":"none"} -->
+<div class="wp-block-image"><figure class="aligncenter size-full is-resized"><img src="../images/wp-content__uploads__2021__10__params.jpg" alt="Input parameters in Tableau Desktop" class="wp-image-2841" width="444" height="264"/><figcaption>Parameter</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Then, I'm creating the measures for my pricing model. This could be one big calculation, to keep it clean and structured, I've separated the calculations here into three fields. I'm integrating the parameters from step one and also the machine costs already included in my data model.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":2843,"width":831,"height":339,"sizeSlug":"large","linkDestination":"none"} -->
+<div class="wp-block-image"><figure class="aligncenter size-large is-resized"><img src="../images/wp-content__uploads__2021__10__first-calc-1024x417.jpg" alt="Calculated field for manufacturing costs" class="wp-image-2843" width="831" height="339"/><figcaption>1 Manufacturing Costs</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":2845,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2021__10__second-calc-1024x387.jpg" alt="Calculated field for overhead costs" class="wp-image-2845"/><figcaption>2 Overhead Costs</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":2847,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2021__10__third-calc-1024x391.jpg" alt="Calculated field for selling price" class="wp-image-2847"/><figcaption>3 Selling Price</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Next step is to put the view together:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":2851,"sizeSlug":"large","linkDestination":"none"} -->
+<div class="wp-block-image"><figure class="aligncenter size-large"><img src="../images/wp-content__uploads__2021__10__view-1-1024x835.jpg" alt="Creating the view" class="wp-image-2851"/><figcaption>Putting together the view</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>In this step, I'm...</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li>filtering down the stage A and stage B variable to my default setting,</li><li>creating a comment field to display the selected values to the respective positions,</li><li>and using my Selling Price measure as a Running Total compute using my Sub-Total variable. (See also <a href="https://vizjockey.wpcomstaging.com/2020/03/07/adding-custom-sub-totals-in-tableau/" target="_blank" rel="noreferrer noopener">this post</a> for context)</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Finally, I put everything on a dashboard and show the parameters and filters used in the view:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":2853,"sizeSlug":"large","linkDestination":"none"} -->
+<div class="wp-block-image"><figure class="aligncenter size-large"><img src="../images/wp-content__uploads__2021__10__dashboard-1024x794.jpg" alt="Putting everything on a dashboard" class="wp-image-2853"/><figcaption>Dashboard</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Voilá!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Wrap Up</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I hope you've found this piece useful and interesting to read. If you have feedback or questions on this, feel free to post them in the comments below or reach out to me on <a href="https://twitter.com/profdrkschulte" target="_blank" rel="noreferrer noopener">Twitter</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>In case you are having own use case for this general set up, I'm very much looking forward to have a discussion with you.</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

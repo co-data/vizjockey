@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drill-Down &amp; Up P&amp;Ls in Tableau · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">May 05, 2020 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Drill-Down &amp; Up P&amp;Ls in Tableau</h1>
+    <div class="post-cats"><span class="cat-tag">Business</span><span class="cat-tag">Collaborations</span><span class="cat-tag">Drill-Down</span><span class="cat-tag">P&amp;L</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>Drill-Down &amp; Up P&amp;Ls Tableau is the next part of a series of posts on visualizing financial data on this blog recently.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li><a href="https://vizjockey.wpcomstaging.com/2019/09/20/visualizing-pl-statements-in-tableau/">Visualizing P&amp;L Statements</a> reflects the general use of visuals in the context of P&amp;Ls and gives examples for bad and good practice.</li><li><a href="https://vizjockey.wpcomstaging.com/2020/03/07/adding-custom-sub-totals-in-tableau/">Adding Custom Sub-Totals in Tableau</a> describes four solutions to combine normal aggregations and table calculations in one visualization and to define custom labels for sub-totals, a requirement also needed in the context of P&amp;Ls.</li><li><a href="https://vizjockey.wpcomstaging.com/2020/04/15/exploration-dashboards-with-multiple-drill-downs-in-tableau/">Multiple Drill-Downs / Drill-Ups</a> leverages a new <a rel="noreferrer noopener" href="https://rosariogaunag.wordpress.com/2020/02/27/drill-down-with-left-menu-drill-up-with-top-menu/" target="_blank">Dri</a><a href="https://rosariogaunag.wordpress.com/2020/02/27/drill-down-with-left-menu-drill-up-with-top-menu/">ll-Down &amp; Drill-Up technique</a> introduced by Rosario to achieve an exploratory analysis across multiple hierarchies.</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Against this background this post is building up on the previous posts and presents a Profit &amp; Lost dashboard with custom Subtotals and with the use of Drill-Down &amp; Drill Up, to enable an exploratory analysis within a typical account hierarchy. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:more -->
+<!--more-->
+<!-- /wp:more -->
+
+<!-- wp:image {"id":2302,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__05__gif_PL.gif" alt="Drill-down &amp; Up P&amp;L" class="wp-image-2302"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>This is a joint work of <strong>Robert Crocker</strong>, who raised the need for this from a customer project, and <strong>Rosario</strong> and <strong>Klaus</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>1 Context</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Finance is the close to the last industry I <em>(Robert)</em> would’ve imagined working in, but here I am. For the past 7 months I have been happily contracting with a Financial firm.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>At first blush, I knew these Excel wizards were aware of things I couldn’t perceive from their tabular data. Only after spending months productively procrastinating by refining the design of existing dashboards could I face the overwhelming collection of tables these analyst live in day-to-day.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Coincidently, that’s when Klaus started sharing these invaluable posts focused on adding value to my audience without striping them from their tables. Turns out tables have a uniquely valuable form in the context of the P&amp;L. Unfortunately, Tableau falls short in providing us with the all we need to present tabular data.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Thankfully, hackers like Klaus and Rosario are masterful enough of both Tableau and Finance to add the function this tabular form lacks. But we can do more (we can always do more) than custom subtotals and a looping drill path. We can bump up the style to reflect the modern UI that’s so “on-trend” in the Tableau community by adding a navigable breadcrumb trail.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>2 How to do it</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3>2.1 Data Modeling</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>In a Profit &amp; Lost Statement, we believe it’s crucial to customize the labels of the sub-totals to a company's naming conventions. To do this within the view, we have to leverage the first solution of the <a href="https://vizjockey.com/2020/03/07/adding-custom-sub-totals-in-tableau/">Adding Custom Sub-Totals in Tableau</a> post: Custom Sub-Totals with Data Densification.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Thus, we have to model the data first:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li>Add a new dimension to the hierarchy structure with the names of the sub-totals on the highest account hierarchy level (e. g. Gross Profit, EBIT, etc.).</li><li>Bring in a second copy of the data. Using two copies will allow us to customize the sub-total labels and amount calculations for each copy of the data independently.</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:image {"id":2283,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="https://vizjockey.com/wp-content/uploads/2020/05/hierachy.png" alt="" class="wp-image-2283"/><figcaption>Account hierarchy + top level sub-total</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>2.2 Defining the Hierarchies</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>In <a rel="noreferrer noopener" href="https://rosariogaunag.wordpress.com/2020/02/27/drill-down-with-left-menu-drill-up-with-top-menu/" target="_blank">Rosario's original blog</a>, the Drill-Down menu is handled independently of the main graph(s). Instead, in this example, the Drill-Down is applied directly to the main graph. For these cases, we can get rid of the last level of the Drill-Down and use only the 4 levels from the hierarchy.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Like described in the <a href="https://vizjockey.com/2020/03/07/adding-custom-sub-totals-in-tableau/">Adding Custom Sub-Totals in Tableau</a> post, each copy will handle a different level of the hierarchy. For the more granular hierarchy level, the first copy of the data we will use the SUM(), and for the other copy of the data the RUNNING_SUM() function will be required for the sub-totals.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2285,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="https://vizjockey.com/wp-content/uploads/2020/05/hierarchy2.png" alt="" class="wp-image-2285"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Finally, the formulas will also be adjusted so that the Drill-Down parametr action only fires when a Copy 1 item of the data is selected. Selecting a Copy 2 item will not change the Drill-Down level.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>2.3 Preparatory actions</h3>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":4} -->
+<h4><strong>STEP 0: MODELING THE DATA</strong></h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>When bringing in a second copy of the data, the “Table Name” field is automatically created to help us identify the data copy in question.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Although it’s possible to directly use the “Table Name” field for calculations used to identify the copy of the data being worked on, we will create a new dimension "Copy" to be used in our formulas to identify the copy of the data.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table><tbody><tr><td><strong>﻿﻿</strong><strong>﻿Copy</strong><strong></strong></td><td>CASE [Table Name] &nbsp;&nbsp;&nbsp;<br>WHEN "Sample" THEN 1 &nbsp;&nbsp;&nbsp; <br>WHEN "Sample1" THEN 2 <br>END</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>Convert the "Copy" field to dimension with the right click.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":4} -->
+<h4><strong>STEP 1: CREATE PARAMETERS</strong></h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>For this technique it only needs the use of two parameters. A third parameter has to be added to store the Values for the breadcrumbs in the drill-up section.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table><tbody><tr><td><strong>PARAMETER</strong></td><td><strong>﻿TYPE</strong></td><td><strong>CURRENT VALUE</strong></td><td><strong>ALLOWABLE VALUES</strong></td></tr><tr><td>﻿Level</td><td>Integer</td><td>0</td><td>All</td></tr><tr><td>﻿Path</td><td>String</td><td>Net Income</td><td>All</td></tr><tr><td>Breadcrumb Value</td><td>String</td><td>0</td><td>All</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:heading {"level":3} -->
+<h3>2.4 Definitions for the Drill-Down</h3>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":4} -->
+<h4><strong>STEP 2: DIMENSIONS FOR THE DRILL-DOWN</strong></h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The dimensions "DD Level" and "DD Path" will be used to update the parameters defined in the first step.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The value of the “DD Label” dimension will contain the legend visible to users and will be determined by the displayed copy of the data and the current Drill-Down level.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li>For copy 1 of the data, we will use Cluster, Position, Type or Account.</li><li>For copy 2 of the data, we will use: Subtotal, Cluster, Position or Type.</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>“DD Label Group” will help us to group the values of “DD Label” according to the group they belong to. Also, "DD Path (colored)" and "DD Path (grey)" split up the path parameter to more clearly differentiate between the current level and prior levels. "DD Value" will be needed to push the selected value to the Breadcrumb Value parameter.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table><tbody><tr><td><strong>﻿﻿</strong><strong>﻿DD Level</strong><strong></strong></td><td>IIF([Level] = 3, 0, &nbsp;&nbsp;&nbsp; <br>IIF([Copy] = 1, [Level] + 1, [Level]))</td></tr><tr><td><strong>﻿﻿DD Label Group</strong></td><td>CASE [Level] &nbsp;&nbsp;&nbsp; <br>WHEN 0 THEN [Subtotal] &nbsp;&nbsp;&nbsp; <br>WHEN 1 THEN [Cluster] &nbsp;&nbsp;&nbsp; <br>WHEN 2 THEN [Position] &nbsp;&nbsp;&nbsp; <br>WHEN 3 THEN [Type] <br>END</td></tr><tr><td><strong>﻿DD Label</strong></td><td>IIF([Copy] = 2, [DD Label Group], <br>CASE [Level] &nbsp;&nbsp;&nbsp; <br>WHEN 0 THEN [Cluster] &nbsp;&nbsp;&nbsp; <br>WHEN 1 THEN [Position] &nbsp;&nbsp;&nbsp; <br>WHEN 2 THEN [Type] &nbsp;&nbsp;&nbsp; <br>WHEN 3 THEN STR([Account]) <br>END)</td></tr><tr><td><strong>﻿DD Path</strong></td><td>IIF([Level] = 3, "Top Level", [Path] + &nbsp;&nbsp;&nbsp;<br> IIF([Copy] = 1, "/" + [DD Label],&nbsp; ""))</td></tr><tr><td><strong>﻿DD Path (colored)</strong></td><td>﻿﻿SPLIT ([Path], "/", -1)</td></tr><tr><td><strong>﻿DD Path (grey)</strong></td><td>﻿IFNULL(LEFT ([Path], LEN ([Path]) - LEN ([DD Path (colored)])),"")</td></tr><tr><td><strong>DD Value</strong></td><td>IF [Level] = 3 THEN '0' ELSEIF<br>MIN([Copy])=2 THEN [Breadcrumb Value] ELSE<br>[Breadcrumb Value] + "/" + STR(ROUND(SUM([CY Ytd])-SUM([PY Ytd])))<br>END</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>Convert the "DD Level" field to a dimension. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The following definition is to select and/or filter from records that meet the Drill Down user's selections set to the value of the Path.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table><tbody><tr><td><strong>﻿﻿DD Filter</strong></td><td>﻿﻿[Level] = 0 OR CONTAINS([Path], [DD Label Group])</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>This formula is a simplified version of the one used in the original blog. This was possible, since the descriptions used in the account hierarchy are not repeated nor are they contained within the descriptions of the rest of the values. If these conditions aren’t met, the original formula should be used.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>2.4 Definitions for the Drill-Down</h3>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":4} -->
+<h4><strong>STEP 3: CALCULATE THE DIMENSION TO PRESENT THE DRILL UP MENU OPTIONS</strong></h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Four Drill Up levels will be handled: "Net Income", Cluster, Position and Type. Since we don’t have such values in the data of a dimension, we apply a small trick, which is to create the new dimension from another field, even though there is no relationship between the new dimension created and the original dimension. In this exercise we will use the Account dimension to create the new dimension.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table><tbody><tr><td><strong>﻿﻿</strong><strong>﻿﻿DU Level</strong><strong></strong></td><td>﻿ ﻿[Account] % 4</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>Convert “DU Level” to a dimension with the right click.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The formula described here calculates the remainder of dividing the numerical value of the “Account” field by 4, giving as possible values numbers between 0 and 3. That is, we are arbitrarily grouping the data into four groups (0, 1, 2, 3) , one for each of the required Drill-Up menu options.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This technique is known as <strong>“</strong><a href="https://vizjockey.com/2019/09/05/manifesto-of-internal-data-densification/"><strong>Internal Data Densification</strong></a><strong>”</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":4} -->
+<h4><strong>STEP 4: CALCULATE DIMENSIONS THAT WILL SUPPORT US WITH THE DRILL UP</strong></h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Once the “DU Level” dimension has been defined under the Internal Data Densification technique, we will calculate the rest of the dimensions required for the Drill-Up.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Each of the new dimensions will be determined by: The value of the “DU Level” dimension and by the values of the parameters, whose value is determined by the decisions made by the user.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table><tbody><tr><td><strong>﻿DU Label</strong></td><td>CASE [DU Level] &nbsp;&nbsp;&nbsp; <br>WHEN 0 THEN "Top Level" &nbsp;&nbsp;&nbsp; <br>WHEN 1 THEN SPLIT([Path], "/",2) &nbsp;&nbsp;&nbsp; <br>WHEN 2 THEN SPLIT([Path], "/",3) &nbsp;&nbsp;&nbsp; <br>WHEN 3 THEN SPLIT([Path], "/",4) <br>END</td></tr><tr><td><strong>﻿DU Path</strong></td><td>"Net Income"+ <br>IIF([DU Level]&gt;= 1, "/" + SPLIT([Path], "/", 2), "") + <br>IIF([DU Level]&gt;= 2, "/" + SPLIT([Path], "/", 3), "") + <br>IIF([DU Level]&gt;= 3, "/" + SPLIT([Path], "/", 4), "")</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>The “DU Level” and “DU Path” dimensions will be used to update the parameters defined in step 1. The “DU Label” dimension will contain the legend that will be used in the tooltips to identify the level of the Drill-Up.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For the breadcrumb shape graph, we can identify the current item from the path with "DU Label - Path - Find Last". The current value is pushed to the Breadcrumb Value parameter with the DU Value field and taken back from the parameter with the "DU Label - Value - Find Last" field.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table><tbody><tr><td><strong>DU Label - Path - Find Last</strong></td><td>IF LEN(TRIM(RIGHT([DU Path], LEN([DU Path]) <br>- LEN(REGEXP_REPLACE([DU Path], '[^/].$', ''))))) &gt; 30 THEN LEFT(TRIM(RIGHT([DU Path], LEN([DU Path]) - LEN(REGEXP_REPLACE([DU Path], '[^/].$', '')))), 30) + '…'<br>ELSE<br>TRIM(RIGHT([DU Path], LEN([DU Path]) - LEN(REGEXP_REPLACE([DU Path], '[^/]*.$', ''))))<br>END</td></tr><tr><td><strong>DU Value</strong></td><td>STR(ROUND([Total variance])) +<br>IF [DU Level] &gt;= 1 THEN '/' + SPLIT([Breadcrumb Value], '/', 2) ELSE '' END +<br>IF [DU Level] &gt;= 2 THEN '/' + SPLIT([Breadcrumb Value], '/', 3) ELSE '' END +<br>IF [DU Level] &gt;= 3 THEN '/' + SPLIT([Breadcrumb Value], '/', 4) ELSE '' END +<br>IF [DU Level] &gt;= 4 THEN '/' + SPLIT([Breadcrumb Value], '/', 5) ELSE '' END</td></tr><tr><td><strong>DU Label - Value - Find Last</strong></td><td>INT(TRIM(RIGHT([DU Value], LEN([DU Value]) - LEN(REGEXP_REPLACE([DU Value], '[^/]*.$', '')))))</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>To finish the definitions for the Drill Up, a filter is required to select the levels of the Drill Up menu that will be visible. DU Color will allow us to distinguish the last used level, from the higher levels in the hierarchy.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table><tbody><tr><td><strong>DU Filter</strong></td><td>﻿[DU Level] &lt;= [Level]</td></tr><tr><td><strong>﻿DU Color</strong></td><td>﻿[DU Level] = [Level]</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:heading {"level":3} -->
+<h3>2.6 CALCULATE AMOUNTS</h3>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":4} -->
+<h4><strong>STEP 5: CALCULATE THE VALUES OF CURRENT YEAR, PREVIOUS YEAR AND THE DIFFERENCE BETWEEN BOTH AMOUNTS</strong></h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>To define the formulas, we must keep in mind the copy of the data with which we are working. And be careful not to duplicate the amounts of the two copies of the data.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A reference line will be used to bring space between the header and the visual in our tabular view.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table {"className":"is-style-regular"} -->
+<figure class="wp-block-table is-style-regular"><table><tbody><tr><td><strong>﻿﻿</strong><strong>﻿﻿CY YTD</strong><strong></strong></td><td>CASE MIN([Copy]) &nbsp;&nbsp;&nbsp; <br>WHEN 1 THEN SUM([CY Ytd]) &nbsp;&nbsp;&nbsp; <br>WHEN 2 THEN RUNNING_SUM(SUM([CY Ytd])) / 2 <br>END</td></tr><tr><td><strong>PY YTD</strong></td><td>CASE MIN([Copy]) &nbsp;&nbsp;&nbsp; <br>WHEN 1 THEN SUM([PY Ytd]) &nbsp;&nbsp;&nbsp; <br>WHEN 2 THEN RUNNING_SUM(SUM([PY Ytd])) / 2 <br>END</td></tr><tr><td><strong>Bridge</strong></td><td>﻿[CY YTD] - [PY YTD]</td></tr><tr><td><strong>Bridge Axis</strong></td><td>CASE MIN([Copy]) &nbsp;&nbsp;&nbsp; <br>WHEN 1 THEN RUNNING_SUM([Bridge]) &nbsp;&nbsp;&nbsp; <br>WHEN 2 THEN [Bridge] <br>END</td></tr><tr><td><strong>﻿Color Waterfall</strong></td><td>IIF(MIN([Copy]) = 2, "grey", &nbsp;&nbsp;&nbsp; <br>IIF([Bridge] &lt; 0, "red", "blue"))</td></tr><tr><td><strong>Total Variance</strong></td><td>{ (SUM([CY Ytd])-SUM([PY Ytd])) / 2 }</td></tr><tr><td><strong>﻿Reference Line</strong></td><td>﻿WINDOW_MIN([Bridge]) * 1.5</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:heading {"level":3} -->
+<h3>2.7 CREATE VIEWS</h3>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":4} -->
+<h4>STEP 6: CREATE A GANTT GRAPH AS THE MAIN GRAPH</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Apply data filtering:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li>Filter&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ⬅&nbsp;&nbsp; ﻿DD_Filer = TRUE</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Move to the shelves of:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li>Columns ⬅&nbsp;New Calculation "BRIDGE" and Bridge_Axis</li><li>Rows ⬅ "DD Label Group" ordered by the "No" field and header is hidden</li><li>Rows ⬅ “Copy” header is hidden</li><li>Rows ⬅&nbsp;“DD Label” ordered by the "No" field</li><li>Rows ⬅ “PY YTD” and “CY YTD”</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Move to the shelves of:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li>Color ⬅ Color Waterfall</li><li>Size ⬅ -Bridge</li><li>Detail ⬅ DD Level, DD Path, Reference Line</li><li>Tooltips ⬅ DD Path (Colored) &amp; DD Path (gray)</li><li>Text ⬅ Bridge</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>For the table calculations, adjust your computation to specific dimensions: DD Label Group, Copy, DD Label, DD Level and DD Path</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Adjust the colors of the bars of the Waterfall.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Edit the Worksheet Text to show the &lt;ATTR (DD Path (gray))&gt; &lt;ATTR (DD Path (colored))&gt; fields and modify the colors to be used in each field.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Set Row Banding on Copy-Level. This allows the dashboard user to actually identify the sub-total in the main view.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2298,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__05__chart.jpg" alt="" class="wp-image-2298"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":4} -->
+<h4>STEP 7. CREATE THE SHAPE GRAPH FOR THE DRILL-UP.</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Apply data filtering:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li>Filter ⬅ DU Filter = TRUE</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Move to the shelves of:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li>Columns ⬅ DU Label and make it continuous</li><li>Detail ⬅ DU Path</li><li>Detail ⬅ DU Value</li><li>Color ⬅ DU Color</li><li>Tooltips ⬅ DD Label</li><li>Text ⬅ DU Label - Path - Find Last</li><li>Text ⬅ DU Label - Value - Find Last</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Use the shape mark and select an arrow shape.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2303,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__05__pl_bc.jpg" alt="" class="wp-image-2303"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>2.8 CREATE THE DASHBOARD &amp; DEFINE PARAMETER ACTIONS</h3>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":4} -->
+<h4>STEP 9: PARAMETER ACTIONS</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>After putting together the chart and the top menu on a dashboard, the following Parameter Actions will be defined for:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Drill-Down:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table><tbody><tr><td><strong>PARAMETER ACTION</strong></td><td><strong>SOURCE</strong></td><td><strong>TARGET PARAMETER</strong></td><td><strong>FIELD OR VALUE</strong></td><td><strong>AGGREGATION</strong></td></tr><tr><td>DD Level</td><td>Chart</td><td>Level</td><td>&nbsp;DD Level</td><td><strong><u>Average</u></strong></td></tr><tr><td>DD Path</td><td>Chart</td><td>Path</td><td>DD Path</td><td>None</td></tr><tr><td>DD Value</td><td>Chart</td><td>Breadcrumb Value</td><td>DD Value</td><td>None</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>Drill-Up:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table {"className":"is-style-regular"} -->
+<figure class="wp-block-table is-style-regular"><table><tbody><tr><td><strong>PARAMETER ACTION</strong></td><td><strong>SOURCE</strong></td><td><strong>TARGET PARAMETER</strong></td><td><strong>FIELD OR VALUE</strong></td><td><strong>AGGREGATION</strong></td></tr><tr><td>﻿ DU Level</td><td>Top Menu</td><td>Level</td><td>DU Level</td><td><strong><u>Average</u></strong></td></tr><tr><td>DU Path</td><td>Top Menu</td><td>Path</td><td>DU Path</td><td>None<br></td></tr><tr><td>DU Value</td><td>Top Menu</td><td>Breadcrumb Value</td><td>DU Value</td><td>None</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:heading -->
+<h2>3 Wrap Up</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Armed with the knowledge shared up to this point you can create fully navigable hierarchies within any relevant context, not only finance. We believe this is going to be a step change in the dashboard design and functionality coming from our beloved Tableau Community.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This approach could replace Only Relevant Values, boosting performance. Keep your audience focused on only the most meaningful information, greatly increasing the insightfulness of your dashboards.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>We have purposely kept the style simple, but for those creatively curious among you be sure to peek at my <a href="https://dribbble.com/robcrock/collections/2056822-Breadcrumbs" target="_blank" rel="noreferrer noopener">Breadcrumb Collection</a> on Dribbble. Can’t wait to see what you all create!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>That’s it! We hope you enjoyed reading and find own use cases for this. Find &amp; download the workbook on Tableau Public&nbsp;<a href="https://public.tableau.com/views/PLVarianceAnalysis/ProfitLostStatment?:display_count=y&amp;publish=yes&amp;:origin=viz_share_link" target="_blank" rel="noreferrer noopener">here</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>If you have any questions, reach out to us on Twitter (<a rel="noreferrer noopener" href="https://twitter.com/ProfDrKSchulte" target="_blank">@ProfDrKSchulte</a>,&nbsp;<a rel="noreferrer noopener" href="https://twitter.com/rosariogaunag" target="_blank">@rosariogaunag</a> &amp; <a href="https://twitter.com/robcrock" target="_blank" rel="noreferrer noopener">@robcrock</a>)!</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

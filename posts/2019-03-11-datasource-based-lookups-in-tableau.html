@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Datasource Based Lookups in Tableau · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">March 11, 2019 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Datasource Based Lookups in Tableau</h1>
+    <div class="post-cats"><span class="cat-tag">Business</span><span class="cat-tag">Collaborations</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <em>a collaborative blog by Ken Flerlage and Klaus Schulte</em>
+<h3><span lang="EN-US">The Challenge</span></h3>
+Last week at work I (<em>Klaus</em>) puzzled my head over an interesting question. I was looking at production orders and production dates and had to calculate differences between production dates:
+<ul>
+ 	<li>If a production order has consecutive production days (the datediff between the days is 1) then the machine only has to be equipped once.</li>
+ 	<li>If the datediff between two production days is &gt;1, the machine has to be equipped on each production date.</li>
+</ul>
+<h3>The Table Calculation-Approach</h3>
+<!--more-->
+
+My first impulse was: Table Calculations! This should be something lookup() should do easily for me!
+
+Adapting my question to superstore data, I’m looking at customers and order dates. <span lang="EN-US">I created this lookup-formula, let it restart every customer and was ready to go:</span>
+
+<img class="alignnone size-full wp-image-643" src="../images/wp-content__uploads__2019__03__superstore0.jpg" alt="superstore0.jpg" width="604" height="327">
+
+<img class="alignnone size-full wp-image-646" src="../images/wp-content__uploads__2019__03__superstore3.jpg" alt="superstore3" width="618" height="592">
+
+For my business question I calculated only 1s and 0s (<em>if datediff =1 then 0 else 1 end</em>) and was then able to sum up the number of equipment activities for each production order very easily.
+
+The problem with this approach is: you cannot narrow down your time dimension without further ado. Look what happens when, for example, filtering down the years to 2018:
+
+<img class="alignnone size-full wp-image-647" src="../images/wp-content__uploads__2019__03__superstore5.jpg" alt="superstore5" width="614" height="603">
+
+<span lang="EN-US">There are no lookup-values for the first orders of each customer in 2018 because I filtered them out of the view. That’s how table calculations work! It is due to Tableau’s order of operations. We have brought in order date as a dimension filter and these are applied before table calculations:</span>
+
+<img class="alignnone size-full wp-image-648" src="../images/wp-content__uploads__2019__03__OrderofOperations-2.png" alt="OrderofOperations-2" width="324" height="650">
+
+Source: <a href="https://onlinehelp.tableau.com/current/pro/desktop/en-us/order_of_operations.htm" target="_blank" rel="noopener noreferrer">Tableau Help</a>
+
+There are ways to deal with this, for example using another table calculation as a filter. This can be achieved with <strong>index()</strong> or with <strong>lookup()</strong>, like very cleverly done and described in this <a href="https://www.thedataschool.co.uk/gauthier-bonnot/prevent-tableau-recalculating-table-calcs-filtering/">blogpost</a> by Gauthier Bonnot from the Data School.
+
+But with bringing in order date as a measure filter, you lose some of the filter functionalities you have when bringing it in as a dimension filter – for example to choose a certain month with just one click/checkbox.
+
+<img class="alignnone size-full wp-image-649" src="../images/wp-content__uploads__2019__03__Filter-Field-order-date-2019-03-11-14-30-43.jpg" alt="Filter Field [order date] 2019-03-11 14-30-43" width="328" height="459">
+
+<em>Dimension filter</em>
+
+<img class="alignnone size-full wp-image-650" src="../images/wp-content__uploads__2019__03__Filter-Date-filter-Measure-2019-03-11-14-38-04.jpg" alt="Filter [Date filter Measure] 2019-03-11 14-38-04" width="570" height="389">
+
+<em>Measure filter</em>
+
+That’s why I was in need of a different solution, one without table calculations.
+<h3>The SQL LAG Approach</h3>
+At this point, Ken was in the game. I loved to read Ken’s SQL series and ever since then I’ve had so much fun transforming ETL flows I had formerly used into nice little SQL-Querys.
+
+I still had my credentials for the MSSQL Server Ken provided in his <a href="https://www.kenflerlage.com/2018/09/sql-part1.html" target="_blank" rel="noopener noreferrer">initial SQL post</a> and after some quick googling I discovered the LAG() function and created this query:
+<div>
+<pre style="padding-left: 30px;">select
+ [customer name],
+ [order date],
+ count([order id]) as orders,
+ sum([sales]) as sales,
+ LAG([order date]) OVER (PARTITION&nbsp;BY&nbsp;[customer name]&nbsp;ORDER BY [customer name], [order date]) as LagDate
+
+from orders
+group by [customer name], [order date]</pre>
+</div>
+SQL window functions are very similar to Tableau's table calculations, also allowing to define where to compute the function along (PARTITION BY) and the underlying order (ORDER BY).
+
+<img class="alignnone size-full wp-image-651" src="../images/wp-content__uploads__2019__03__View-Data-Custom-SQL-Query-SuperstoreUS-2-2019-03-11-14-52-09.jpg" alt="View Data: Custom SQL Query (SuperstoreUS) (2) 2019-03-11 14-52-09" width="770" height="421">
+
+This query then allowed me to calculate my date difference (after changing the format from datetime to date) in a very simple calculation, being on 'day'-level, I didn't even need to use the datediff-formula.
+
+<img class="alignnone size-full wp-image-652" src="../images/wp-content__uploads__2019__03__Dialog-2019-03-11-14-56-50.jpg" alt="Dialog 2019-03-11 14-56-50" width="600" height="325">
+
+<span lang="EN-US">When I now add this measure to my filtered view the date differences for each first order of 2018 are back!</span>
+
+<img class="alignnone size-full wp-image-653" src="../images/wp-content__uploads__2019__03__Tableau-blog-ken-2019-03-11-15-02-16.jpg" alt="Tableau - blog ken 2019-03-11 15-02-16" width="621" height="598">
+
+How nice 🤩, thank you Ken!
+
+<span lang="EN-US">Unfortunately the database I used in my project didn’t support the lag()-function and I was back on start 🤨.</span>
+<h3><span lang="EN-US">The SQL Self-Join Approach</span></h3>
+Being not able to use the lag()-function the alternative approach was to create a row ID in SQL and then self-joining the table on this ID.
+
+In MSSQL this again can be done very easily using the row_number()-function. (My MySQL database unfortunately didn’t allow row_number either, but I eventually found another way to do the same.) Row_number in combination with partition gives me IDs for order dates by customers.
+<div>
+<pre style="padding-left: 30px;">select
+ [customer name], 
+ [order date], 
+ count([order id]) as orders, 
+ sum([sales]) as sales, 
+ ROW_NUMBER() OVER (PARTITION BY [customer name] ORDER BY [customer name],[order date]) AS ID
+
+from orders
+group by [customer name],[order date]</pre>
+</div>
+<img class="alignnone size-full wp-image-656" src="../images/wp-content__uploads__2019__03__View-Data-Custom-SQL-Query-SuperstoreUS-2019-03-11-15-50-05.jpg" alt="View Data: Custom SQL Query (SuperstoreUS) 2019-03-11 15-50-05" width="767" height="417">
+
+<span lang="EN-US">Then Ken’s idea was to do the self-join in Tableau. So, I just doubled the query (without orders and sales) and created this join calculation that brought me the exact same result like the SQL LAG-approach.</span>
+
+<img class="alignnone size-full wp-image-654" src="../images/wp-content__uploads__2019__03__Dialog-2019-03-11-15-25-37.jpg" alt="Dialog 2019-03-11 15-25-37" width="763" height="641">
+
+With the same formula like in the LAG-Approach ([order date]-[LagDate]) we are getting the same results:
+
+<img class="alignnone size-full wp-image-655" src="../images/wp-content__uploads__2019__03__Tableau-blog-ken-2019-03-11-15-27-07.jpg" alt="Tableau - blog ken 2019-03-11 15-27-07" width="705" height="547">
+<h2>Completing the Picture</h2>
+Since Klaus and I (<em>Ken</em>) collaborated on this solution, I thought I’d provide some of my own thoughts on this technique. First, of all, let me just say that I love LAG and self-join approaches as they provide you with a lot more flexibility and control than the table calculation approach. In this case, LAG would certainly be my preferred approach (note: there are a variety of other <a href="https://mode.com/sql-tutorial/sql-window-functions/">SQL Window Functions</a> that can be equally as powerful as LAG and LEAD). But, as Klaus noted, not every database supports window functions (as discussed in <a href="https://www.kenflerlage.com/2018/09/sql-part1.html">SQL for Tableau: The Basics</a>, these are not part of ANSI standard SQL). So, let’s see if we can come up with some additional alternatives to Klaus's approach.
+<h3>The <span lang="EN-US">Brute Force SQL-Approach</span></h3>
+First, I’m curious of we can do this using brute force SQL, rather than using Tableau to perform the join. Essentially, we want to take the following SQL, written by Klaus, then join it to itself:
+<div>
+<pre style="padding-left: 30px;">SELECT
+ [Customer Name],
+ [Order Date],
+ COUNT([Order ID]) AS [Orders],
+ SUM(Sales) AS [Sales],
+ ROW_NUMBER() OVER (PARTITION BY [customer name] ORDER BY [Customer Name], [Order Date]) AS ID
+
+FROM [Orders] 
+GROUP BY [Customer Name], [Order Date]</pre>
+</div>
+But one of the big problems here is that we need to join this entire result to itself. We cannot simply insert a JOIN in its normal location (as part of the FROM clause) because we need the grouping to occur before the join (for more, see <a href="https://www.kenflerlage.com/2018/10/sql-part4.html">SQL for Tableau: Order of Operations</a>). So, we’re going to need to use some subqueries (Guess What! We have a blog for that too! See <a href="https://www.kenflerlage.com/2018/11/sql-part5.html">SQL for Tableau: Subqueries</a>).
+
+Let’s start by duplicating our query:
+<div>
+<pre style="padding-left: 30px;">SELECT
+ [Customer Name],
+ [Order Date],
+ COUNT([Order ID]) AS [Orders],
+ SUM(Sales) AS [Sales],
+ ROW_NUMBER() OVER (PARTITION BY [customer name] ORDER BY [Customer Name], [Order Date]) AS ID
+
+FROM [Orders] 
+GROUP BY [Customer Name], [Order Date]
+
+SELECT
+ [Customer Name],
+ [Order Date],
+ COUNT([Order ID]) AS [Orders],
+ SUM(Sales) AS [Sales],
+ ROW_NUMBER() OVER (PARTITION BY [customer name] ORDER BY [Customer Name], [Order Date]) AS ID
+
+FROM [Orders] 
+GROUP BY [Customer Name], [Order Date]</pre>
+</div>
+<span lang="EN-US">Now let’s turn each of them into a subquery with a join in between. In the following, I’ll highlight the added SQL <strong><span style="color: #ff0000;">in bold and red</span></strong>.</span>
+<div>
+<pre style="padding-left: 30px;"><strong><span style="color: #ff0000;">(</span></strong>SELECT
+ [Customer Name],
+ [Order Date],
+ COUNT([Order ID]) AS [Orders],
+ SUM(Sales) AS [Sales],
+ ROW_NUMBER() OVER (PARTITION BY [customer name] ORDER BY [Customer Name], [Order Date]) AS ID
+
+FROM [Orders] 
+GROUP BY [Customer Name], [Order Date]<strong><span style="color: #ff0000;">) as [o1]</span>
+
+<span style="color: #ff0000;">LEFT JOIN</span>
+
+<span style="color: #ff0000;">(</span></strong>SELECT
+ [Customer Name],
+ [Order Date],
+ COUNT([Order ID]) AS [Orders],
+ SUM(Sales) AS [Sales],
+ ROW_NUMBER() OVER (PARTITION BY [customer name] ORDER BY [Customer Name], [Order Date]) AS ID
+
+FROM [Orders] 
+GROUP BY [Customer Name], [Order Date]<strong><span style="color: #ff0000;">) as [o2]</span></strong></pre>
+</div>
+Basically, we are aliasing the subqueries as o1 and o2. Then, as Klaus did earlier, we are performing a left join so we can be sure we don’t drop the first record.
+
+We now need to add in our ON clause.
+<div>
+<pre style="padding-left: 30px;">(SELECT
+ [Customer Name],
+ [Order Date],
+ COUNT([Order ID]) AS [Orders],
+ SUM(Sales) AS [Sales],
+ ROW_NUMBER() OVER (PARTITION BY [customer name] ORDER BY [Customer Name], [Order Date]) AS ID
+
+FROM [Orders] 
+GROUP BY [Customer Name], [Order Date]) as [o1]
+
+LEFT JOIN
+
+(SELECT
+ [Customer Name],
+ [Order Date],
+ COUNT([Order ID]) AS [Orders],
+ SUM(Sales) AS [Sales],
+ ROW_NUMBER() OVER (PARTITION BY [customer name] ORDER BY [Customer Name], [Order Date]) AS ID
+
+FROM [Orders] 
+GROUP BY [Customer Name], [Order Date]) as [o2]
+
+<strong><span style="color: #ff0000;">ON [o1].[customer name] = [o2].[customer name] and [o1].[ID] = [o2].[ID]+1</span></strong></pre>
+</div>
+So we now have two sub-queries that we are joining together. But we haven’t specified any fields to pull back from this big mess, so let’s do that now:
+<div>
+<pre style="padding-left: 30px;"><strong><span style="color: #ff0000;">SELECT </span>
+<span style="color: #ff0000;"> [o1].[Customer Name], </span>
+<span style="color: #ff0000;"> [o1].[Order Date], </span>
+<span style="color: #ff0000;"> [o1].[Orders], </span>
+<span style="color: #ff0000;"> [o1].[Sales], </span>
+<span style="color: #ff0000;"> [o2].[Order Date] as [LagDate]</span>
+
+<span style="color: #ff0000;">FROM</span></strong>
+
+(SELECT
+ [Customer Name],
+ [Order Date],
+ COUNT([Order ID]) AS [Orders],
+ SUM(Sales) AS [Sales],
+ ROW_NUMBER() OVER (PARTITION BY [customer name] ORDER BY [Customer Name], [Order Date]) AS ID
+
+FROM [Orders] 
+GROUP BY [Customer Name], [Order Date]) as [o1]
+
+LEFT JOIN
+
+(SELECT
+ [Customer Name],
+ [Order Date],
+ COUNT([Order ID]) AS [Orders],
+ SUM(Sales) AS [Sales],
+ ROW_NUMBER() OVER (PARTITION BY [customer name] ORDER BY [Customer Name], [Order Date]) AS ID
+
+FROM [Orders] 
+GROUP BY [Customer Name], [Order Date]) as [o2]
+
+ON [o1].[Customer Name] = [o2].[Customer Name] and [o1].[ID] = [o2].[ID]+1</pre>
+</div>
+<span lang="EN-US">And that should do it. If we use this custom SQL in Tableau, we’ll get the results we’re looking for:</span>
+
+<img class="alignnone size-full wp-image-657" src="../images/wp-content__uploads__2019__03__View-Data-SuperstoreUS-2019-03-11-20-49-58.jpg" alt="View Data:  SuperstoreUS 2019-03-11 20-49-58.jpg" width="1536" height="838">
+
+And, again, we can calculate the difference using &nbsp;[order date]-[LagDate].
+
+<img class="alignnone size-full wp-image-658" src="../images/wp-content__uploads__2019__03__Tableau-blog-ken-2019-03-11-20-55-50.jpg" alt="Tableau - blog ken 2019-03-11 20-55-50.jpg" width="1598" height="1174">
+<h3>The Tableau Prep-Approach</h3>
+Okay, so that’s one method, but that SQL query is pretty ugly and not everyone is adept at SQL, so is there another method we can use that avoids custom SQL altogether? Enter Tableau Prep!
+
+Unfortunately, Tableau Prep does not yet have the ability to create a row number (if you’d like to have this feature, give the following idea a vote: <a href="https://community.tableau.com/ideas/8714">Add Record ID / Index feature in Tableau Prep</a>), so we’re going to have to do something a bit more creative. Let’s start by connecting to our Orders table, then we’ll aggregate Sales and Order Count by Customer Name and Order Date.
+
+<img class="alignnone size-full wp-image-667" src="../images/wp-content__uploads__2019__03__Prep1.png" alt="Prep1" width="1519" height="848">
+
+Now we’re going to self-join the aggregate to itself, grabbing all previous records. To do that, we’ll first create a new branch (essentially a copy of the aggregated data). Then we’ll join like this:
+
+<img class="alignnone size-full wp-image-668" src="../images/wp-content__uploads__2019__03__Prep2.png" alt="Prep2" width="1519" height="848">
+
+This will result in a list of each customer’s order dates, along with all of that customer’s previous order dates.
+
+Next, after removing some unnecessary fields and renaming others, we’ll find the maximum <strong>Previous Order Date&nbsp;</strong>for each Customer Name and Order Date.
+
+<img class="alignnone size-full wp-image-669" src="../images/wp-content__uploads__2019__03__Prep3.png" alt="Prep3" width="1519" height="848">
+
+This will give us a list of the order dates immediately <em>before&nbsp;</em>the order date we’re looking at.
+
+Next, we’ll left join this back to the previous set of data.
+
+<img class="alignnone size-full wp-image-670" src="../images/wp-content__uploads__2019__03__Prep4.png" alt="Prep4" width="1519" height="848">
+
+This will eliminate all those extraneous previous date records, leaving us with only one record that contains the customer name, order date, and information from immediately previous order.
+
+Finally, we’ll do some cleanup to remove unnecessary fields, then we’ll output to a hyper data file.
+
+<img class="alignnone size-full wp-image-671" src="../images/wp-content__uploads__2019__03__Prep5.png" alt="Prep5" width="1519" height="848">
+
+The result should look just like the custom SQL we used earlier.
+
+<img class="alignnone size-full wp-image-672" src="../images/wp-content__uploads__2019__03__Results.png" alt="Results.PNG" width="767" height="571">
+
+And it works!
+
+<img class="alignnone size-full wp-image-675" src="../images/wp-content__uploads__2019__03__Tableau-blog-ken-2019-03-12-15-44-28.jpg" alt="Tableau - blog ken 2019-03-12 15-44-28" width="2322" height="1116">
+
+If you’re interested in seeing this Tableau Prep flow, feel free to <a href="https://www.amazon.com/clouddrive/share/JHZSF2tmtJ9v7v7n8yf4pcvb0evguM3nEtouGL0CK5w">download it here</a>.
+<h3>Conclusion</h3>
+To wrap up my little piece of this, I will just reiterate how much I love this approach. It’s quite powerful and has lots of use cases. For example, a common need is to compare data from the current and previous month (or year). This can be done in lots of different ways, including LOOKUP table calculations, LODs, etc., but in some cases, the self-join method will work as well. And this method can really help to eliminate some of the pain of table calcs and LODs.
+
+We both hope that you enjoyed reading and find own use cases for this!
+
+Klaus &amp; Ken
+<div></div>
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

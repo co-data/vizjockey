@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Encoding Change in Tableau Line Charts · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">July 31, 2019 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Encoding Change in Tableau Line Charts</h1>
+    <div class="post-cats"><span class="cat-tag">Chart Types</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>Ok, this is probably not a big thing, but I have been thinking about it for quite a while now: How can I encode change in line charts accurately?</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Wait: Encoding change in line charts?</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Change is of course already encoded in line charts. For example, when we look at Superstore sales by month we can see the change: when the line goes down, we have a negative change compared to the previous month and when the line goes up, we have a positive change.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":790} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__07__1.jpg" alt="1" class="wp-image-790"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p><span style="font-size: inherit;">Everyone can read a line chart, so again: not a big thing.</span></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>So, what is this all about? When you want to highlight certain months&nbsp;<span style="color: var(--color-text);">now,</span><span style="color: var(--color-text);">&nbsp;for example all months with negative change compared to the previous month, and you want to use color for this, then you will get something like this:</span></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":792} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__07__2-1.jpg" alt="2" class="wp-image-792"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>For me, change is happening between two marks, the change between January and February for example is happening between 1 and 2.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>But in the default, Tableau isn't able to display this accurately, because the change is calculated in February, and the February mark starts between 1 and 2 and ends between 2 and 3. That's why you see a lot of red between February and March, although the change between February and March is positive. This does make sense when you know how Tableau works, but this might be confusing to your audience nevertheless.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>And we have the same problem for the step line type by the way:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":794} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__07__4.jpg" alt="4.jpg" class="wp-image-794"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>When I was chatting about this with <strong>Chris Love</strong>, he pointed out, that the common way to deal with this would be to add a second chart to show the change:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":795} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__07__5.jpg" alt="5" class="wp-image-795"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Ok, this is a great fall back option, but for this blogpost I'd like to share two ways to encode the change in the line chart itself.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Let's start with the easier one.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Step Line Type</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>For the step line type, I'm thinking of something like this:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Old:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":794} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__07__4.jpg" alt="4" class="wp-image-794"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>New:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":797} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__07__6-1.jpg" alt="6.jpg" class="wp-image-797"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I'm again highlighting the months with a negative change, but the gradient has gone.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>How can this be done:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>To highlight my months I've built my step line chart manually.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":799} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__07__7-1.jpg" alt="7.jpg" class="wp-image-799"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Manually means, that I didn't use the step line typ, but brought in two marks for each month, the sales from the previous month and the sales from the current month. For the previous sales, I used this formula:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":800} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__07__9.jpg" alt="9.jpg" class="wp-image-800"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The coloring is happening on a second axis:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":801} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__07__8.jpg" alt="8" class="wp-image-801"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I then created a dual axis and that's it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>You can create something similar, using a jump line on the first axis and the gantt mark for the second axis. But I prefer the line mark for both, because it's easier to change the size of the lines and to label the "change-lines" at the start or at the end of the line, which is different for negative and positive changes.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Regular Line Type</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>For the regular line type, I'm thinking of something like this:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Old:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":792} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__07__2-1.jpg" alt="2" class="wp-image-792"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>New:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":803} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__07__10-1.jpg" alt="10.jpg" class="wp-image-803"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>To create this, it needs quite a hack. I won't go into all the details here, but will only mention the key steps to create it. I've uploaded a workbook on <a href="https://public.tableau.com/profile/klaus.schulte#!/vizhome/EncodingChangeinLineCharts/EncodingChangeinLineCharts" target="_blank" rel="noopener noreferrer">Tableau Public</a>, feel free to reverse engineer it!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The basic idea it to add extra points on the left and on the right side for each month. I therefore tripled the data and calculated a "month position" in a first step:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":805} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__07__11.jpg" alt="11.jpg" class="wp-image-805"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:shortcode -->
+[placing]
+<!-- /wp:shortcode -->
+
+<!-- wp:paragraph -->
+<p> is a parameter to vary the distances between my original and my extra points.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For my three copies of the data, I then calculated variable sales:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":806} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__07__13.jpg" alt="13" class="wp-image-806"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>When I now set the parameter at for example 0.3, you can see that all the transitions from grey to red and red to grey are happening between my original and my extra points, but never between two of my extra points.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":807} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__07__14.jpg" alt="14.jpg" class="wp-image-807"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>To get my clean line chart, I'm setting the parameter at a very small value of for example 0.000001. The transitions become invisible and I finally have what I want.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":808} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__07__12.jpg" alt="12" class="wp-image-808"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>As promised: quite a hack, but there might be a few good use cases for this, especially for the step line chart which can be created very easily.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Hope you enjoyed reading and that you'll find own use cases for this.</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Viz-in-Label Treemaps in Tableau · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">February 02, 2020 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Viz-in-Label Treemaps in Tableau</h1>
+    <div class="post-cats"><span class="cat-tag">Chart Types</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>I've been experimenting with Viz-in-Labels lately like in my 9M Profit Bridge on Deutsche Bank's financial report data or my custom treemap on Tableau's superstore data.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2088,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__02__Deutsche-Bank-9M-2019-Profit-Bridge.jpg" alt="" class="wp-image-2088"/><figcaption>Deutsche Bank 9M Profit Bridge <a rel="noreferrer noopener" aria-label=" (opens in a new tab)" href="https://public.tableau.com/profile/klaus.schulte#!/vizhome/DeutscheBank9M2019ProfitBridge/DeutscheBank9M2019ProfitBridge" target="_blank">https://public.tableau.com/profile/klaus.schulte#!/vizhome/DeutscheBank9M2019ProfitBridge/DeutscheBank9M2019ProfitBridge</a></figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:html -->
+<div class="tableauPlaceholder" id="viz1580669257552" style="position: relative"><noscript><a href="#"><img alt=" " src="https://public.tableau.com/static/images/Cu/CustomTreemapSuperstoreSales/CustomTreemap/1_rss.png" style="border: none"></a></noscript><object class="tableauViz" style="display:none;"><param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F"> <param name="embed_code_version" value="3"> <param name="site_root" value=""><param name="name" value="CustomTreemapSuperstoreSales/CustomTreemap"><param name="tabs" value="no"><param name="toolbar" value="yes"><param name="static_image" value="https://public.tableau.com/static/images/Cu/CustomTreemapSuperstoreSales/CustomTreemap/1.png"> <param name="animate_transition" value="yes"><param name="display_static_image" value="yes"><param name="display_spinner" value="yes"><param name="display_overlay" value="yes"><param name="display_count" value="yes"><param name="filter" value="publish=yes"></object></div>                <script type="text/javascript">                    var divElement = document.getElementById('viz1580669257552');                    var vizElement = divElement.getElementsByTagName('object')[0];                    vizElement.style.width='1px';vizElement.style.height='1px';                    var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>
+<!-- /wp:html -->
+
+<!-- wp:image {"id":2156,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__02__Custom-Treemaps-2.jpg" alt="" class="wp-image-2156"/><figcaption>Custom Treemaps in Tableau<br><a href="https://public.tableau.com/profile/klaus.schulte#!/vizhome/CustomTreemapSuperstoreSales/CustomTreemap" target="_blank" rel="noreferrer noopener" aria-label=" (opens in a new tab)">https://public.tableau.com/profile/klaus.schulte#!/vizhome/CustomTreemapSuperstoreSales/CustomTreemap</a></figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Viz-in-Label (or Viz-in-Marks) is a technique to visualize more than one data relationship at once. In both visualizations above, the chosen primary chart types (waterfall and treemap) are visualizing part-to-whole. In the first example, little sparkbars show change over time, in the second example horizontal sparkbars show ranking/magnitude of sub-categories. In both examples viz-in-label give additional context to the primary chart. Unfortunately however, unlike viz-in-tooltip, there is no such functionality in the Tableau standard.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This post will guide you through the steps to create one of the examples, the custom treemap with viz-in-label.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>1 Data</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>This example is using Tableau's superstore data. I aggregated sales on sub-category level and included category for additional context and saved this data to an excel file.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2093,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__02__Superstore_data.jpg" alt="" class="wp-image-2093"/><figcaption>Superstore Data</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>While it isn't possible in Tableau to create custom treemaps out of the box, I had to get the treemap coordinates from outside Tableau. Therefore, I uploaded the data to R and used this little script to get my coordinates:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>library(ggplot2)
+library(treemapify)
+library(readxl)
+library(writexl)
+
+# Getting Treemap Coordinates ----
+
+superstore &lt;- read_excel("Superstore_data.xlsx")
+superstore
+
+treemap_coords &lt;- treemapify(superstore, area="Sales", start = "topleft", subgroup = "Category", subgroup2 = "SubCategory")
+treemap_coords
+
+write_xlsx(treemap_coords, "treemap_coords.xlsx")</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:image {"id":2095,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__02__treemap_coords.jpg" alt="" class="wp-image-2095"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Next step was to bring my data back to Tableau and it eventually needed this data model to execute my idea. No worries, I will guide you through this model step-by-step.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2096,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__02__datamodel.jpg" alt="" class="wp-image-2096"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2>2 Self Join</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>First step was to join the superstore data with itself. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2098,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__02__self.jpg" alt="" class="wp-image-2098"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>This allowed me to create the little sparkcharts at a later step. For demonstrating purposes, this is what it looks for example like, when you bring in both Sub Categories and Sales from the second table: 17 identical charts for each Sub Category.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2100,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__02__sparkcharts.jpg" alt="" class="wp-image-2100"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2>3 Creating the Sparkbars</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>To place my sparkbars, I'm using the <a rel="noreferrer noopener" aria-label="Get-Rid-of-the-Grid technique (opens in a new tab)" href="https://vizjockey.wpcomstaging.com/2019/01/14/get-rid-of-the-grid-variable-grid-charts-in-tableau/" target="_blank">Get-Rid-of-the-Grid technique</a>. To do so, I had to calculate some xy-coordinates based on my treemap coordinates:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2102,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__02__coords.jpg" alt="" class="wp-image-2102"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I wanted to place my sparkbars to be placed in the top left corner of each area. Therefore, I calculated the minimum x and maximum y depending on the level (Parameter "Level" 1 (Category) or 2 (Sub Category)) I wanted to display.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2107,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__02__y.jpg" alt="" class="wp-image-2107"/><figcaption>For the y-values (I had to do the same with min for the x values)</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>3.1 Y-Coordinates</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Starting from Ymax I subtracted for each member of my selected level (category/sub category) a fixed height for each bar based on a parameter Height, the maximum number of possible bars which is the distinct number of sub-categories, and index of the selected level. The parameter 'PositioningY' helped me to place the charts at a later stage.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2106,"width":580,"height":331,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large is-resized"><img src="../images/vizjockey.com__wp-content__uploads__2020__02__y_spark.jpg" alt="" class="wp-image-2106" width="580" height="331"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>3.2 X-Coordinates</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>For the x-coordinates I started from my calculated Xmin and added Sales as a percentage of total (Sales_rel). I implemented a parameter Length bars to play with the length of the bars and again a parameter 'PositioningX' to place the charts at a later stage.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2109,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__02__x_spark-1.jpg" alt="" class="wp-image-2109"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>3.3 Building the View</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I wanted to have the view switchable between Category and Sub Category level, thus I first created two dimensions Level 1 and Level 2:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2112,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__02__l1.jpg" alt="" class="wp-image-2112"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":2113,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__02__l2.jpg" alt="" class="wp-image-2113"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>After bringing these two fields on detail, x on columns, and y on rows, I just had to set my index-table calculation accordingly to get a first result:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2115,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__02__sparkchart1.jpg" alt="" class="wp-image-2115"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Then sorting the Level 2 dimension based on Sales in descending order and we're almost there.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2117,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__02__sparkchart2.jpg" alt="" class="wp-image-2117"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>For a first interim result (we have to get rid of this step again at a later stage) I'm creating a combined axis with a second x (spark) to define the 0-positions for the sparkbars.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2118,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__02__x2.jpg" alt="" class="wp-image-2118"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Adding a boolean calculation to color the bars, ...</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2119,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__02__bool.jpg" alt="" class="wp-image-2119"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>...changing the mark to lines. and putting measure names on detail gives us this for sub categories...</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2121,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__02__sparkchart3.jpg" alt="" class="wp-image-2121"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>...and this for categories.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2122,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__02__sparkchart4.jpg" alt="" class="wp-image-2122"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Nice!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>4 Creating the Treemap</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3>4.1 Data and Calc</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>First step to create the treemap is to densify the data. I therefore created this simple model data set and built the Cartesian product with the data already in.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2125,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__02__model1.jpg" alt="" class="wp-image-2125"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":2126,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__02__model3.jpg" alt="" class="wp-image-2126"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>In addition to Xmin and Ymax which were already calculated in step 3 I also needed to calculate Xmax and Ymin the same way.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Then x (tree) and y (tree) could be calculated with simple CASE statements.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2127,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__02__x-tree.jpg" alt="" class="wp-image-2127"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":2130,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__02__y-tree-1.jpg" alt="" class="wp-image-2130"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>4.2 Creating the View</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>With x on columns, y on rows, Level 1 on details, PointOrder on path, and selecting the polygon mark, putting together the view is pretty straight forward.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2131,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__02__tm1.jpg" alt="" class="wp-image-2131"/><figcaption>For category level</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":2132,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__02__tm2.jpg" alt="" class="wp-image-2132"/><figcaption>For sub category level</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2>5 Bringing everything together</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3>5.1 Data and Calcs</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>For bringing everything together, I brought in a second model called layer...</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2134,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2020__02__layer.jpg" alt="" class="wp-image-2134"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>...and again joined this data with the already existing data.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2135,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__02__model4.jpg" alt="" class="wp-image-2135"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p><em>(To sum it up: at this point we have 17 (from the self-join) x 4 (from the treemap model) x 3 (from the layer model) = 204 copies of the data in.)</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Based on these three layers I could define my joint X:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2137,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__02__x-both.jpg" alt="" class="wp-image-2137"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I also had to define my sparkchart Y for Layer 1 &amp; 3, but not for the treemap Y, because sparkbars and treemap are using separate axes.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2142,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__02__yy.jpg" alt="" class="wp-image-2142"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>5.2 Creating the View</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The views can now be created like shown before.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For the treemap:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2143,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__02__5_1.jpg" alt="" class="wp-image-2143"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>And for the sparkbars:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2144,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__02__5_2.jpg" alt="" class="wp-image-2144"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Creating a dual axis and we are there:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2146,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__02__5_3.jpg" alt="" class="wp-image-2146"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2>6 Summary</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>From this point, everything else is just doing the formatting and placing everything with the parameters. I used the 0-position of my first "bars" for the labelling, therefore I had to calculate some additional fields. And I also hid the sparkbars for the smallest areas based on a parameter. You can find in in the workbook on Tableau Public.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Thanks for reading, please reach out to me for further questions here in the comments or on Twitter (<a href="http://twitter.com/profdrkschulte" target="_blank" rel="noreferrer noopener" aria-label="@ProfDrKSchulte (opens in a new tab)">@ProfDrKSchulte</a>).</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

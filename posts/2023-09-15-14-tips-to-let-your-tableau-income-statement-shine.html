@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>14 Tips to Let Your Tableau Income Statement Shine · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">September 15, 2023 &nbsp;·&nbsp; vizjockey</div>
+    <h1>14 Tips to Let Your Tableau Income Statement Shine</h1>
+    <div class="post-cats"><span class="cat-tag">P&amp;L</span><span class="cat-tag">Table Calculations</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>I recently shared my makeover of the Tableau Income Statement (+Budget) accelerator on LinkedIn and on <a href="https://public.tableau.com/app/profile/klaus.schulte/viz/IncomeStatementBudget/IncomeStatementBudget">Tableau Public</a>. It's a pure Tableau viz, without any data preparation or map layers in place.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3540,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2023__09__Income-Statement-Budget-1024x664.png" alt="" class="wp-image-3540"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I have used several tricks here, to achieve this layout in a one sheet view and I'm happy to share them all 🤓.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">1 Fake Axis</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I create fake axes to being able to bring text columns between my visualizations and to format and design them to my preference. Not possible with default Tableau text tables.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3542,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2023__09__fake-axis-1024x225.png" alt="" class="wp-image-3542"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">2 Fake Axis with two columns</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Building a dual fake axis with different values and a corresponding alignment of the text will allow you to create two sub-columns within one column of your table.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3550,"width":416,"height":365,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full is-resized"><img src="../images/wp-content__uploads__2023__09__two-columns-fake-axis.png" alt="" class="wp-image-3550" style="width:416px;height:365px" width="416" height="365"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">3 Customized Header Tags</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I'm using COUNTD([KPI Breakdown] and FIRST() and LAST() to create customized Header Tags from different fields, including customized total tags without the need to duplicate the data.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3545,"width":508,"height":621,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full is-resized"><img src="../images/wp-content__uploads__2023__09__Header-tags.png" alt="" class="wp-image-3545" style="width:508px;height:621px" width="508" height="621"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">4 Customized Total Formats</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I'm using default total formatting from the format pane to format my totals differently from my other table rows (font size, font style, shading)</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3548,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2023__09__customized-total-formatting-1024x121.png" alt="" class="wp-image-3548"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">5 Fake Field Labels for Columns</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I use the title to create fake field labels for my columns.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3552,"width":541,"height":211,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large is-resized"><img src="../images/wp-content__uploads__2023__09__fake-field-labels-for-columns-1024x399.png" alt="" class="wp-image-3552" style="width:541px;height:211px" width="541" height="211"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">6 Different Mark Formatting/Font Color for Rows and Totals</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Based on my header definition in 3 I'm applying different mark formatting for my rows and my totals.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:gallery {"linkTo":"none"} -->
+<figure class="wp-block-gallery has-nested-images columns-default is-cropped"><!-- wp:image {"id":3554,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2023__09__color_bars-1024x695.png" alt="" class="wp-image-3554"/></figure>
+<!-- /wp:image --></figure>
+<!-- /wp:gallery -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">7 Add Performance Logic to Mark Formatting</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I'm also combining my mark formatting with my main performance logic (here: change in margin) to point my audience to the most important rows (smaller share, less efficient).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3557,"width":290,"height":496,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full is-resized"><img src="../images/wp-content__uploads__2023__09__color_bars2-1.png" alt="" class="wp-image-3557" style="width:290px;height:496px" width="290" height="496"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">8 Time Series</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>That's the hardest part. To add time series to your table when having two continuous fields on rows and columns, you need to normalize the data first, and then use SIZE() to define a different y-value for the time series than for all your other (one-mark) columns. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3561,"width":568,"height":316,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large is-resized"><img src="../images/wp-content__uploads__2023__09__trendcharts-1024x570.png" alt="" class="wp-image-3561" style="width:568px;height:316px" width="568" height="316"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">9 Multi Metric Time Series</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>No, this is the hardest part. To create a dual axis chart with two different metrics (current year and prior year), SIZE() is not enough to tell Tableau where to use which metric. Smart people like Ludovic Tavernier and Samual Parsons came up with a <a href="https://www.youtube.com/watch?v=Z6UEe1DdWUw&amp;t=720s">dimension test</a>. This is what I used here.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3563,"width":517,"height":355,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large is-resized"><img src="../images/wp-content__uploads__2023__09__dimension-test-1024x703.png" alt="" class="wp-image-3563" style="width:517px;height:355px" width="517" height="355"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">10 Normalizing Across Metrics</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>To create my dual axis two-metric time series with normalized data I needed to normalize across these two metrics. Did you know that MAX or MIN don't aggregate in this case, but give your the max-/min value even for aggregates? Fascinating...</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3566,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2023__09__normalizing-across-metrics-1-1024x506.png" alt="" class="wp-image-3566"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">11 Waterfall Chart</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>My favorite part: to create the waterfall chart in this set up with two continuous fields on rows and columns, we need to use the bar mark type instead of the gantt mark type.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3568,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2023__09__waterfall-1024x661.png" alt="" class="wp-image-3568"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">12 Fake Zero Lines</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Add a reference line to your fake axis with a constant of 0 to create a fake zero line.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3559,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2023__09__fake-zero-1024x349.png" alt="" class="wp-image-3559"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">13 Custom Sub-Totals</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>To show normal sums for your table rows and a cumulative result for your totals on sub total level (Gross Profit, EBIT, Net Income), you need to make your metric a running sum, and compute using the sub total dimension (see also this <a href="https://vizjockey.wpcomstaging.com/2020/03/07/adding-custom-sub-totals-in-tableau/">blog</a>).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3574,"width":597,"height":340,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large is-resized"><img src="../images/wp-content__uploads__2023__09__custom-sub-totals-1024x583.png" alt="" class="wp-image-3574" style="width:597px;height:340px" width="597" height="340"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">14 Customized Signs</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Since I'm calculating my Totals in the table, I need my values with negative and positive signs. To hide the negative sign in the view, I'm using a custom number format.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3570,"width":599,"height":535,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large is-resized"><img src="../images/wp-content__uploads__2023__09__Signs-1024x914.png" alt="" class="wp-image-3570" style="width:599px;height:535px" width="599" height="535"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":3572,"width":614,"height":378,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full is-resized"><img src="../images/wp-content__uploads__2023__09__sign.png" alt="" class="wp-image-3572" style="width:614px;height:378px" width="614" height="378"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>That's a lot, isn't it?</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For a deeper dive, I recommend reading this great <a href="https://rosariogaunag.wordpress.com/2023/09/05/profit-loss-advanced-table/">blog by Rosario Gauna</a> where she also shares lots of tips and tricks. For a deeper dive into all things "visual table" I can also point you to Steve Adams' and my "EAT Tables" course materials which are available <a href="https://email.lc.vizdj.com/c/eJxskTuP00AUhX-Npxtr3o9iCrQiQgtBUIDQNtY87hCTCWPZ40TJr0dOwaZIc4uje77iO3EYkytx-XbZv4TXl9urWq8_vn5ZP6PkNJPUWASOKiskUYJaBCc_lqFdJ3CXOh9zqZeHbINpYMnbwLHQ2-HJY0N0xiJ4KRPIZLJ-rCwNpq0HhoYInGFuqcZCGMAhgME-ZEuIz5YZjQ7OStBaqqA0o9oo0BCJz5SLLKS0nqHRMcI4sZQRQzkXfeBEBrBW-5RFNroTpMT-PN7Snz7WEyru0Nq0dPxDx3Yd2zUfCvj1_aNjO_AN3_MFl_EMeIZY5zT-_b2gUu8OP9Kq5M9Pb_vSpr0c336p7zOa3bH4demXeFhLg06QWHHyzfcJUHPQhv8Sm9tATynNxXoano30LwAA__-viY8m">here</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Thanks for reading! Feel free to add comments here, you can also find me on <a href="https://www.linkedin.com/in/klaus-schulte-006891169/">LinkedIn</a>!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p></p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

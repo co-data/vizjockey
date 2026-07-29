@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adding Custom Sub-Totals in Tableau · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">March 07, 2020 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Adding Custom Sub-Totals in Tableau</h1>
+    <div class="post-cats"><span class="cat-tag">Business</span><span class="cat-tag">Collaborations</span><span class="cat-tag">Table Calculations</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:heading -->
+<h2>Introduction</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>When it comes to visualizing financial data, it is often required to combine cumulative and non-cumulative values in one visualization (and yes: tables are also visualizations 🤓), like for example in a Profit &amp; Loss statement.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2181,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__03__Bild-herunterladen-8.png" alt="" class="wp-image-2181"/><figcaption><a href="https://public.tableau.com/profile/klaus.schulte#!/vizhome/PuL/Dashboard1">https://public.tableau.com/profile/klaus.schulte#!/vizhome/PuL/Dashboard1</a></figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>While positions like revenues, cost of sales, selling expenses or income taxes are non-cumulative, we also have sub-totals like gross profit, operating profit (EBIT), profit before income taxes (EBT) and net profit, which are cumulative on sub-total level. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Unfortunately, we cannot combine both - non-cumulative positions and cumulative sub-totals - in the Tableau default. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>If we would go for normal aggregations (typically 'sum' of something), then we would also have normal aggregations for the sub-totals.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2183,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__03__aggregations.jpg" alt="" class="wp-image-2183"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>If we would go for running sums, it would look like this:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2185,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__03__running-sum.jpg" alt="" class="wp-image-2185"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I wrote about the<a href="https://vizjockey.wpcomstaging.com/2019/09/20/visualizing-pl-statements-in-tableau/" target="_blank" rel="noreferrer noopener" aria-label=" special context of visualizing financial data (opens in a new tab)"> special context of visualizing financial data</a> before and I also know a lot of finance people personally. And from all what I know, these people will never ever accept neither the first nor the second solution.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A typical workaround would be to integrate the sub-totals in the data source. In this blog however, I would like to introduce four ways to solve the problem described and to combine normal aggregations for the positions and running sums for the sub-totals.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>1 Custom Sub-Totals with Data Densification</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The easiest and quickest way to solve this task is to densify the data and to bring in a second copy.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2187,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__03__dd.jpg" alt="" class="wp-image-2187"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Based on these table names you can then define a dimension 'copy' which can be 1 or 2.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Next step is to define a new position...</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2188,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__03__dd_posNew.jpg" alt="" class="wp-image-2188"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>...and the adjusted value:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2190,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__03__dd_value_new.jpg" alt="" class="wp-image-2190"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>And that's it!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2191,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__03__dd_final.jpg" alt="" class="wp-image-2191"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2>2 Custom Sub-Totals with Internal Data Densification</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The first solution requires data densification. Sometimes you are not able to densify the data, for example when the data source is pulled from a Tableau Server and the data engineering guy is just not available (for you).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><a rel="noreferrer noopener" aria-label="Internal Data Densification (opens in a new tab)" href="https://vizjockey.wpcomstaging.com/2019/09/05/manifesto-of-internal-data-densification/" target="_blank">Internal Data Densification</a> is a technique to densify the data within an existing data source. To apply Internal Data Densification, it needs granular data to be able to create (in this particular use case) two partitions on aggregated level.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>In my sample data, I have P&amp;L data on month level and would like to visualize the P&amp;L on year level. To get the necessary two partitions or copies, I'm using the month dimension and the modulus function:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2193,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__03__Idd.jpg" alt="" class="wp-image-2193"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Based on this field, I'm again able to define my position_new and my value_new. Compared to the data densification solution, I have to use Fixed-LODs for the new value.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2195,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__03__idd1.jpg" alt="" class="wp-image-2195"/><figcaption><br></figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":2196,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__03__idd2.jpg" alt="" class="wp-image-2196"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The result should be the same :)</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2197,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__03__Idd_final.jpg" alt="" class="wp-image-2197"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2>3 Custom Sub-Totals with Table Calculations</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>When I teased this blog post on Twitter earlier this week, Zen Master Rody Zakovich came up with a third solution I have never thought of and which I think is just amazing.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2201,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__03__IMG_9852.jpg" alt="" class="wp-image-2201"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Drawing on the example of Superstore Sales, Rody is using First() and Last() to create his Sales_adjusted.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2202,"width":595,"height":243,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large is-resized"><img src="../images/vizjockey.com__wp-content__uploads__2020__03__IMG_5E1D8277174B-1.jpeg" alt="" class="wp-image-2202" width="595" height="243"/><figcaption>by Rody Zakovich/<a href="http://twitter.com/rodyzakovich" target="_blank" rel="noreferrer noopener" aria-label="@RodyZakovich (opens in a new tab)">@RodyZakovich</a></figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>However, for my P&amp;L use case the solution with floating text boxes for the labels wouldn't work when switching between cost-of-sales- and total-cost-method because of different row lengths.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>4 Custom Sub-Totals with Table Calculations &amp; Labels</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Against this background, and based on Rody's solution, I could come up with a solution for the label problem.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2203,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__03__tc2.jpg" alt="" class="wp-image-2203"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>This solution is, however, um, quite hacky... :)</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>You can bring in a label on the text shelf which is calculated the same way like Rody's Sales_adj:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2205,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__03__tc3.jpg" alt="" class="wp-image-2205"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>With same blanks between this label and measure values you get something like this:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2206,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__03__tc4.jpg" alt="" class="wp-image-2206"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>To align the labels uniformly right-aligned, in a second step I added digits and thousands separators to compensate for the different length of the sales values.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2208,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__03__tc5.jpg" alt="" class="wp-image-2208"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Yes, this is wild. And I'm sorry for this. But it works :)</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2209,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__03__tc6.jpg" alt="" class="wp-image-2209"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>EDIT:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>After publishing the blog, Jeff Shaffer came up with a simpler and very elegant solution for the measure and for the label problem. Thanks Jeff! I recommend to use this approach instead of the solution descibed above.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":2217,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__03__jeff1.jpg" alt="" class="wp-image-2217"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":2218,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="../images/vizjockey.com__wp-content__uploads__2020__03__jeff2.jpg" alt="" class="wp-image-2218"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2>Wrap Up</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>In this post, I described four more or less hacky solutions to combine normal aggregations and table calculations in one visualization. Massive thanks to Rody Zakovich and Jeff Shaffer for their solutions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>You can find all the solution in this workbook on <a href="https://public.tableau.com/profile/klaus.schulte#!/vizhome/AddingCustomSub-Totals/CUSTOMSUB-TOTALSwithDATADENSIFICATION" target="_blank" rel="noreferrer noopener" aria-label="Tableau Public (opens in a new tab)">Tableau Public</a>:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div class="tableauPlaceholder" id="viz1583613596447" style="position: relative"><noscript><a href="#"><img alt=" " src="https://public.tableau.com/static/images/Ad/AddingCustomSub-Totals/CUSTOMSUB-TOTALSwithDATADENSIFICATION/1_rss.png" style="border: none"></a></noscript><object class="tableauViz" style="display:none;"><param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F"> <param name="embed_code_version" value="3"> <param name="site_root" value=""><param name="name" value="AddingCustomSub-Totals/CUSTOMSUB-TOTALSwithDATADENSIFICATION"><param name="tabs" value="yes"><param name="toolbar" value="yes"><param name="static_image" value="https://public.tableau.com/static/images/Ad/AddingCustomSub-Totals/CUSTOMSUB-TOTALSwithDATADENSIFICATION/1.png"> <param name="animate_transition" value="yes"><param name="display_static_image" value="yes"><param name="display_spinner" value="yes"><param name="display_overlay" value="yes"><param name="display_count" value="yes"></object></div>                <script type="text/javascript">                    var divElement = document.getElementById('viz1583613596447');                    var vizElement = divElement.getElementsByTagName('object')[0];                    if ( divElement.offsetWidth > 800 ) { vizElement.style.width='800px';vizElement.style.height='650px';} else if ( divElement.offsetWidth > 500 ) { vizElement.style.width='800px';vizElement.style.height='650px';} else { vizElement.style.width='100%';vizElement.style.height='750px';}                     var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>
+<!-- /wp:html -->
+
+<!-- wp:paragraph -->
+<p>I hope you enjoyed reading and that you find use cases for this. If you have questions, reach out to me in the comments below or on Twitter where you can find me under <a href="http://twitter.com/profdrkschulte" target="_blank" rel="noreferrer noopener" aria-label="@ProfDrKSchulte (opens in a new tab)">@ProfDrKSchulte</a>. </p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

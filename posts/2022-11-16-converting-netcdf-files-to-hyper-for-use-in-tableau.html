@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Converting NetCDF files to .hyper for use in Tableau · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">November 16, 2022 &nbsp;·&nbsp; mapsoverlord</div>
+    <h1>Converting NetCDF files to .hyper for use in Tableau</h1>
+    <div class="post-cats"><span class="cat-tag">Collaborations</span><span class="cat-tag">Data Engineering</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>Recently, Klaus Schulte asked for some help with wrestling NetCDF files into Tableau.&nbsp;To help out, I wrote up a little Python script to pull the data out and convert it to a .hyper file for use in Tableau and figured that I should go ahead and document how to work with NetCDF in Tableau and share the script that I wrote in case anyone else had a similar problem. So here it is. Thank you to Klaus for encouraging me to write this up and for proving many of the helpful tips for working with the NetCDF data in Tableau!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>In this blog post I'm going to talk more conceptually about the process and about how to deal with the data in Tableau, but if you want the technical details and a script to get you started with processing NetCDF data, the whole script with lots of annotation is up in a Jupyter notebook that you can read through, download, etc.: <a href="https://github.com/sarahbat/Tableau/tree/master/NetCDF" target="_blank" rel="noreferrer noopener"><strong>The Jupyer notebook is here!</strong></a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>What are NetCDF files?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3>About NetCDF files</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>NetCDF files are a special file format for storing array-oriented scientific data.&nbsp;&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Typically you'll have a grid of locations and then a number of attributes associated with each of those locations.&nbsp;For each attribute at each location you might have multiple measurements or time steps.&nbsp;The data gets complicated pretty fast!&nbsp;&nbsp;The&nbsp;<a target="_blank" href="https://www.unidata.ucar.edu/software/netcdf/" rel="noreferrer noopener">UCAR web site on NetCDF&nbsp;</a>has all sorts of information about the file format, structure, and use cases!&nbsp;I highly recommend scrolling through if you have to create or deal with NetCDF files.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Here is a look at a grid of data with one time step and attribute from the NetCDF file Klaus shared with me - it's just a bunch of raster cells:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3355,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="../images/wp-content__uploads__2022__11__image.png" alt="" class="wp-image-3355"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Let's zoom in and see more of what this looks like - it's just a bunch of squares and each square has a value (or, in the case of a NetCDF, each square often has LOTS of values):</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3357,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="../images/wp-content__uploads__2022__11__image-1.png" alt="" class="wp-image-3357"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Can Tableau handle raster datasets?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>No, Tableau doesn't work directly with raster datasets, therefore we'll need to start by converting this data into a grid of POINTS (with latitude and longitude coordinates) so that we can map and analyze them in Tableau. What we want to end up with is a bunch of point locations - one to represent every cell in the NetCDF file. Something like this:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3358,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="../images/wp-content__uploads__2022__11__image-2.png" alt="" class="wp-image-3358"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>When we convert the data to points, we'll drop those into a big file so that we have a row in a table for each grid cell. In the case of this dataset, we have a 175 x 225 grid, so we'll have 39,375 rows to represent each individual point in the raster. That will be data for the whole grid, though, as we'll see in a bit, there may not be data values at each of these locations. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>So when we map it in Tableau some of these points won't show up. Why is this? Rasters are rectangular grids, but the area with data may be just a subset. In this case we have something like this - the grey dots are the "cells" (in Tableau these are really just point locations representing the center of the raster cell) without any recorded data values and the red dots are the "cells" where we have data recorded:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3359,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="../images/wp-content__uploads__2022__11__image-3.png" alt="" class="wp-image-3359"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>While the script that I wrote produces a .hyper table with the locations for all of the cells in the raster, you could streamline and just record the location for the cells that have valid data values. Since the geometry didn't add that much to the overall size of the resulting .hyper file I just left it all in.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>How do you bring NetCDF into Tableau?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>As I noted earlier, I put together a<a href="https://jupyter.org/" target="_blank" rel="noreferrer noopener">&nbsp;Jupyter notebook</a>&nbsp;with all of the steps and documentation and you can grab it&nbsp;<a href="https://github.com/sarahbat/Tableau/tree/master/NetCDF" target="_blank" rel="noreferrer noopener"><strong>here</strong></a><strong>.&nbsp;</strong>I'm not going to go into a lot of details about the script since you can look at the notebook, but I'll give a little bit of an overview of the process.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Handling NetCDFs in Python</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I used Python to convert the NetCDF into a Tableau .hyper file. There are two python libraries that make this really easy - one is&nbsp;<a href="https://pypi.org/project/netCDF4/" target="_blank" rel="noreferrer noopener">NetCDF4</a>, a special library for working with NetCDF files, and the other is the&nbsp;<a href="https://help.tableau.com/current/api/hyper_api/en-us/index.html" target="_blank" rel="noreferrer noopener">Tableau Hyper API.</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Using these libraries you can load up a NetCDF, obtain information on the variables and structure, then walk through the file and grab data for each location (the attributes &amp; the location information) and write it directly into a .hyper file. Since the geometry is constant (i.e., the grid doesn't change), you can create a .hyper file with TWO tables in it - one with just the geometry and one with the attributes. The nice thing about this is that you don't waste storage space with lots of copies of the same latitude ad longitude values.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>While the geometry table is relatively small (~39k rows), the attribute table becomes large quickly! The file that I was working with had 852 time steps, so when I grabbed ONE attribute for each location with valid data in the dataset (the red locations in the map above), I ended up with a table with 19,765,548 rows! We're starting to talk about some reasonably large data!!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Building the data model in Tableau</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>In the end, my hyper table gave me a structure like this, and I could link the attributes and geometry together with a simple relationship using an ID field. The ID field that I put in each table was just an indicator of the row and column for each cell, since that was a small and easy unique identifier:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3361,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__11__image-4-1024x245.png" alt="" class="wp-image-3361"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2>Things to note when working with the data in Tableau</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Convert data to Tableau spatial format</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I left the geometry values as latitude and longitude when I wrote the .hyper. You&nbsp;<em>could</em>&nbsp;convert those to Tableau spatial data points as part of the process of creating the .hyper, but it's not necessary since you can easily turn them into a point geometry in Tableau using a&nbsp;MakePoint(latitude, longitude)&nbsp;calculation. You can just drop that single geometry field on the map to visualize your data.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3363,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__11__image-5-1024x603.png" alt="" class="wp-image-3363"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Don't be surprised when you first add the geometry and see a set of points that extend beyond the "study area" of your data. Remember that a raster is a big rectangle so there may be many points that don't have data values. All you need to do is filter on the ID from your data table since that table only contains IDs for the cells with data!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3364,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="../images/wp-content__uploads__2022__11__image-6.png" alt="" class="wp-image-3364"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Convert time information to date format</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The data table likely has a LOT of time steps - filter to the one time step of interest before you map the data so that you just see that one value and not the sum of all attributes across all time steps in the dataset. Also note that the time step value is in&nbsp;<em>relative</em>&nbsp;terms - so in the example dataset the first data point is on January 1st, 1951. Therefore, we can calculate a proper date from the time field like this:&nbsp;DATE(DATEADD('day',[Time],#1951-01-01#)).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Add additional information about locations</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>You might also want to use a&nbsp;<a href="https://help.tableau.com/current/pro/desktop/en-us/maps_spatial_join.htm" target="_blank" rel="noreferrer noopener">spatial join</a>&nbsp;to bring in information about locations of interest, for instance if you wanted to just filter the results to a single state of Germany you can join in a spatial file with the boundaries of the German states, and use the state name to filter!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3366,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__11__image-7-1024x490.png" alt="" class="wp-image-3366"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Switch to polygon prepresentation</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Finally, the geometry comes in as&nbsp;<em>point</em>&nbsp;locations since we just have the latitude and longitude values. If you want a&nbsp;<em>polygon</em>&nbsp;representation that will fill in the space a little better you might consider using the&nbsp;<a href="https://help.tableau.com/current/pro/desktop/en-us/functions_functions_spatial.htm" target="_blank" rel="noreferrer noopener">Buffer</a>&nbsp;functionality in Tableau to transform your point geometries to polygons. To do this, you need to figure out a bit about the configuration of the grid. In the example dataset it was a 4x4km grid. If you set the buffer radius to 2km you will end up with polygon circles that will fill in the space nicely:&nbsp;BUFFER([geometry],2,'km')</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Wrap Up</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>When you put this all together you can start doing some fun analysis and exploration of your NetCDF data! Here's an example from Klaus, you can also check it out on <a href="https://public.tableau.com/app/profile/klaus.schulte/viz/DrreimKreisBorken/Drremonitor" target="_blank" rel="noreferrer noopener">Tableau Public</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3370,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__11__image-9-853x1024.png" alt="" class="wp-image-3370"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Let us know what you do with NetCDF files in Tableau!</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

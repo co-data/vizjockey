@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Becoming a Tableau Desktop Specialist - Part 7: Apply analytics to a worksheet · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">October 24, 2019 &nbsp;·&nbsp; christinerietmann</div>
+    <h1>Becoming a Tableau Desktop Specialist - Part 7: Apply analytics to a worksheet</h1>
+    <div class="post-cats"><span class="cat-tag">Desktop Specialist Exam</span><span class="cat-tag">Fundamentals</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>Hi, everyone! This week we have a lot of stuff to learn. Our topic 'Apply analytics to a worksheet' will deal with <strong>sort options</strong>, <strong>reference &amp; trend lines</strong>, <strong>table calculations</strong>, <strong>bins &amp; histograms</strong>, <strong>calculated fields</strong>, and <strong>parameters</strong>. For all these topics there still exist good blog posts. So, I hope I can give you a good overview, but I also will refer to other sources to go into detail or to look at more examples.&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Check out the further posts of this series to learn more about it:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li><a rel="noreferrer noopener" target="_blank" href="https://vizjockey.wpcomstaging.com/2019/08/28/becoming-a-tableau-desktop-specialist/">Introduction</a></li><li><a rel="noreferrer noopener" target="_blank" href="https://vizjockey.wpcomstaging.com/2019/09/03/becoming-a-tableau-desktop-specialist-part-1-create-and-save-data-connections/">Create and Save Data Connections</a></li><li><a rel="noreferrer noopener" target="_blank" href="https://vizjockey.wpcomstaging.com/2019/09/10/becoming-a-tableau-desktop-specialist-part-2-data-connections-data-properties/">Connecting and Preparing Data</a></li><li><a rel="noreferrer noopener" target="_blank" href="https://vizjockey.wpcomstaging.com/2019/09/18/becoming-a-tableau-desktop-specialist-part-3-dimensions-and-measures/">Dimensions and Measures</a></li><li><a rel="noreferrer noopener" target="_blank" href="https://vizjockey.wpcomstaging.com/2019/09/24/becoming-a-tableau-desktop-specialist-part-4-discrete-vs-continuous-aggregated-vs-dis-aggregated/">Discrete vs. Continuous &amp; Aggregated vs. Dis-aggregated</a></li><li><a rel="noreferrer noopener" target="_blank" href="https://vizjockey.wpcomstaging.com/2019/10/01/becoming-a-tableau-desktop-specialist-part-5-create-basic-charts/">Create basic charts</a></li><li><a href="https://vizjockey.wpcomstaging.com/2019/10/16/becoming-a-tableau-desktop-specialist-part-6-sets-groups-and-filters/" target="_blank" rel="noreferrer noopener" aria-label="Sets, Filters &amp; Groups (opens in a new tab)">Sets, Filters &amp; Groups</a></li><li>Apply analytics to a worksheet</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2>Sorting</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Tableau offers a lot of different sort-options which can help you to lend more expression to your insights, to structure your visualization, and to just make things clearer. The most common ways to sort your data are sorting <strong>alphabetically</strong> or <strong>by values</strong>, but you can also sort your data <strong>manually</strong>. Especially when you have a complex visualization that includes more than one&nbsp; dimension and measure, your filter-options become more complex and include also <strong>nested sorting</strong>. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Let’s look where to find the different options.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Sort from toolbar</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>One of the easiest ways to sort your view is to use the symbols from the <strong>toolbar</strong>. If you have more than one dimension in your view, you should know that Tableau will sort your data <strong>by the deepest dimension</strong> by default. (You can handle this by first selecting the dimension which you want to sort.) For the following example, the category is the deepest dimension and it is sorted ascending.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1682,"width":636,"height":237} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Bildschirmfoto-2019-10-07-um-09.54.56.png" alt="" class="wp-image-1682" width="636" height="237"/><figcaption>Sort from toolbar</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The same schema applies to measures. If you have more than one measure in your view, Tableau will sort your data based on the first (or left) measure in your view. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Sort from axes, headers or field labels</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>When hovering over your axes, headers or field labels <strong>a small icon </strong>for sorting appears. This offers you a quick sorting, but it is important to understand how Tableau sorts the view. In all cases,&nbsp;<strong>one</strong>&nbsp;click sorts ascending,&nbsp;<strong>two</strong>&nbsp;clicks sort descending and&nbsp;<strong>three</strong>&nbsp;clicks clear the sort. <br>Look <a href="https://help.tableau.com/current/pro/desktop/en-gb/sortgroup_sorting_computed_howto.htm">here</a> to find well-explained examples.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1891,"width":121,"height":64} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-07-um-10.04.47.png" alt="" class="wp-image-1891" width="121" height="64"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Sort by drop and drag</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>You can also sort your viz manually. Legends and headers can be sorted by dragging and dropping. Keep in mind that if you change your order in the legend you also change the position of the marks.&nbsp;To sort your data manually you drag a header and drop it into the right place. A black line will show you the place where your header will be placed. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1886,"width":301,"height":347} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-16-um-14.48.26.png" alt="" class="wp-image-1886" width="301" height="347"/><figcaption>Sort by drag and drop </figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Sort menu</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The sort menu allows defining your sorting. It is only available for discrete dimensions or measures.&nbsp;To open the sort menu just right-click the data field and choose 'Sort'. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1686,"width":396,"height":327} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-07-um-10.18.40.png" alt="" class="wp-image-1686" width="396" height="327"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Now the following window appears: </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1688} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-07-um-10.20.37.png" alt="" class="wp-image-1688"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Then you can choose between several options.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1689} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-07-um-10.20.42.png" alt="" class="wp-image-1689"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I think the most options are self-explanatory, only the option 'Sort By Nested' was totally new to me. Nested means that you sort every single pane and only the value for this pane is crucial for the sorting order. In return non-nested means that you look at the overall value for the dimension. The same source as above includes a good example.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Sources: </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li><a rel="noreferrer noopener" aria-label="Sort Data in a Visulaziation (opens in a new tab)" href="https://help.tableau.com/current/pro/desktop/en-gb/sortgroup_sorting_computed_howto.htm" target="_blank">Sort Data in a Visulaziation</a> <em>by help.tableau.com </em></li><li><a rel="noreferrer noopener" aria-label="Understanding Sorting in Tableau (opens in a new tab)" href="https://www.theinformationlab.co.uk/2014/11/03/understanding-sorting-tableau/" target="_blank">Understanding Sorting in Tableau</a> <em>by Emma Whyte</em></li></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2>Reference Lines &amp; Trend Lines</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Reference Lines</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The generic term 'reference lines' includes bands, distributions, box plots and reference lines itself. All these analytic instruments can help you to <strong>highlight a value or a range of values</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>To add a reference line you must switch from the data pane to the analytics pane. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1693,"width":184,"height":410} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-07-um-10.51.01.png" alt="" class="wp-image-1693" width="184" height="410"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Now you can drag the field into the view and set the scope of the item. Let me explain this by a quick example. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Imagine you want your reference line to show the average of the sales. Then you can, for instance, choose if the average should be computed over all years (Table) or for every single year (Pane). You could even compute the Average for every region and every year (Cell - <em>which wouldn't make sense in this case</em>).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>If your view includes more than one measure you also have to choose on which measure the computation should base.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1695,"width":464,"height":303} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Bildschirmfoto-2019-10-07-um-10.53.07.png" alt="" class="wp-image-1695" width="464" height="303"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Now you have a lot of options to define your reference line. I think the options require no explanation, but if you want to look them up you can do it <a rel="noreferrer noopener" aria-label="here. (opens in a new tab)" href="https://help.tableau.com/current/pro/desktop/en-gb/reference_lines.htm" target="_blank">here.</a> </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1697,"width":337,"height":438} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-07-um-11.06.17.png" alt="" class="wp-image-1697" width="337" height="438"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Types of reference lines</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The difference between the types is exactly what their names suggest. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The reference line is a single line, which can be computed or set as a constant.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1698,"width":392,"height":363} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-07-um-11.10.48.png" alt="" class="wp-image-1698" width="392" height="363"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:quote -->
+<blockquote class="wp-block-quote"><p>Reference bands shade an area behind the marks in the view again based on constants or computed values.</p></blockquote>
+<!-- /wp:quote -->
+
+<!-- wp:image {"align":"center","id":1701,"width":384,"height":355} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-07-um-11.26.15.png" alt="" class="wp-image-1701" width="384" height="355"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:quote -->
+<blockquote class="wp-block-quote"><p>Reference distributions add a gradient of shading to indicate the distribution of values along the axis. Distribution can be defined by percentages, percentiles, quantiles or standard deviation.</p></blockquote>
+<!-- /wp:quote -->
+
+<!-- wp:image {"align":"center","id":1702,"width":396,"height":366} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-07-um-11.28.17.png" alt="" class="wp-image-1702" width="396" height="366"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>A box plot is a standardized model to show distribution. This&nbsp;<a rel="noreferrer noopener" target="_blank" href="https://towardsdatascience.com/understanding-boxplots-5e2df7bcbd51">blog post&nbsp;</a>provides a detailed explanation of box plots.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Trend Lines</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Often we do not just want to analyze our data, but to get useful information to make decisions for the future. Trend lines show whether the values of one variable can predict the values of another variable. In other words, we try to find out whether one variable has an impact on another variable. So, trend lines are statistical regression models. In Tableau, we have five different types of trend lines. For learning more about the different types look&nbsp;<a rel="noreferrer noopener" target="_blank" href="https://www.axxio.io/tableau-trend-lines/">here&nbsp;</a>or on the&nbsp;<a rel="noreferrer noopener" target="_blank" href="https://help.tableau.com/current/pro/desktop/en-us/trendlines_add.htm#modeltype">Tableau website</a>.&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":4} -->
+<h4>How to add a Trend Line? </h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>To explain how to add a trend line I want to show the relationship between sales and profit per month. I assume that if we sell more products in a month we will earn more profit.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol><li>Create your view </li></ol>
+<!-- /wp:list -->
+
+<!-- wp:image {"id":1800} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-09-um-11.23.22.png" alt="" class="wp-image-1800"/><figcaption>The intersection of profit and sales per month</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>2.  Select trend lines from the analytic pane.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1801,"width":186,"height":601} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-09-um-11.25.37.png" alt="" class="wp-image-1801" width="186" height="601"/><figcaption>Analytic pane</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>3. Drag the trend line into the view and chose a type by dropping it on the chosen field. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1803} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Bildschirmfoto-2019-10-09-um-11.31.05.png" alt="" class="wp-image-1803"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":1805} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Bildschirmfoto-2019-10-09-um-11.33.38.png" alt="" class="wp-image-1805"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":4} -->
+<h4>How to deal with this information? </h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The next step is to check how 'good' your trend line fits your data and how meaningful and reliable the information you get actually is. When you hovering above your trend line you get information about the regression equation, the P-value, and the R-Squared.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1806} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-09-um-11.41.34.png" alt="" class="wp-image-1806"/><figcaption>Quick Info</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>More information is available when you right-click on the Trend Line and say 'Describe Trend Line' or 'Describe Trend Model'.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1808} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-09-um-11.44.53.png" alt="" class="wp-image-1808"/><figcaption>detailed information</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":1810} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-09-um-11.49.43.png" alt="" class="wp-image-1810"/><figcaption>Describe trend models</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>An established limiting value for the p-value is 5%. So, in general we conclude that if the p-value &lt; = 5% the alternative hypothesis is significant. The R-squared describes model accuracy and can take any value between 0 and 1. A value of one would indicate a perfect linear correlation. <br>Take these rules with care and inform yourself about the statistical background before you conclude!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":4} -->
+<h4>Edit your Trend Line</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>To edit your Trend Line right-click on the Trend Line and then chose 'Edit Trend Lines' </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1813} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-09-um-12.18.32.png" alt="" class="wp-image-1813"/><figcaption>Edit trend line</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Sources:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li><a rel="noreferrer noopener" aria-label="Tableau Trend lines (opens in a new tab)" href="https://www.axxio.io/tableau-trend-lines/" target="_blank">Tableau Trend Lines</a> <em>by George Koursaros&nbsp;</em></li><li><a rel="noreferrer noopener" aria-label="How to Add Trend Lines in Tableau (opens in a new tab)" href="https://www.dummies.com/programming/big-data/big-data-visualization/how-to-add-trend-lines-in-tableau/" target="_blank">How to Add Trend Lines in Tableau</a> <em>by Molly Monsey, Paul Sochan</em></li><li><a href="https://help.tableau.com/current/pro/desktop/en-us/trendlines_add.htm#modeltype" target="_blank" rel="noreferrer noopener" aria-label="Add Trend Lines to a Visualization (opens in a new tab)">Add Trend Lines to a Visualization</a><em> by help.tableau.com</em></li></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2>Table Calculation</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Table calculations compute values within your view. So, your computation will be based on the fields in your view. This is contrary to a calculated field which is based on the whole data set. Table calculations are predefined calculations that give you the power to create advanced computations without knowing the underlying syntax. In Tableau, we can use Quick Table calculations or define our computations using a table calculation menu. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1888,"width":164,"height":310} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-16-um-15.10.28.png" alt="" class="wp-image-1888" width="164" height="310"/><figcaption>Table Calculations</figcaption></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>To be honest I don't feel competent enough yet to explain how table calculation works. This is why I would like to recommend this <a rel="noreferrer noopener" aria-label="tutorial (opens in a new tab)" href="http://www.vizwiz.com/2017/02/table-calcs.html" target="_blank">tutorial</a> from Andy Kriebel. It has helped me a lot to understand how table calculations work and how I could start to work with them without just experimenting. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>To get familiar with all the computation options I can recommend the visualization from Lilach Manheim which you can find <a rel="noreferrer noopener" aria-label="here (opens in a new tab)" href="https://public.tableau.com/profile/lilach.manheim#!/vizhome/LordoftheTableCalcs_0/LordoftheTableCalcs" target="_blank">here</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Other sources I read: </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li><a rel="noreferrer noopener" aria-label="Why and when to use Table Calculations in Tableau (opens in a new tab)" href="https://www.thedataschool.co.uk/anna-noble/why-when-use-table-calculations-tableau/" target="_blank">Why and when to use Table Calculations in Tableau</a> <em>by Anna Noble</em></li><li><a rel="noreferrer noopener" aria-label="An Introduction to Table Calculations (opens in a new tab)" href="https://playfairdata.com/practical-tableau-introduction-table-calculations/" target="_blank">An Introduction to Table Calculations</a><em> by Ryan Sleeper</em></li><li><a href="https://help.tableau.com/current/pro/desktop/en-us/calculations_tablecalculations.htm">Transform Values with Table Calculations</a> <em>by tableau.help.co</em>m</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2>Bins &amp; Histograms</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>We can easily create bins from a continuous measure. Therefore, you right-click on the measure and choose 'Create' and then 'Bins'.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1706} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-07-um-12.56.04.png" alt="" class="wp-image-1706"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The following window will open where you can define the size of your bins. Tableau always suggests an optimal bin size, based on Min, Max, Difference between min and max and the number of values.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1708} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-07-um-13.00.45.png" alt="" class="wp-image-1708"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Your bins appear as a new dimension on the data pane. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1709,"width":173,"height":387} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-07-um-13.08.06.png" alt="" class="wp-image-1709" width="173" height="387"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Bins are set as a dimension by default because the values are now limited and discrete. Nevertheless, you can convert this discrete dimension into a continuous one. This is what you need if you want to create a histogram.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Histogram</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>As I already mentioned the first step to create a histogram is to convert your bin dimension into a continuous dimension. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1712,"width":277,"height":475} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-07-um-13.17.52.png" alt="" class="wp-image-1712" width="277" height="475"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The icon which symbolized your bins will change the color from blue to green (you remember, right 😁). After that, create the following view: </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1714} -->
+<figure class="wp-block-image"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Bildschirmfoto-2019-10-07-um-13.21.26.png" alt="" class="wp-image-1714"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The last step is to change the aggregation of your measure 'profit' from SUM to COUNT. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1715,"width":329,"height":455} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-07-um-13.24.40.png" alt="" class="wp-image-1715" width="329" height="455"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Your view will update and then look like this: </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1716,"width":437,"height":285} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Bildschirmfoto-2019-10-07-um-13.25.40.png" alt="" class="wp-image-1716" width="437" height="285"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Source: </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li><a rel="noreferrer noopener" aria-label="Create Bins from a Continious Measure (opens in a new tab)" href="https://help.tableau.com/current/pro/desktop/en-gb/calculations_bins.htm" target="_blank">Create Bins from a Continuous Measure</a> <em>by tableau.help.com</em></li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>If you are interested in creating histograms I can recommend the two following articles:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li><a rel="noreferrer noopener" aria-label="How to build Histograms (opens in a new tab)" href="https://www.thedataschool.co.uk/william-guicheney/tableau-101-build-histograms/" target="_blank">How to build Histograms</a><em> by William Guicheney</em></li><li><a href="https://interworks.com/blog/byoung/2017/11/17/how-create-bins-histogram-tableau/" target="_blank" rel="noreferrer noopener" aria-label="How to create Bins on a Histogram in Tableau (opens in a new tab)">How to create Bins on a Histogram in Tableau</a> <em>by Ben Young</em></li></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2>Create calculated fields</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Often our data set doesn't provide all the data fields we need. Calculated fields give us the opportunity to create new data fields based on our data without changing the underlying data. They can include the following elements (I found the explanation of the elements <a rel="noreferrer noopener" href="https://www.dummies.com/programming/big-data/big-data-visualization/how-to-create-calculated-fields-in-tableau/" target="_blank">here</a>):</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:quote -->
+<blockquote class="wp-block-quote"><p><strong>Fields:</strong>&nbsp;These consist of the existing fields in your data source and can include other calculated fields and sets. In formulas, fields appear in orange text and in square brackets.</p><p><strong>Functions:</strong>&nbsp;These are built-in operations that can be performed on data, such as COUNT, DATETIME, SUM, FIND, and DAY. Functions appear as light blue text in formulas.</p><p><strong>Operators:</strong>&nbsp;These include the standard mathematical operators like +, –, and *. Operators show up as black text in formulas.</p><p><strong>Parameters:</strong>&nbsp;These are placeholder variables that you can use in a formula so that the actual value is specified at runtime. Parameters appear as purple text and also in square brackets in formulas.</p><p><strong>Comments:</strong>&nbsp;You can add comments to your formulas to provide a level of documentation. Comments show up as grey text in formulas. Items you enter after two forward slash marks are considered comments.</p></blockquote>
+<!-- /wp:quote -->
+
+<!-- wp:paragraph -->
+<p>Let's look at how to create a calculated field. Click on the small black arrow in your data pane on the right side next to the header 'dimension' and say 'create calculated field'. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1721,"width":167,"height":273} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-07-um-14.17.49.png" alt="" class="wp-image-1721" width="167" height="273"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:image {"align":"center","id":1722,"width":189,"height":280} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-07-um-14.18.53.png" alt="" class="wp-image-1722" width="189" height="280"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Now you can enter a new name and start writing down your formula. An often used and easy example is the profit ratio. It will look like this: </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1724} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Bildschirmfoto-2019-10-07-um-14.24.49.png" alt="" class="wp-image-1724"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Next to the typing field, you can see a list of available functions. When you select a function the grey space next to the list will show an explanation of the function. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>After clicking 'OK' the new field will appear on the data pane. It shows in front of the icon an equal sign. So, all calculated fields have this equal sign to differentiate from the data fields from the data source.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1727} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-07-um-14.32.41.png" alt="" class="wp-image-1727"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Sources: </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li><a rel="noreferrer noopener" aria-label="Get Started with Calculations in Tableau  (opens in a new tab)" href="https://help.tableau.com/current/pro/desktop/en-gb/calculations_calculatedfields_create.htm" target="_blank">Get Started with Calculations in Tableau </a><em>by help.tableau.com</em></li><li><a rel="noreferrer noopener" aria-label="An Introductions to Calculated Fields in Tableau (opens in a new tab)" href="https://playfairdata.com/introduction-calculated-fields-tableau/" target="_blank">An Introductions to Calculated Fields in Tableau</a> <em>by Ryan Sleeper</em></li></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2>Parameter</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Parameters generate interactivity and flexibility. They allow the end-user to interact with the report/visualization. I think the most common way is to use parameters in calculated fields (to replace constant values), but you can also use them in filters or reference lines. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For now, let us focus on parameters that add interactivity to your dashboard. Imagine you want to let your dashboard users decide whether to show sales or profit by Sub-Category. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The following steps are necessary. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol><li>Create a parameter: This is similar to creating a calculated field.</li></ol>
+<!-- /wp:list -->
+
+<!-- wp:image {"align":"center","id":1734} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-07-um-16.27.10.png" alt="" class="wp-image-1734"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:image {"align":"center","id":1736,"width":467,"height":461} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-07-um-16.28.30.png" alt="" class="wp-image-1736" width="467" height="461"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The window provides serveral options to define your parameter. This <a rel="noreferrer noopener" aria-label="website (opens in a new tab)" href="https://help.tableau.com/current/pro/desktop/en-gb/parameters_create.htm" target="_blank">website</a> explains all the different editing options. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>2. Create a new calculated field using the parameter:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1738} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-07-um-16.33.57.png" alt="" class="wp-image-1738"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>3. Drag the calculated field into the view</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1741} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-07-um-16.41.27.png" alt="" class="wp-image-1741"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>4. Turn on the parameter control</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1742} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__10__Bildschirmfoto-2019-10-07-um-16.44.19.png" alt="" class="wp-image-1742"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>5. Interact with your visualization </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1745} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/vizjockey.com__wp-content__uploads__2019__10__Bildschirmfoto-2019-10-07-um-16.46.01.png" alt="" class="wp-image-1745"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Sources: </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li><a href="https://interworks.com/blog/interworks/2012/03/26/how-to-create-and-use-parameters-in-tableau/">How to Create and Use Parameter in Tableau</a> <em>by interworks</em></li><li><a rel="noreferrer noopener" aria-label="An Introduction to Parameters in Tableau (opens in a new tab)" href="https://playfairdata.com/an-introduction-to-parameters-in-tableau/" target="_blank">An Introduction to Parameters in Tableau</a> <em>by Ryan Sleeper</em></li><li><a rel="noreferrer noopener" aria-label=" Use Parameters to Make Views More Interactive (opens in a new tab)" href="https://help.tableau.com/current/pro/desktop/en-us/changing-views-using-parameters.htm" target="_blank">Use Parameters to Make Views More Interactive</a> <em>by help.tableau.com</em></li><li><a rel="noreferrer noopener" aria-label=" (opens in a new tab)" href="https://help.tableau.com/current/pro/desktop/en-gb/parameters_create.htm" target="_blank">Create Parameters </a><em>by help.tableau.com</em></li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>I hope you enjoyed reading. I am happy about your feedback, you can reach out to me on twitter or in the comments section below! </p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

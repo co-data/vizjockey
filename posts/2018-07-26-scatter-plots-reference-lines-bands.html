@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scatter Plots &amp;amp; Reference Lines/Bands · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">July 26, 2018 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Scatter Plots &amp;amp; Reference Lines/Bands</h1>
+    <div class="post-cats"><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>Some weeks ago this Tweet by Rody Zakovich caught my eyes:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:quote {"className":"twitter-tweet"} -->
+<blockquote class="wp-block-quote twitter-tweet"><p dir="ltr" lang="en">New <a href="https://twitter.com/tableaupublic?ref_src=twsrc%5Etfw">@tableaupublic</a> Viz!<br>
+Top 50 NBA Scoring Leaders<a href="https://t.co/oUSkeSFZgH">https://t.co/oUSkeSFZgH</a><br>
+Special thanks to <a href="https://twitter.com/JtothaVizzo?ref_src=twsrc%5Etfw">@JtothaVizzo</a> and <a href="https://twitter.com/VizBizWiz?ref_src=twsrc%5Etfw">@VizBizWiz</a> <a href="https://t.co/0NCNrtzvX4">pic.twitter.com/0NCNrtzvX4</a></p><p>— Rody Zakovich (@RodyZakovich) <a href="https://twitter.com/RodyZakovich/status/1002333675709779974?ref_src=twsrc%5Etfw">31. Mai 2018</a></p></blockquote>
+<!-- /wp:quote -->
+
+<!-- wp:paragraph -->
+<p>Rody also described the how-to in his Tweet:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:more -->
+<!--more-->
+<!-- /wp:more -->
+
+<!-- wp:image {"id":305} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__07__12.jpg" alt="1" class="wp-image-305"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Based on this (and the further discussion in the Tweet) I was able to recreate Rody's magic in my #makeovermonday week 29 viz on average salaries by team in the NBA (click for an interactive version) with its cool reference bands:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":306,"linkDestination":"custom"} -->
+<figure class="wp-block-image"><a href="https://public.tableau.com/views/AverageSalariesbyNBA-Team/Dashboard1?:embed=y&amp;:display_count=yes" target="_blank" rel="noopener noreferrer"><img src="../images/wp-content__uploads__2018__07__tableau-average-salaries-by-nba-team-2018-07-15-22-51-05.jpg" alt="Tableau - Average Salaries by NBA-Team 2018-07-15 22-51-05" class="wp-image-306"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Looks nice. Thanks Rody 😊!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Some basics on scatter plots</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Scatter plots can be described like this (source: Wikipedia):</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:quote -->
+<blockquote class="wp-block-quote"><p>A <strong>scatter plot</strong> (also called a scatterplot, scatter graph, scatter chart, scattergram, or scatter diagram) is a type of plot or mathematical diagram using Cartesian coordinates to display values for typically two variables for a set of data. If the points are color-coded, one additional variable can be displayed. The data are displayed as a collection of points, each having the value of one variable determining the position on the horizontal axis and the value of the other variable determining the position on the vertical axis.</p></blockquote>
+<!-- /wp:quote -->
+
+<!-- wp:paragraph -->
+<p>In Tableau (and as well in Excel or in other BI tools) it is very easy to add a forth and fifth variable by sizing the bubbles or using different shapes for the objects in the scatter plot.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Beside the data, reference lines are often used in scatter plots to build quadrants that allow an easier interpretation of the data or to formulate strategies like in the famous Boston Consulting Group analysis. As an example I have used them this way in my #vizforsocialgood visualization for the UN SDG Action campaign (click for an interactive version).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":307,"linkDestination":"custom"} -->
+<figure class="wp-block-image"><a href="https://public.tableau.com/profile/klaus.schulte#!/vizhome/vizforsocalgood/Dashboard1" target="_blank" rel="noopener noreferrer"><img src="../images/wp-content__uploads__2018__07__2.jpg" alt="2" class="wp-image-307"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Mathematically spoken a horizontal reference line is displaying all <strong>x-values</strong> for a given <strong>y</strong> and a vertical reference line is displaying all <strong>y-values</strong> for a given <strong>x</strong>. You can add them easily in Tableau by just bringing them in from the analytics pane and setting the constants.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Adding 'advanced' reference lines</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>In Rody's or in my NBA salaries viz the white borders between the colored bands (I'll come to these bands later) are nothing less than reference lines as a given result of a function of <em>both</em> variables. &nbsp;Rody divides <strong>career</strong>&nbsp;<strong>points</strong>&nbsp;by <strong>games</strong>&nbsp;and I divide <strong>salary by team</strong> by<strong> number of players</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":308} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__07__3.jpg" alt="3" class="wp-image-308"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>To give an example the upper line in my viz is showing all combinations of <strong>total salary by team</strong> and <strong>number of players</strong> that lead to an <strong>average salary by team</strong> of 5 Mio. $, the lower line all combinations to get an <strong>average salary by team</strong> of 4 Mio. $.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For my #makeovermonday week 30 viz on paid maternity leave I wanted to try another calculation.&nbsp;The data provided allowed me to create this scatter plot with 'curvey' reference lines displaying full paid weeks of maternity leave as results of a <em>multiplication</em> of a <strong>total avg payment rate</strong> and <strong>total weeks</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":309,"linkDestination":"custom"} -->
+<figure class="wp-block-image"><a href="https://public.tableau.com/views/PaidMaternityLeaveatFullPay/Dashboard1?:embed=y&amp;:display_count=yes" target="_blank" rel="noopener noreferrer"><img src="../images/wp-content__uploads__2018__07__tableau-paid-maternity-leave-at-full-pay-from-public-tableau-com-default-2018-07-22-21-58-29.jpg" alt="Tableau - Paid Maternity Leave at Full Pay [from PUBLIC.TABLEAU.COM (DEFAULT)] 2018-07-22 21-58-29" class="wp-image-309"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>To draw each reference line I created data in Excel. I thought 100 points would be enough points to get a nice curvey line. As an example, look at this data for the '10 full paid weeks' line:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":312} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__07__42.jpg" alt="4.jpg" class="wp-image-312"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Like Rody in his viz I brought the reference lines data to Tableau, exported the reference viz as an image (worksheet-&gt;export-&gt;image) and added this image in my scatter plot as a background image. Make sure that you set identical start and end values in your original viz and in your 'reference viz' when fixing the axis.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>To sum up: reference lines that display a given result of a function of both variables can be used in a scatter plot under the premise that a function of both variables does make sense (it wouldn't for example in the above mentioned BCG analysis).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Adding reference bands</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>To create reference bands out of my reference lines I just doubled the reference lines data except for the first and the last reference line. Furthermore I had to flip the point order in the copied data and to build a joined point order from 1 to 200 to create my bands as polygons.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":314} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__07__tableau-book2-2018-07-22-20-47-47.jpg" alt="Tableau - Book2 2018-07-22 20-47-47" class="wp-image-314"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Then I went through the same steps (building the reference viz, exporting it as an image and adding it to my viz as a background image).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>After some formatting it finally looked like this:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":303,"linkDestination":"custom"} -->
+<figure class="wp-block-image"><a href="https://public.tableau.com/views/PaidMaternityLeaveatFullPayReferenceBands/Dashboard1?:embed=y&amp;:display_count=yes" target="_blank" rel="noopener noreferrer"><img src="../images/wp-content__uploads__2018__07__v3.jpg" alt="V3" class="wp-image-303"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I hope this blog post will help you reengineering my viz and building own 'advanced' reference lines!</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

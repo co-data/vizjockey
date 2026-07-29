@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>#IronViz Recap Part 1: How to Build Trapezium Tile Maps · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">July 06, 2018 &nbsp;·&nbsp; vizjockey</div>
+    <h1>#IronViz Recap Part 1: How to Build Trapezium Tile Maps</h1>
+    <div class="post-cats"><span class="cat-tag">Chart Types</span><span class="cat-tag">Fun</span><span class="cat-tag">Reflection</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>Some of you may have seen the #IronVizEurope grand final, where trapezium tile maps (Neil Richards labeled them this way and I quite liked it) for Europe played a significant part in my winning viz on the Big Mac Index.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I had seen a trapezium map only once before in this cool viz by Heidi Kalbe:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:more -->
+<!--more-->
+<!-- /wp:more -->
+
+<!-- wp:image {"id":258,"linkDestination":"custom"} -->
+<figure class="wp-block-image"><a href="https://public.tableau.com/views/JuvenileDelinquencyinGermany2014/TrapeziaMaps?:embed=y&amp;:display_count=yes" target="_blank" rel="noopener noreferrer"><img src="../images/wp-content__uploads__2018__07__1.jpg" alt="1.jpg" class="wp-image-258"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>While Heidi uses trapezium shapes in a grid, I wanted to use polygon data due to the special #IronViz situation, having no time to figure out the right size of the shapes to make the distances between the shapes look really accurate. With a polygon map I would be able to just bring in the data, set a border and go for it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>To build a polygon map there are many blog posts and tutorials around explaining how to do it. I personally watched this <a href="https://www.google.com/url?sa=t&amp;rct=j&amp;q=&amp;esrc=s&amp;source=web&amp;cd=1&amp;ved=0ahUKEwi5_ZO-6IrcAhUSsKQKHWgSAIcQFggqMAA&amp;url=https%3A%2F%2Fwww.tableau.com%2Flearn%2Ftutorials%2Fon-demand%2Fpolygon-maps&amp;usg=AOvVaw3dJrClDlPqRPNHqU4oA-VW" target="_blank" rel="noopener noreferrer">tutorial</a> from the Tableau website. Basically you just need X,Y-coordinates and a point order to tell Tableau in which order to connect these coordinates.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>To build my map I first sketched it in Powerpoint:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":260} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__07__21.png" alt="2" class="wp-image-260"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Looks nice.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Then I needed just a little bit of geometry. I built my trapezes out of three equilateral triangles what allowed me to calculate&nbsp;the coordinates of my trapezes in excel very easily:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol><li>An equilateral triangle has&nbsp;all sides the same length. The altitude of the triangle can be calculated as shown below.<br>
+<img class="alignnone  wp-image-261" src="../images/wp-content__uploads__2018__07__3.png" alt="3" width="107" height="173"></li><li>Taking three of them looks like this...<br>
+<img class="alignnone  wp-image-263" src="../images/wp-content__uploads__2018__07__41.png" alt="4" width="224" height="166"></li><li>...resulting in these exemplary coordinates:<br>
+<img class="alignnone  wp-image-265" src="../images/wp-content__uploads__2018__07__51.png" alt="5" width="270" height="166"></li></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>To get all the coordinates I just lay a grid on top of my sketch. So I was able to calculate all the coordinates for any given l.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":266} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__07__7.png" alt="7" class="wp-image-266"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The rest is just bringing the data to Tableau and creating the viz:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":280} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__07__11.jpg" alt="11" class="wp-image-280"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":273} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__07__91.jpg" alt="9" class="wp-image-273"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>After some formatting it looked like this in my viz (<a href="https://public.tableau.com/views/IronVizDeconstructingtheBigMacIndex/Dashboard1?:embed=y&amp;:display_count=yes" target="_blank" rel="noopener noreferrer">Interactive version on Tableau Public</a>):</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":278,"linkDestination":"custom"} -->
+<figure class="wp-block-image"><a href="https://public.tableau.com/views/IronVizDeconstructingtheBigMacIndex/Dashboard1?:embed=y&amp;:display_count=yes" target="_blank" rel="noopener noreferrer"><img src="../images/wp-content__uploads__2018__07__10.jpg" alt="10" class="wp-image-278"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Feel free to use my&nbsp;Europe trapezium tile map to create own ones and bring it to the next level! You can find the data here:&nbsp;<a title="Data Europe Trapezium Tile Map" href="https://vizjockey.wpcomstaging.com/wp-content/uploads/2018/07/data-europe-trapezium-tile-map.xlsx">Data Europe Trapezium Tile Map</a>.</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

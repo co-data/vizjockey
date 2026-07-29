@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Becoming a Tableau Desktop Specialist - Part 4: Discrete vs. Continuous &amp; Aggregated vs. Dis-aggregated · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">September 24, 2019 &nbsp;·&nbsp; christinerietmann</div>
+    <h1>Becoming a Tableau Desktop Specialist - Part 4: Discrete vs. Continuous &amp; Aggregated vs. Dis-aggregated</h1>
+    <div class="post-cats"><span class="cat-tag">Desktop Specialist Exam</span><span class="cat-tag">Fundamentals</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>Hey everyone! This is part 4 of my 'Becoming a Tableau Desktop Specialist' blog series. Last week's post was about dimensions and measures and today I will write again about fundamental 'Tableau Concepts': <strong>Discrete/Continuous &amp; Aggregated/Disaggregated</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Check out the further posts of this series to learn more about it:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li><a href="https://vizjockey.wpcomstaging.com/2019/08/28/becoming-a-tableau-desktop-specialist/">Introduction</a></li><li><a href="https://vizjockey.wpcomstaging.com/2019/09/03/becoming-a-tableau-desktop-specialist-part-1-create-and-save-data-connections/">Create and Save Data Connections</a></li><li><a href="https://vizjockey.wpcomstaging.com/2019/09/10/becoming-a-tableau-desktop-specialist-part-2-data-connections-data-properties/" target="_blank" rel="noreferrer noopener" aria-label=" (opens in a new tab)">Connecting and Preparing Data</a></li><li><a rel="noreferrer noopener" aria-label="Dimensions and Measures (opens in a new tab)" href="https://vizjockey.wpcomstaging.com/2019/09/18/becoming-a-tableau-desktop-specialist-part-3-dimensions-and-measures/" target="_blank">Dimensions and Measures</a></li><li>Discrete vs. Continuous  &amp; Aggregated vs. Dis-aggregated</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2>Discrete vs. Continuous</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Green Pills and Blue Pills</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>First of all, I want to clear up the misunderstanding that the green pills indicate measures and the blue ones dimensions. The fact is that the <strong>green pills indicate continuous variables</strong> and the <strong>blue pills discrete variables</strong>. The confusion is caused by the default setting of Tableau that a measure is categorized as continuous and a dimension as discrete. But you can convert every discrete (numerical) dimension into a continuous dimension and every measure into a discrete measure.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1534,"width":320,"height":378} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__09__Tableau-Book5-2019-09-24-09-11-50-867x1024.jpg" alt="" class="wp-image-1534" width="320" height="378"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:image {"align":"center","id":1535,"width":303,"height":269} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__09__Tableau-Book5-2019-09-24-09-11-10.jpg" alt="" class="wp-image-1535" width="303" height="269"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>So, we now know the correct meaning of the colors and furthermore that the pill of a measure can be green and blue which means a measure can be continuous and discrete. The same applies to numerical dimensions.&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Continuous and Discrete Dates</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The most impressive example is the date variable. If you set your date as discrete, you create headers, which<strong> can be sorted</strong>. If you shift to continuous, you create an axis that sorts the dates chronologically.&nbsp;<em>(Notice the color of the pills in this example!)</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:gallery {"linkTo":"none","align":"center"} -->
+<figure class="wp-block-gallery aligncenter has-nested-images columns-default is-cropped"><!-- wp:image {"id":1289,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-12-um-16.29.49.png" alt="" class="wp-image-1289"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":1290,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-12-um-16.29.36.png" alt="" class="wp-image-1290"/></figure>
+<!-- /wp:image --></figure>
+<!-- /wp:gallery -->
+
+<!-- wp:image {"id":1292} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-12-um-16.27.14-1.png" alt="" class="wp-image-1292"/><figcaption>Discrete vs. continuous in Tableau</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Referring to last week, MONTH(Order Date) is the dimension in the view, the independent variable. In the first chart we have a <strong>discrete dimension</strong>, the sum of profit is computed for each month over all years. The second chart calculates the sum of profit for each month in each year for a <strong>continuous dimension</strong>. If you click the header at the bottom of the first chart, you can just format the <strong>headers</strong>. In the second chart, you can format and edit the <strong>axis</strong>. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Regarding the difference between discrete and continuous I&nbsp;really liked this explanation on the <a href="https://help.tableau.com/current/pro/desktop/en-us/datafields_typesandroles.htm">Tableau website</a>: </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:quote -->
+<blockquote class="wp-block-quote"><p>"Continuous means forming an unbroken whole, without interruption; discrete means individually separate."</p></blockquote>
+<!-- /wp:quote -->
+
+<!-- wp:paragraph -->
+<p>Sources: </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li><a href="https://www.thedataschool.co.uk/timothy-manning/tableau-tips-with-tableautimothy-blue-green-what-do-the-blue-and-green-pills-mean-viz-fundamentals-tricks/" target="_blank" rel="noreferrer noopener" aria-label="Blue And Green Pills – What Do They Mean Tableau? (opens in a new tab)">Blue And Green Pills – What Do They Mean Tableau?</a> <em>by Timothy Manning&nbsp;</em></li><li><a rel="noreferrer noopener" aria-label=" (opens in a new tab)" href="https://www.evolytics.com/blog/tableau-fundamentals-discrete-vs-continuous/" target="_blank">Tableau Fundamentals: Discrete vs. Continuous?</a> <em>by Ryan Sleeper</em></li><li><a rel="noreferrer noopener" aria-label=" (opens in a new tab)" href="https://interworks.com/blog/mtreadwell/2014/02/19/tableau-pills-continuous-and-discrete-data-roles/" target="_blank">Tableau Pills: Continuous and Discrete&nbsp;</a><em>by Michael Treadwell</em></li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>I hope you got a good insight about 'discrete vs. continuous', so we can now continue with '<strong>aggregated vs. dis-aggregated</strong>'. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Aggregated vs Dis-aggregated </h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The exam’s guide wants us to know <strong>why </strong>Tableau aggregates measures. Good question. A lot of websites explain that Tableau does aggregate measures by default but they don’t mention why. Luckily I found a discussion in the<a rel="noreferrer noopener" aria-label=" Tableau Community Forum (opens in a new tab)" href="https://community.tableau.com/thread/281771" target="_blank"> Tableau Community Forum</a>. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Why does Tableau aggregate by default?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Let me summarize the answers from the thread for you. One argument is that measures in most cases are more meaningful when they are an aggregate. <strong>Lei Chen</strong> illustrates this with the following example:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1320} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__09__Bildschirmfoto-2019-09-13-um-08.45.27.png" alt="" class="wp-image-1320"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>What's the <strong>difference</strong> between these two charts? In the first chart we have the sum of sales and only <strong>one mark</strong> in the view:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1523,"width":238,"height":326} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__09__Tableau-Book5-2019-09-24-08-12-34.jpg" alt="" class="wp-image-1523" width="238" height="326"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>For the second chart, I have unchecked 'Aggregate Measures' under 'Analysis'...</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1525,"width":253,"height":327} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__09__Monosnap-2019-09-24-08-13-24.jpg" alt="" class="wp-image-1525" width="253" height="327"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>...and get one mark for <strong>every record</strong> in my data source.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1526,"width":273,"height":370} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__09__Tableau-Book5-2019-09-24-08-15-09.jpg" alt="" class="wp-image-1526" width="273" height="370"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Another answer was given by <strong>Mahfooj Khan</strong>. He explained that measures will be aggregates because they are dependent variables. This links to what we learned last week about measures and dimensions. For most cases the dimension is the independent variable and determines the level of detail of the viz. This also means that it sets the level of aggregation. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>In our first example we had just the sales, if we now bring 'Segment' to the view for instance, we will get three bars or three marks, one for each member of the dimension 'Segment':&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1529,"width":389,"height":304} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__09__Tableau-Book5-2019-09-24-08-27-52-1024x803.jpg" alt="" class="wp-image-1529" width="389" height="304"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>In other words: more dimensions create more granularity and cause less aggregation. See again our example after bringing in Category and Sub-Category. We now have 51 marks in the view. <em>(The number of marks in the view is calculated with the </em><strong><em>size()</em></strong><em>-function; you can also see this information on the left bottom of your view.)</em>&nbsp;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1530} -->
+<div class="wp-block-image"><figure class="aligncenter"><img src="../images/wp-content__uploads__2019__09__Tableau-Book5-2019-09-24-08-35-20-1024x506.jpg" alt="" class="wp-image-1530"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Setting the default aggregation</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>As mentioned earlier measures are aggregated by default. The default aggregation function is in most cases the<strong> sum-function</strong>, but of course there are also other possible aggregations. Remember <a rel="noreferrer noopener" aria-label="part 2 of this series (opens in a new tab)" href="https://vizjockey.wpcomstaging.com/2019/09/10/becoming-a-tableau-desktop-specialist-part-2-data-connections-data-properties/" target="_blank">part 2 of this series</a> where I talked about managing data properties. This is the place where you can also define the default aggregation function for each measure.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","id":1531,"width":465,"height":303} -->
+<div class="wp-block-image"><figure class="aligncenter is-resized"><img src="../images/wp-content__uploads__2019__09__Tableau-Book5-2019-09-24-08-43-15-1024x668.jpg" alt="" class="wp-image-1531" width="465" height="303"/></figure></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Moreover, it is possible to aggregate dimensions (<em>remember last week!!</em>). You can choose between Min, Max, Count, and Count (Distinct). In the following example I'm counting the <strong>distinct number of customers</strong> for each segment, category, and sub-category.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":1532} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__09__Tableau-Book5-2019-09-24-08-48-31-1024x505.jpg" alt="" class="wp-image-1532"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2>Bringing it all together</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>To sum up: you should now know that there are a lot of possible combinations for your data fields. Your <strong>measures</strong> can be ...</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li>...continuous and aggregated</li><li>...discrete and aggregated</li><li>...continuous and dis-aggregated</li><li>...discrete and dis-aggregated</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>The same applies for <strong>dimensions</strong>, they can also be...</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul><li>...continuous and aggregated</li><li>...discrete and aggregated</li><li>...continuous and dis-aggregated</li><li>...discrete and dis-aggregated</li></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Make sure you know which combination to use when bringing your data fields into your viz. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Wrap Up</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>This week's and last week's <strong>fundamental Tableau concepts</strong> are really important. I've read a lot about it but for me everything clicked into place after watching the free training video from the Tableau <a rel="noreferrer noopener" aria-label="website (opens in a new tab)" href="https://www.tableau.com/learn/tutorials/on-demand/aggregation-granularity-and-ratio-calculations?_ga=2.51617641.1973197441.1567950675-1716428747.1566564439" target="_blank">website</a>, where they pointed out that...</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:quote -->
+<blockquote class="wp-block-quote"><p>“The way Tableau calculates depends on the aggregation of the data – therefore it depends on the granularity of the view.”</p></blockquote>
+<!-- /wp:quote -->
+
+<!-- wp:paragraph -->
+<p>I will keep this in mind and never forget :) </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Feel free to use the comments for feedback or reach out to me on<a href="https://twitter.com/ch_rietmann" target="_blank" rel="noreferrer noopener" aria-label=" twitter (opens in a new tab)"> twitter</a>! See you again next week.</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

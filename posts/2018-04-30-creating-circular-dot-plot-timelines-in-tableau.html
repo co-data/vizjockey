@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creating Circular Dot Plot Timelines in Tableau · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">April 30, 2018 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Creating Circular Dot Plot Timelines in Tableau</h1>
+    <div class="post-cats"><span class="cat-tag">Chart Types</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>For the first #IronViz feeder contest I created a context machine for German literature (click the viz for an interactive version on Tableau Public):</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":188,"linkDestination":"custom"} -->
+<figure class="wp-block-image"><a href="https://public.tableau.com/views/AContextMachineforGermanLiterature/Dashboard1?:embed=y&amp;:display_count=yes&amp;publish=yes"><img src="../images/wp-content__uploads__2018__04__dashboard-19.png" alt="Dashboard 19" class="wp-image-188"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The visualization provides context to the different epoques of German literature by showing the epoques as a circular gantt chart next to historical events, technical inventions and famous composers of the respective years.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:more -->
+<!--more-->
+<!-- /wp:more -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Why did I choose this design?</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I had the idea of a 'timeline context machine' right the moment when the topic of the first feeder was announced. When I started looking for some infos about the epoques of German literature I soon realized that they are very unbalanced. Old German High Literature (750-1170) for example covers a range of 420 years, while the epoque of Post war literature (1945-1952) only covers seven years. Consequently all the timelines I found weren't scaled properly.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":189} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__04__img_0182.png" alt="IMG_0182" class="wp-image-189"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":190} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__04__img_0183.jpg" alt="IMG_0183" class="wp-image-190"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I knew what I wanted to do when I saw a post by Benjamin Bach on Twitter where an article about timelines was linked showing examples of circular timelines.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:quote {"className":"twitter-tweet"} -->
+<blockquote class="wp-block-quote twitter-tweet"><p dir="ltr" lang="en">Help us collecting creative visualization designs with lines and curves: <a href="https://t.co/mC3WO5ozDF">https://t.co/mC3WO5ozDF</a> <a href="https://twitter.com/QiuyuanRen?ref_src=twsrc%5Etfw">@QiuyuanRen</a> <a href="https://twitter.com/charles_perin?ref_src=twsrc%5Etfw">@charles_perin</a> Pierre Dragicevic <a href="https://twitter.com/hashtag/datavis?src=hash&amp;ref_src=twsrc%5Etfw">#datavis</a> <a href="https://twitter.com/DesignInf?ref_src=twsrc%5Etfw">@DesignInf</a> <a href="https://t.co/ENy1HIezpI">https://t.co/ENy1HIezpI</a> <a href="https://t.co/9yst6QIovk">pic.twitter.com/9yst6QIovk</a></p><p>— Benjamin Bach (@benjbach) <a href="https://twitter.com/benjbach/status/987016328899956736?ref_src=twsrc%5Etfw">19. April 2018</a></p></blockquote>
+<!-- /wp:quote -->
+
+<!-- wp:gallery {"ids":[192,193],"columns":3,"linkTo":"attachment"} -->
+<figure class="wp-block-gallery columns-3 is-cropped"><ul class="blocks-gallery-grid"><li class="blocks-gallery-item"><figure><img src="../images/wp-content__uploads__2018__04__img_0184.png" alt="" data-id="192" class="wp-image-192"/></figure></li><li class="blocks-gallery-item"><figure><img src="../images/wp-content__uploads__2018__04__img_0185.png" alt="" data-id="193" class="wp-image-193"/></figure></li></ul></figure>
+<!-- /wp:gallery -->
+
+<!-- wp:paragraph -->
+<p>With a circular timeline it would be possible to plot all the data points in a lucid viz at the right scale and it would still be possible to explore all the data points by hovering. My only problem was: I had no idea how to do this in Tableau.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Research</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>When I started researching I read a lot about radial bar charts and sunburst charts but non of the solutions I found was able to help me executing my idea of a dot plot timeline. Eventually I remembered this fantastic Viz by Michael Mixon.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:quote {"className":"twitter-tweet"} -->
+<blockquote class="wp-block-quote twitter-tweet"><p dir="ltr" lang="en">The Level is in the Details | <a href="https://twitter.com/hashtag/MakeoverMonday?src=hash&amp;ref_src=twsrc%5Etfw">#MakeoverMonday</a> Wk51</p><p>I decided to spend some time with this since it's a data set I've been wanting to play with for a while.</p><p>Interactive viz: <a href="https://t.co/2znfUol3kH">https://t.co/2znfUol3kH</a><a href="https://twitter.com/TriMyData?ref_src=twsrc%5Etfw">@TriMyData</a> <a href="https://twitter.com/VizWizBI?ref_src=twsrc%5Etfw">@VizWizBI</a> <a href="https://twitter.com/3danim8?ref_src=twsrc%5Etfw">@3danim8</a> <a href="https://twitter.com/NOAA?ref_src=twsrc%5Etfw">@NOAA</a> <a href="https://t.co/i8OiVJ8ijy">pic.twitter.com/i8OiVJ8ijy</a></p><p>— Michael Mixon (@mix_pix) <a href="https://twitter.com/mix_pix/status/946073831583580160?ref_src=twsrc%5Etfw">27. Dezember 2017</a></p></blockquote>
+<!-- /wp:quote -->
+
+<!-- wp:paragraph -->
+<p>I was lucky that Michael also wrote a <a href="https://t.co/CcUAJi8WuI">blogpost</a> where he described the how to. When I read the blog I realized that I could adopt the techniques Michael used to let my design idea come to life.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Calculations</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I initially set up my viz with dummy data. I first created a datasource including years from 750 to 1995, a column for the type of content the ring would represent (e. g. 'historical events') and a variable to set the position of the ring and the distances between the rings (or the radius of the ring).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":196} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__04__dummy-data.jpg" alt="dummy data" class="wp-image-196"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Then I used Michael's formular for angle and adopted his formulars for X and Y:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":197} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__04__angle.jpg" alt="angle" class="wp-image-197"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":198} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__04__x.jpg" alt="X" class="wp-image-198"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":199} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__04__y.jpg" alt="Y" class="wp-image-199"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>After bringing in Y on columns, X on rows, Year on Detail and Type of Content on path I had this nice first result:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":200} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__04__first-circle.jpg" alt="first circle" class="wp-image-200"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Then I added a column 'Wikipedia' with exemplary events in my data source and calculated a second X for the dual axis.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":203} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__04__2-x1.jpg" alt="2. X" class="wp-image-203"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Bringing in the second X, creating and synchronising the dual axis led me to this result. I&nbsp; finally was where I wanted to be.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":202} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__04__circle-with-events.jpg" alt="circle with events" class="wp-image-202"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The rest was 'just' bringing in more circles and all the data I wanted to show and formatting the viz.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Et voilà:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":188} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2018__04__dashboard-19.png" alt="Dashboard 19" class="wp-image-188"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>I hope you enjoyed this post!</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEW Viz: People in the US Are Eating More Chicken Than Ever · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">January 04, 2018 &nbsp;·&nbsp; vizjockey</div>
+    <h1>NEW Viz: People in the US Are Eating More Chicken Than Ever</h1>
+    <div class="post-cats"><span class="cat-tag">Chart Types</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <h3>Starting Point and Goals</h3>
+In this first blog post I want to share my work on this week's #MakeoverMonday challenge. The Community took a look at US per capita consumption of poultry and livestock and the original visualization was a nice and clean (static) line chart (find the data <a href="https://data.world/makeovermonday/2018-w-1-u-s-per-capita-consumption-of-poultry-livestock" target="_blank" rel="noopener noreferrer">here</a>).
+
+<a href="https://www.theatlas.com/charts/SkwA7QzL" target="_blank" rel="noopener noreferrer"><img class="alignnone size-full wp-image-97" src="../images/wp-content__uploads__2018__01__original.jpg" alt="original" width="938" height="642" /></a>
+
+I decided to focus also on pork, beef and chicken as the main meat types and wanted to give some context to the overall meat consumption trend in addition to the lower level trends.
+
+<!--more-->
+
+This is my final viz as uploaded earlier this week on twitter and tableau public (<em>click on the viz to switch to the interactive version on tablau public</em>).
+<div class="ProfileTweet-action ProfileTweet-action--reply"><a href="https://public.tableau.com/views/PeopleintheUSAreEatingMoreChickenThanEver/Dashboard1?:embed=y&amp;:display_count=yeshttps://vizjockey.wpcomstaging.com/wp-content/uploads/2018/01/dashboard-1.png"><img class="alignnone size-full wp-image-98" src="../images/wp-content__uploads__2018__01__dashboard-1.png" alt="Dashboard 1" width="975" height="800" /></a></div>
+<div class="ProfileTweet-action ProfileTweet-action--retweet js-toggleState js-toggleRt">It is a one-sheet-dashboard and basically a line chart which includes in comparision to the original the overall meat consumption trend as the sum of the three regarded meat types. For design purposes it also includes a stacked area chart to color the areas between the lines and two BANs to point out the main message which is the following:</div>
+<div class="ProfileTweet-action ProfileTweet-action--favorite js-toggleState">
+<blockquote>
+<p style="text-align: left;" align="right">The per capita consumption of meat in the US has been on the rise since 1965 due to a massive more consumption of chicken meat.</p>
+</blockquote>
+<h3>Creation of the Viz</h3>
+To create this viz I went through the following 5 steps:
+<h4>1. Pivoting data</h4>
+As I wanted to create a dual axis viz and as I would have to bring in the measures for the stacked area chart on a combined axis I first had to pivot the data to bring in the line chart as one measure.  (At least I'm thinking I had to do that because I failed to build two combined axes). Before pivoting the data I built the sum of the three meat types in the data source.
+<h4>2. Calculating the areas</h4>
+For the first area I calculated the minimum per capita consumption by year:
+
+<img class="alignnone size-full wp-image-99" src="../images/wp-content__uploads__2018__01__kennzahl-1.jpg" alt="Kennzahl 1" width="573" height="322" />
+
+The second area is the area between the maximum and the minimum. Therefore I first had to calucate the maximum. I couldn't do it the same way as I calculated the minimum because the sum was included as data points.
+
+<img class="alignnone size-full wp-image-100" src="../images/wp-content__uploads__2018__01__kennzahl-2.jpg" alt="Kennzahl 2" width="570" height="318" />
+
+Then I simply built the difference between [max] and [min].
+
+The third area was finally the difference between total weight (<em>max(lbs)</em>), the second area (<em>[max]-[min]</em>) and the first area (<em>[min]</em>) or even simpler the difference of total weight (<em>max(lbs)</em>) and [max].
+<h4>3. Creating the area chart</h4>
+I created the area chart by bringing in the three calculated areas on a combined axis. I excluded 1960 because of the missing values between 1960 and 1965 and gave no attention to the 'actual/forecast' info because that was meaningless for my main message.
+
+<img class="alignnone size-full wp-image-101" src="../images/wp-content__uploads__2018__01__area-chart.jpg" alt="area chart" width="1622" height="874" />
+<h4>4. Building the line chart</h4>
+The line chart was simply built by bringing in the pivot measure and putting the meat type on color.
+
+<img class="alignnone size-full wp-image-102" src="../images/wp-content__uploads__2018__01__line-chart.jpg" alt="line chart" width="1647" height="870" />
+<h4>5. Building the dual axis and synchronizing axes</h4>
+<img class="alignnone size-full wp-image-103" src="../images/wp-content__uploads__2018__01__dual-axis.jpg" alt="dual axis" width="1498" height="879" />
+<h3>Formatting the viz</h3>
+<h4>1. Colouring</h4>
+I chose a light shade of yellow to colour the second area and to give attention to the trend of the per capita consumption of the three meat types. What stood out for me was the trend of the chicken meat consumption so I coloured the chicken line in red. The remaining areas and lines I coloured in different shades of grey.
+<h4>2. Labelling</h4>
+I labelled the lines at the end and chose as measures the per capita consumption and the difference in % to 1965. At the beginning of the lines I labelled the different meat types by using annotations.
+<h4>3. Axes</h4>
+Then I hid the y-axes and chose a lag of 10 years for the x-axis.
+<h3>Building the dashboard</h3>
+Finally I built the dashboard by bringing in the sheet and adding some text boxes (for the title, the main message of the viz, references), some lines to connect the topics (also by using textboxes) and the BANs.
+
+<a href="https://public.tableau.com/views/PeopleintheUSAreEatingMoreChickenThanEver/Dashboard1?:embed=y&amp;:display_count=yeshttps://vizjockey.wpcomstaging.com/wp-content/uploads/2018/01/dashboard-1.png"><img class="alignnone size-full wp-image-98" src="../images/wp-content__uploads__2018__01__dashboard-1.png" alt="Dashboard 1" width="975" height="800" /></a>
+
+Please feel free to rebuild the viz.
+
+And I very much welcome any kind of feedback!
+
+</div>
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom Axes in Tableau · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">March 04, 2022 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Custom Axes in Tableau</h1>
+    <div class="post-cats"><span class="cat-tag">Chart Types</span><span class="cat-tag">Fun</span><span class="cat-tag">Tableau Techniques</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>In this blog I'd like to share one of the coolest things I've ever created in Tableau.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3011,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__03__nba_viz-1024x610.jpg" alt="" class="wp-image-3011"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>But what is so cool about this viz? You've probably already seen thousands of such curvy line charts. (If you want to learn how to create them, read <a href="https://www.flerlagetwins.com/2019/03/curvy-bump-chart-slope-chart-template_27.html" target="_blank" rel="noreferrer noopener">Kevin Flerlage's blog</a> on it or even take his <a href="https://public.tableau.com/app/profile/kevin.flerlage/viz/CurvyBumpChartSlopeChartTEMPLATE/CurvyBumpChartDisplay" target="_blank" rel="noreferrer noopener">template from Tableau Public</a>.)</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The thing I want to talk about in this blog is a rather subtile element of this viz: it's the custom axes in my parallel coordinates plot.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>Custom What?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Let's take a closer look:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3015,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__03__nba_viz2-1024x629.jpg" alt="" class="wp-image-3015"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>There are in fact lots of axes in this visualization, but the axes we see actually aren't. They are part of the visualization itself, and they are the topic this blog is about.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2>How to Create Them</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>We'll need a wild mix of Tableau functions to create them, including exotic functions like LOG, POWER, CEILING and FLOOR, but hey, let's do it!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>The Data Model</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>An axis needs a ruler and some tick marks. Therefore in my axis model you see 1 ruler object and 12 tick mark objects (more on that later). For each object I need 2 points to draw a line (->2 points in Model). Relationship on 1=1 to put everything together.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:gallery {"linkTo":"none"} -->
+<figure class="wp-block-gallery has-nested-images columns-default is-cropped"><!-- wp:image {"id":3020,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__03__FJnw1KlXEAAeHVZ.jpeg" alt="" class="wp-image-3020"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":3022,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__03__FJnw1JvWUAQJ66s.jpeg" alt="" class="wp-image-3022"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":3019,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__03__FJnw1I0XsAETCv1.jpeg" alt="" class="wp-image-3019"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":3021,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__03__FJnw1IgXoAMkKQK.jpeg" alt="" class="wp-image-3021"/></figure>
+<!-- /wp:image --></figure>
+<!-- /wp:gallery -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Ranges</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The scalings of the axes depend on the range to be displayed. To keep it dynamic, we need a couple of calculations to find the maximum and the minimum value (could also be a constant like 0) on each axis, and to calculate the range between both. And now the fun begins...</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:gallery {"linkTo":"none"} -->
+<figure class="wp-block-gallery has-nested-images columns-default is-cropped"><!-- wp:image {"id":3027,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__03__FJn1NwtX0AAG04l.jpeg" alt="" class="wp-image-3027"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":3025,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__03__FJn1Nx_XwAQ0FYU.jpeg" alt="" class="wp-image-3025"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":3026,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__03__FJn1NxHXsAQaqR-.jpeg" alt="" class="wp-image-3026"/></figure>
+<!-- /wp:image --></figure>
+<!-- /wp:gallery -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Log</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>First thing we need to do is to calculate the logarithm to base 10 of my ranges using the function LOG. This gives us back the value by which we have to exponentiate 10 to get the ranges back.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:gallery {"linkTo":"none"} -->
+<figure class="wp-block-gallery has-nested-images columns-default is-cropped"><!-- wp:image {"id":3029,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__03__FJoEyulXMAUCLnh.jpeg" alt="" class="wp-image-3029"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":3028,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__03__FJoEyubWYAANBMS-1024x633.jpeg" alt="" class="wp-image-3028"/></figure>
+<!-- /wp:image --></figure>
+<!-- /wp:gallery -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Ceiling</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Next step is to use CEILING to round up the value from the previous step. This way we determine the number of digits of the respective range, e.g. 5 digits for the DREB range of 11,367.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:gallery {"linkTo":"none"} -->
+<figure class="wp-block-gallery has-nested-images columns-default is-cropped"><!-- wp:image {"id":3032,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__03__FJoGMrKWYAUjx2V.jpeg" alt="" class="wp-image-3032"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":3031,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__03__FJoGMqyXsAUhtIR-1024x634.jpeg" alt="" class="wp-image-3031"/></figure>
+<!-- /wp:image --></figure>
+<!-- /wp:gallery -->
+
+<!-- wp:paragraph -->
+<p>Then I calculate the difference between the log value and the ceiling value of the log value, to determine the actual scale in the next step.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:gallery {"linkTo":"none"} -->
+<figure class="wp-block-gallery has-nested-images columns-default is-cropped"><!-- wp:image {"id":3035,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__03__FJoHpIQWQAcoc4q-1024x637.jpeg" alt="" class="wp-image-3035"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":3034,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__03__FJoHpHvWQAkHOB5.jpeg" alt="" class="wp-image-3034"/></figure>
+<!-- /wp:image --></figure>
+<!-- /wp:gallery -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Scale</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The scale is calculated with POWER &amp; the ceiling value. For diff>-0.30103 it will be 10 to the power of the ceiling value -1 (0.01, 0.1, 1, 10, 100,...)., for the next range (-0.60206 till -0.30103) I divide by 2 (0.05, 0.5, 5, ...) and else by 4 (0.025, 0.25, 2.5, 25).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:gallery {"linkTo":"none"} -->
+<figure class="wp-block-gallery has-nested-images columns-default is-cropped"><!-- wp:image {"id":3037,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__03__FJoJbevWUAQ9YYK-1024x792.jpeg" alt="" class="wp-image-3037"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":3038,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__03__FJoJbd_XwAMcK6j-1024x405.jpeg" alt="" class="wp-image-3038"/></figure>
+<!-- /wp:image --></figure>
+<!-- /wp:gallery -->
+
+<!-- wp:paragraph -->
+<p>Now we can use this Axis scale value to determine the minimum and maximum tick mark, using our Min and Max KPI value and again the CEILING and the FLOOR function...</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:gallery {"linkTo":"none"} -->
+<figure class="wp-block-gallery has-nested-images columns-default is-cropped"><!-- wp:image {"id":3040,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__03__FJoMDxJXoAUDKze-1024x590.jpeg" alt="" class="wp-image-3040"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":3039,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__03__FJoMDxCXEAgzEhY-1024x611.jpeg" alt="" class="wp-image-3039"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":3043,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__03__FJoMDxGXoAM5XNd-1024x612.jpeg" alt="" class="wp-image-3043"/></figure>
+<!-- /wp:image --></figure>
+<!-- /wp:gallery -->
+
+<!-- wp:paragraph -->
+<p>...which will give us eventually the number of ticks needed on our axis.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:gallery {"linkTo":"none"} -->
+<figure class="wp-block-gallery has-nested-images columns-default is-cropped"><!-- wp:image {"id":3046,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__03__FJoNBApWUAMq4BO-1024x535.jpeg" alt="" class="wp-image-3046"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":3045,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__03__FJoNA_TXwAQWAe6-1024x614.jpeg" alt="" class="wp-image-3045"/></figure>
+<!-- /wp:image --></figure>
+<!-- /wp:gallery -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Labels</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>For the tick labels, we start with Tick_min and add further steps as long as the (Object ID-1) is less or equal than the number of steps needed.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3048,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__03__FJoN4-ZXEAEfozm-1024x615.jpeg" alt="" class="wp-image-3048"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Position</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Last step: calculate the position of each value based on Tick_max and Tick_min. This does not necessarily have to be an aggregation like I did here. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3051,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__03__FJoPqz0XMAgIlUo-1024x628.jpeg" alt="" class="wp-image-3051"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2>Putting the Viz Together</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Last step is to put everything together - and that's it!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":3052,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="../images/wp-content__uploads__2022__03__viz_final-1024x566.jpg" alt="" class="wp-image-3052"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Check out the <a href="https://public.tableau.com/app/profile/klaus.schulte/viz/NBAAllTimePointLeaders/NBAAllTimePointLeaders" target="_blank" rel="noreferrer noopener">workbook on Tableau Public</a> to learn how to put the curvy lines and and the axes view together.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Is all of this relevant for business users? For 99.9% of them probably not. I can imagine very few use cases, for example when you want to reverse an axis on user control. Or when you just want to bring in axes where Tableau by default doesn't. </p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Thanks for reading - if you have feedback, you can find me on <a href="https://twitter.com/profdrkschulte" target="_blank" rel="noreferrer noopener">twitter</a>!</p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>

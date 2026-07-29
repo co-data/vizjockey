@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Building a tournament flow in a single-elimination &amp; exponential tournament structure · vizjockey</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="brand">CO data · vizjockey</a>
+  <div class="nav-links">
+    <a href="https://co-data.de">co-data.de</a>
+    <a href="../index.html">Blog</a>
+  </div>
+</nav>
+<div class="post-header">
+  <div class="container">
+    <div class="post-meta">January 08, 2019 &nbsp;·&nbsp; vizjockey</div>
+    <h1>Building a tournament flow in a single-elimination &amp; exponential tournament structure</h1>
+    <div class="post-cats"><span class="cat-tag">Chart Types</span><span class="cat-tag">Collaborations</span></div>
+  </div>
+</div>
+<div class="container">
+  <div class="post-content">
+    <a href="../index.html" class="back-link">← Back to all posts</a>
+    <!-- wp:paragraph -->
+<p>Ludovic Tavernier and I have spent quite some time on our collaboration project about the rise of tennis legend Boris Becker. One key element of our viz is something that we have called '<strong>bump trees</strong>', a two-layer chart that is combining (horizontal) tournament trees in the first layer with (vertical) bump lines to connect the different tournament trees of a player in the second layer (<em>click the image to play with the interactive version and to read our entire data essay on <a href="https://t.co/K1XD0fxN1N" target="_blank" rel="noopener noreferrer">Tableau Public</a></em>).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:more -->
+<!--more-->
+<!-- /wp:more -->
+
+<!-- wp:image {"id":496,"linkDestination":"custom"} -->
+<figure class="wp-block-image"><a href="https://t.co/K1XD0fxN1N" target="_blank" rel="noopener noreferrer"><img src="../images/wp-content__uploads__2019__01__bump-trees-1.png" alt="bump-trees" class="wp-image-496"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The first step to create such bump trees is to build the tournament trees. In this post we want to share the steps and the process we went through to do this.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>The Data</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>For our visualization we used Jeff Sackmann's huge database (find the data <a href="https://github.com/JeffSackmann/tennis_atp" target="_blank" rel="noopener noreferrer">here</a>).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Let's have a look at the data and at one randomly chosen tournament:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":497} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__atp_matches_1985-2019-01-07-19-47-27.jpg" alt="atp_matches_1985 2019-01-07 19-47-27" class="wp-image-497"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Most tennis tournaments are organized as <strong>single-elimination tournaments</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>What does this mean?</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Look at the draw_size in column D: it is 32, meaning that there are 32 players in the tournament. Then look at match_num in column G: the maximum match_num is 31. You need 31 matches to play-off 31 losers and the remaining lucky one who wins the tournament. This rule is valid for all draw-sizes.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>The Data Prep</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>To create our tournament trees we first needed to do some data prep. Notice in the data, that each record has a winner and a loser. In our tournament tree we wanted to display both player types individually, therefore we had to pivot the data and got a field [Player Type]. Based on [Player Type] we were then able to calculate a [Player Id] and a [Player Name].</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":502} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__Tableau-Flows-single-elimimination-2019-01-07-20-26-26.jpg" alt="Tableau - Flows single-elimimination 2019-01-07 20-26-26.jpg" class="wp-image-502"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>We also densified the data to get curved lines in our trees using this model:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":520} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__tennis_model2-2019-01-08-11-08-05.jpg" alt="tennis_model2 2019-01-08 11-08-05" class="wp-image-520"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>This step added the field [Position Type] to our data and plotted 49 points for each record to get enough points to plot the shape of the curve.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>That means for example: after data prep we had for each draw size 128 tournament the following number of records:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>127 x 2 (Player Type) x 49 (Position Type) = 12,446 records</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>The Model</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>When we started working on the model to calculate the tournament trees, we quite soon realized that the whole flow and every position for every player id was in the match_num.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":500} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__IMG_8212-1.jpg" alt="IMG_8212" class="wp-image-500"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The challenge was to convert this first draft into a scalable algorithm.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>And that's the result:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":503} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__gif-blog.gif" alt="gif blog.gif" class="wp-image-503"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>So let's walk through this model step by step:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Step 1: Nb Round and Round Id</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>First of all, the positioning is depending on the different rounds of a tournament:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":504} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__Tableau-Flows-single-elimimination-2019-01-07-20-54-02.jpg" alt="Tableau - Flows single-elimimination 2019-01-07 20-54-02" class="wp-image-504"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>To calculate [Round Id] you first need the total number of rounds [Nb Round].</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>In a single-elimination and exponential tournament structure the number of games per round grows exponentially: 1 game in the final, 2 games in the semis, 4 games in the quarter-finals, etc. That's why you can use the logarithm to calculate [Nb Round].</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":525} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__Dialog-2019-01-08-12-19-08.jpg" alt="Dialog 2019-01-08 12-19-08.jpg" class="wp-image-525"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p><em>In a 128 draw size e. g.: 127 (max. Match Num) + 1 = 128 players =&gt; 2^7 =&gt; 7 rounds.</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The [Round Id] for every match then can be calculated based on [Nb Rounds] and [Match Num].</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":523} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__Dialog-2019-01-08-12-16-55.jpg" alt="Dialog 2019-01-08 12-16-55" class="wp-image-523"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>We will need [Round Id] and [Nb Round] for the positioning on the x-axis and the y-axis.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Step 2: Position</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The position of a player in the tree is depending on three factors, on [position.Round], [position.Match] and [position.Player].</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":507} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__position.png" alt="position.png" class="wp-image-507"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>position.Round</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>[position.Round] can be calculated based on [Nb Round] and [Round ID]:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":524} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__Dialog-2019-01-08-12-18-07.jpg" alt="Dialog 2019-01-08 12-18-07" class="wp-image-524"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>position.Match</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>To calculate [position.Match] we first need a Match Id by round [Match ID.Round]&nbsp;that&nbsp;can be calculated based on [Match Num], [Nb Round], and [Round ID]:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":526} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__Dialog-2019-01-08-12-19-53.jpg" alt="Dialog 2019-01-08 12-19-53" class="wp-image-526"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>This enabled us to calculate the position for each Match:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":527} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__Dialog-2019-01-08-12-20-45.jpg" alt="Dialog 2019-01-08 12-20-45" class="wp-image-527"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>position.Player</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The positioning of a player is depending on the round where a match takes place. For the <strong>first round</strong> we can position the players randomly. Thus we chose the [Player Id] and built an if-statement calculating a 0 for the player with the lower Id and a 1 for the other.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The positioning of a player in the <strong>next rounds</strong> is determined by the positioning in the first round. This position can be taken from the [Match Num] by calculating the minimum [Match Num] for every player as [Min_Match Id.Player]:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":528} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__Dialog-2019-01-08-12-21-34.jpg" alt="Dialog 2019-01-08 12-21-34" class="wp-image-528"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>To have a consistent tournament tree a player with a lower [Match Num] in the first round always has to come first.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":511} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__Dialog-2019-01-08-09-49-45.jpg" alt="Dialog 2019-01-08 09-49-45" class="wp-image-511"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Based on this we were finally able to calculate [position.Player]:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":512} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__Dialog-2019-01-08-09-51-34.jpg" alt="Dialog 2019-01-08 09-51-34" class="wp-image-512"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>position</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>[position] finally is just the sum of [position.Round], [position.Match], and [position.Player].</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":513} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__Dialog-2019-01-08-09-53-50.jpg" alt="Dialog 2019-01-08 09-53-50" class="wp-image-513"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Resulting in these exemplary values:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":514} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__Tableau-Flows-single-elimimination-2019-01-08-09-56-29.jpg" alt="Tableau - Flows single-elimimination 2019-01-08 09-56-29" class="wp-image-514"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Step 3: Y</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Based on [position], [position_next], and [Sigmoid] we were now able to calculate the Y-values for our tournament trees.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>[position_next] is telling our two lines for each player of a match where to go:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":515} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__Dialog-2019-01-08-10-06-21.jpg" alt="Dialog 2019-01-08 10-06-21" class="wp-image-515"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Using 'AVG' lets the lines end centrally between the two players.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Last step to calculate the Y-values is to bring in the Sigmoid function:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":529} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__Dialog-2019-01-08-12-22-33.jpg" alt="Dialog 2019-01-08 12-22-33.jpg" class="wp-image-529"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Bringing it all together is calculating our Y-values.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":517} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__Dialog-2019-01-08-10-13-18.jpg" alt="Dialog 2019-01-08 10-13-18" class="wp-image-517"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3>Step 4: X</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Based on the [Round Id] and our [Position Type] (this densification thing) we can calculate the positioning on the x-axis.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>If we had only [Position Type] on columns, our flows for the different rounds would all be stacked on top of each other:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":518} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__gif.gif" alt="gif" class="wp-image-518"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>To 'unstack' our flows, we have to multiply them by [Round Id] and by the amplitude between maximum and minimum [Position Type] which is 12 in our case (6 - (-6)):</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":519} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__Dialog-2019-01-08-10-47-44.jpg" alt="Dialog 2019-01-08 10-47-44.jpg" class="wp-image-519"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>We also added a parameter [Gap for Text] to bring in some space between the flows for our labels.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Here you can see densification at work:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":522} -->
+<figure class="wp-block-image"><img src="../images/wp-content__uploads__2019__01__densification.gif" alt="densification.gif" class="wp-image-522"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>That's it!&nbsp;Works perfect for all 16/32/64/128 draw sizes in single-elimination &amp; exponential tournaments!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>We hope you enjoyed reading and find own use cases for this! :) You can find the workbook on <a href="https://public.tableau.com/views/TournamentFlowTemplate/Dashboard1?:embed=y&amp;:display_count=yes&amp;publish=yes" target="_blank" rel="noopener noreferrer">Tableau Public</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><em>Ludovic &amp; Klaus</em></p>
+<!-- /wp:paragraph -->
+  </div>
+</div>
+<footer>
+  <p>vizjockey.com · A Tableau blog by <a href="https://co-data.de">Klaus Schulte</a> and contributors</p>
+</footer>
+</body>
+</html>
